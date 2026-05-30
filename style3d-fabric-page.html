@@ -1,0 +1,22 @@
+﻿<!DOCTYPE html>
+<html >
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="https://file.style3d.com/cdstatic/fernetBrowser.js"></script><link rel="modulepreload" as="script" crossorigin="" href="https://file.style3d.com/cdstatic/entry.3bcd20dd.js" integrity="sha384-HvQMJLBltNecL1jtjZNmFTQ0DawHb9hBu1f1KE1XmqpzKtPDV/diKbvKooVHSRpL"><link rel="preload" as="style" crossorigin="anonymous" href="https://file.style3d.com/cdstatic/entry.8ea52846.css" integrity="sha384-tLXzPdFWz/TwFiMH/NrEALSyeSFcnyHSmn5jrha08jUDEPrt1wkdYm7TJgB1T+sf"><link rel="prefetch" as="style" crossorigin="anonymous" href="https://file.style3d.com/cdstatic/default.e7edafc9.css" integrity="sha384-zqdQViwp7pCAT3Sa2mkRKc+H+LWPNquuWHTekg8yDXoswOdQkCV6wSsemVKBgcT1"><link rel="prefetch" as="script" crossorigin="" href="https://file.style3d.com/cdstatic/default.fbe5cbb9.js" integrity="sha384-mO9h9LoTWLAJba8ZZS3j2uq1qzoeNLR4vVBs4bVeZzcQLd7awzDdzq0Etj/HqfvO"><link rel="prefetch" as="script" crossorigin="" href="https://file.style3d.com/cdstatic/error-component.1cc8a487.js" integrity="sha384-eocSULImserjamG5lKsLBFlZLW+IIsitFbm4oxlxmYcaP1gTCmlB9UUOalM26Kz4"><link rel="stylesheet" crossorigin="anonymous" href="https://file.style3d.com/cdstatic/entry.8ea52846.css" integrity="sha384-tLXzPdFWz/TwFiMH/NrEALSyeSFcnyHSmn5jrha08jUDEPrt1wkdYm7TJgB1T+sf"></head>
+<body ><script type="module">(function() {
+  const getCorrectLocaleName = function(locale) {
+    let val = null;
+    if (/^zh/.test(locale))
+      val = "zh-CN";
+    if (/^en/.test(locale))
+      val = "en";
+    return val || locale;
+  };
+  const CLOUD_ENV = localStorage.getItem("CLOUD_ENV") || "p2";
+  const langLocalStoreKey = `LANGUAGE_${CLOUD_ENV}`;
+  let lang = localStorage.getItem(langLocalStoreKey) || "";
+  lang = lang.startsWith('"') ? JSON.parse(lang) : lang;
+  console.log("language: ", langLocalStoreKey, lang, getCorrectLocaleName(lang));
+  localStorage.setItem("lang", getCorrectLocaleName(lang));
+})()</script><div id="__nuxt"></div><script>window.__NUXT__=(function(a,b){return {_errors:{},serverRendered:a,data:{},state:{},config:{public:{ENV:"pro",SITE:"internal",BACK_ENDPOINT:"",BACK_ENDPOINT_CN:b,BACK_ENDPOINT_EU:"https:\u002F\u002Fapigateway-eu-central-1.style3d.com",GATEWAY_ENDPOINT:b,AES_KEY:"9d+lC7C0DHraJsreM2kgUiXeKFnTDyxqThYVaUCE0rc=",API_VERSION:"api_v3",persistedState:{storage:"cookies",debug:a,cookieOptions:{}}},app:{baseURL:"\u002F",buildAssetsDir:"\u002Fcdstatic\u002F",cdnURL:"https:\u002F\u002Ffile.style3d.com\u002F"}}}}(false,"https:\u002F\u002Fapigateway.style3d.com"))</script><script type="module" src="https://file.style3d.com/cdstatic/entry.3bcd20dd.js" crossorigin="" integrity="sha384-HvQMJLBltNecL1jtjZNmFTQ0DawHb9hBu1f1KE1XmqpzKtPDV/diKbvKooVHSRpL"></script></body>
+</html>

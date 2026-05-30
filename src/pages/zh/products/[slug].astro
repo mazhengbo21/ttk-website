@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import IconBadge from '@/components/IconBadge.astro';
+import { products, seriesLabels } from '@/data/products';
+import { processes } from '@/data/processes';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const processMap = new Map(processes.map((item) => [item.slug, item]));
+const title = `${product.nameZh}｜产品详情｜TTK 涂泰克`;
+const path = `/zh/products/${product.slug}/`;
+const specs = [
+  ['产品编号', product.code],
+  ['产品系列', `${seriesLabels[product.series].zh} ${seriesLabels[product.series].en}`],
+  ['成分', product.composition],
+  ['克重', product.weight],
+  ['纱支', product.yarn],
+  ['门幅', product.width],
+  ['密度', product.density],
+  ['用途', product.usages.map((item) => item.en).join(' / ')]
+];
+---
+<BaseLayout locale="zh" title={title} description={product.summaryZh} path={path}>
+  <main>
+    <section class="section soft">
+      <div class="container detail-hero">
+        <img src={product.image} alt={product.nameZh} />
+        <div>
+          <p class="eyebrow">{seriesLabels[product.series].en}</p>
+          <h1 style="color: var(--ink); font-size: 52px;">{product.nameZh}</h1>
+          <p style="color: var(--muted); font-size: 19px;">{product.summaryZh}</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2>产品参数</h2>
+        <div class="spec-grid">
+          {specs.map(([label, value]) => (
+            <div class="spec-item"><span>{label}</span><strong>{value}</strong></div>
+          ))}
+        </div>
+        <div class="grid two">
+          <section class="card">
+            <div class="icon-section">
+              <h3>功能图标：</h3>
+              <div class="icon-grid">
+                {product.functions.map((item) => <IconBadge icon={item.icon} title={item.zh} subtitle={item.en} />)}
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="icon-section">
+              <h3>场景图标：</h3>
+              <div class="icon-grid">
+                {product.usages.map((item) => <IconBadge icon={item.icon} title={item.en} subtitle={item.en} />)}
+              </div>
+            </div>
+          </section>
+        </div>
+        <h2>配套工艺</h2>
+        <div class="grid three">
+          {product.processes.map((slug) => {
+            const process = processMap.get(slug);
+            return process && (
+              <a class="card" href={`/zh/processes/${process.slug}/`}>
+                <h3>{process.zh}</h3>
+                <p>{process.summaryZh}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

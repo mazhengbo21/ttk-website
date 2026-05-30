@@ -1,0 +1,79 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import IconBadge from '@/components/IconBadge.astro';
+import { products, seriesLabels } from '@/data/products';
+import { processes } from '@/data/processes';
+
+export function getStaticPaths() {
+  return products.map((product) => ({ params: { slug: product.slug }, props: { product } }));
+}
+
+const { product } = Astro.props;
+const processMap = new Map(processes.map((item) => [item.slug, item]));
+const title = `${product.nameEn} | Product Detail | TTK Tutaike`;
+const path = `/en/products/${product.slug}/`;
+const specs = [
+  ['Code', product.code],
+  ['Series', `${seriesLabels[product.series].en}`],
+  ['Composition', product.composition],
+  ['Weight', product.weight],
+  ['Yarn', product.yarn],
+  ['Width', product.width],
+  ['Density', product.density],
+  ['Applications', product.usages.map((item) => item.en).join(' / ')]
+];
+---
+<BaseLayout locale="en" title={title} description={product.summaryEn} path={path}>
+  <main>
+    <section class="section soft">
+      <div class="container detail-hero">
+        <img src={product.image} alt={product.nameEn} />
+        <div>
+          <p class="eyebrow">{seriesLabels[product.series].en}</p>
+          <h1 style="color: var(--ink); font-size: 52px;">{product.nameEn}</h1>
+          <p style="color: var(--muted); font-size: 19px;">{product.summaryEn}</p>
+        </div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container">
+        <h2>Specifications</h2>
+        <div class="spec-grid">
+          {specs.map(([label, value]) => (
+            <div class="spec-item"><span>{label}</span><strong>{value}</strong></div>
+          ))}
+        </div>
+        <div class="grid two">
+          <section class="card">
+            <div class="icon-section">
+              <h3>Function Icons:</h3>
+              <div class="icon-grid">
+                {product.functions.map((item) => <IconBadge icon={item.icon} title={item.en} subtitle={item.zh} />)}
+              </div>
+            </div>
+          </section>
+          <section class="card">
+            <div class="icon-section">
+              <h3>Application Icons:</h3>
+              <div class="icon-grid">
+                {product.usages.map((item) => <IconBadge icon={item.icon} title={item.en} subtitle={item.zh} />)}
+              </div>
+            </div>
+          </section>
+        </div>
+        <h2>Compatible Processes</h2>
+        <div class="grid three">
+          {product.processes.map((slug) => {
+            const process = processMap.get(slug);
+            return process && (
+              <a class="card" href={`/en/processes/${process.slug}/`}>
+                <h3>{process.en}</h3>
+                <p>{process.summaryEn}</p>
+              </a>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

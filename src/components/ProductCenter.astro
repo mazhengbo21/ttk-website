@@ -1,0 +1,179 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { products, seriesLabels } from '@/data/products';
+import { processes } from '@/data/processes';
+import type { Locale } from '@/data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const path = `/${locale}/products/`;
+
+const labels = {
+  zh: {
+    title: '产品中心｜TTK 涂泰克',
+    description: 'TTK 产品中心按成分、克重、纱支、门幅、密度、功能、用途和配套工艺筛选功能性面料。',
+    heading: '产品中心',
+    intro: '围绕成分、克重、纱支、门幅、密度、功能、用途和配套工艺建立产品库筛选，方便客户按开发需求快速查找面料。',
+    all: '全部',
+    search: '搜索产品/编号',
+    series: '产品系列',
+    composition: '成分',
+    weight: '克重',
+    yarn: '纱支',
+    width: '门幅',
+    density: '密度',
+    function: '功能',
+    usage: '用途',
+    process: '配套工艺',
+    detail: '查看详情',
+    noResult: '暂无符合条件的产品'
+  },
+  en: {
+    title: 'Product Center | TTK Tutaike',
+    description: 'Filter TTK functional fabrics by composition, weight, yarn, width, density, functions, applications and compatible processes.',
+    heading: 'Product Center',
+    intro: 'A product library built around composition, weight, yarn, width, density, functions, applications and compatible processes.',
+    all: 'All',
+    search: 'Search product/code',
+    series: 'Series',
+    composition: 'Composition',
+    weight: 'Weight',
+    yarn: 'Yarn',
+    width: 'Width',
+    density: 'Density',
+    function: 'Function',
+    usage: 'Usage',
+    process: 'Process',
+    detail: 'View Details',
+    noResult: 'No matching products'
+  }
+}[locale];
+
+const unique = (values: string[]) => Array.from(new Set(values)).filter(Boolean);
+const compositions = unique(products.map((item) => item.composition));
+const weights = unique(products.map((item) => item.weight));
+const yarns = unique(products.map((item) => item.yarn));
+const widths = unique(products.map((item) => item.width));
+const densities = unique(products.map((item) => item.density));
+const functions = unique(products.flatMap((item) => item.functions.map((entry) => isZh ? entry.zh : entry.en)));
+const usages = unique(products.flatMap((item) => item.usages.map((entry) => entry.en)));
+---
+<BaseLayout locale={locale} title={labels.title} description={labels.description} path={path}>
+  <main>
+    <section class="section soft">
+      <div class="container">
+        <p class="eyebrow">Product Library</p>
+        <h1 style="color: var(--ink); font-size: 52px;">{labels.heading}</h1>
+        <p style="max-width: 820px; color: var(--muted); font-size: 19px;">{labels.intro}</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <form class="filter-panel" id="productFilters">
+          <div class="filter-field">
+            <label for="q">{labels.search}</label>
+            <input id="q" name="q" type="search" />
+          </div>
+          <div class="filter-field">
+            <label for="series">{labels.series}</label>
+            <select id="series" name="series">
+              <option value="">{labels.all}</option>
+              {Object.entries(seriesLabels).map(([key, value]) => <option value={key}>{isZh ? value.zh : value.en}</option>)}
+            </select>
+          </div>
+          {[
+            ['composition', labels.composition, compositions],
+            ['weight', labels.weight, weights],
+            ['yarn', labels.yarn, yarns],
+            ['width', labels.width, widths],
+            ['density', labels.density, densities],
+            ['function', labels.function, functions],
+            ['usage', labels.usage, usages]
+          ].map(([name, label, options]) => (
+            <div class="filter-field">
+              <label for={name as string}>{label as string}</label>
+              <select id={name as string} name={name as string}>
+                <option value="">{labels.all}</option>
+                {(options as string[]).map((option) => <option value={option}>{option}</option>)}
+              </select>
+            </div>
+          ))}
+          <div class="filter-field">
+            <label for="process">{labels.process}</label>
+            <select id="process" name="process">
+              <option value="">{labels.all}</option>
+              {processes.map((item) => <option value={item.slug}>{isZh ? item.zh : item.en}</option>)}
+            </select>
+          </div>
+        </form>
+
+        <div class="grid three" id="productGrid">
+          {products.map((product) => (
+            <article
+              class="card product-card"
+              data-product
+              data-series={product.series}
+              data-composition={product.composition}
+              data-weight={product.weight}
+              data-yarn={product.yarn}
+              data-width={product.width}
+              data-density={product.density}
+              data-functions={product.functions.flatMap((item) => [item.zh, item.en]).join('|')}
+              data-usages={product.usages.flatMap((item) => [item.zh, item.en]).join('|')}
+              data-processes={product.processes.join('|')}
+              data-search={`${product.nameZh} ${product.nameEn} ${product.code}`.toLowerCase()}
+            >
+              <img src={product.image} alt={isZh ? product.nameZh : product.nameEn} loading="lazy" />
+              <div class="product-card-body">
+                <p class="eyebrow">{seriesLabels[product.series].en}</p>
+                <h3>{isZh ? product.nameZh : product.nameEn}</h3>
+                <p>{product.code}</p>
+                <div class="tag-list">
+                  <span class="tag">{product.composition}</span>
+                  <span class="tag">{product.weight}</span>
+                  <span class="tag">{product.width}</span>
+                </div>
+                <p>{isZh ? product.summaryZh : product.summaryEn}</p>
+                <a class="button primary" href={`/${locale}/products/${product.slug}/`}>{labels.detail}</a>
+              </div>
+            </article>
+          ))}
+        </div>
+        <p id="emptyState" style="display:none; color: var(--muted); margin-top: 24px;">{labels.noResult}</p>
+      </div>
+    </section>
+  </main>
+  <script>
+    const form = document.querySelector('#productFilters');
+    const cards = Array.from(document.querySelectorAll('[data-product]'));
+    const emptyState = document.querySelector('#emptyState');
+
+    function matches(card, name, value) {
+      if (!value) return true;
+      if (name === 'q') return card.dataset.search.includes(value.toLowerCase());
+      if (name === 'function') return card.dataset.functions.split('|').includes(value);
+      if (name === 'usage') return card.dataset.usages.split('|').includes(value);
+      if (name === 'process') return card.dataset.processes.split('|').includes(value);
+      return card.dataset[name] === value;
+    }
+
+    function applyFilters() {
+      const values = Object.fromEntries(new FormData(form).entries());
+      let visibleCount = 0;
+      cards.forEach((card) => {
+        const visible = Object.entries(values).every(([name, value]) => matches(card, name, String(value)));
+        card.style.display = visible ? '' : 'none';
+        if (visible) visibleCount += 1;
+      });
+      emptyState.style.display = visibleCount ? 'none' : '';
+    }
+
+    form.addEventListener('input', applyFilters);
+    form.addEventListener('change', applyFilters);
+  </script>
+</BaseLayout>

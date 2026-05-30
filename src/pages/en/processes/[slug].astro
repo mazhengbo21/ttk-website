@@ -1,0 +1,66 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { processes } from '@/data/processes';
+import { products } from '@/data/products';
+
+export function getStaticPaths() {
+  return processes.map((process) => ({ params: { slug: process.slug }, props: { process } }));
+}
+
+const { process } = Astro.props;
+const relatedProducts = products.filter((product) => product.processes.includes(process.slug));
+const path = `/en/processes/${process.slug}/`;
+---
+<BaseLayout locale="en" title={`${process.en} | Processes | TTK Tutaike`} description={process.summaryEn} path={path}>
+  <main>
+    <section class="section soft">
+      <div class="container">
+        <p class="eyebrow">{process.zh}</p>
+        <h1 style="color: var(--ink); font-size: 52px;">{process.en}</h1>
+        <p style="max-width: 820px; color: var(--muted); font-size: 19px;">{process.summaryEn}</p>
+      </div>
+    </section>
+    <section class="section">
+      <div class="container split">
+        <div>
+          <h2>Applications</h2>
+          <div class="tag-list">
+            {process.applicationsEn.map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+        <div class="card">
+          <h3>Page Content Plan</h3>
+          <ul>
+            <li>Process principle and features</li>
+            <li>Suitable base fabrics and product directions</li>
+            <li>Target functional performance</li>
+            <li>Sampling and production notes</li>
+            <li>Related products and FAQ</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Related Products</p>
+            <h2>Related Products</h2>
+          </div>
+        </div>
+        <div class="grid three">
+          {relatedProducts.map((product) => (
+            <a class="card product-card" href={`/en/products/${product.slug}/`}>
+              <img src={product.image} alt={product.nameEn} loading="lazy" />
+              <div class="product-card-body">
+                <h3>{product.nameEn}</h3>
+                <p>{product.code}</p>
+                <p>{product.summaryEn}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>

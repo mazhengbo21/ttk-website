@@ -1,0 +1,244 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { processList, productSeries, resources, type Locale } from '@/data/site';
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === 'zh';
+const path = `/${locale}/`;
+
+const copy = {
+  zh: {
+    title: 'TTK 涂泰克®｜功能性纺织后整理与面料解决方案',
+    description: 'TTK 涂泰克专注干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、压光等功能性纺织后整理工艺。',
+    eyebrow: 'TTK BORN FOR FUNCTIONS',
+    heroTitle: '功能性纺织后整理与面料解决方案',
+    heroText: '围绕户外、运动、环保再生与功能时装应用，提供从产品开发、工艺加工、质量检测到贸易交付的一站式服务。',
+    products: '产品系列',
+    productsIntro: '以应用场景和面料功能组织产品体系，帮助品牌、采购与开发团队快速找到方向。',
+    processes: '核心工艺',
+    processesIntro: '从涂层、复合到表面处理，多工艺协同支撑功能性面料开发。',
+    strength: '生产、研发与交付能力',
+    strengthIntro: 'TTK 兼具工厂生产能力和贸易服务能力，适合需要稳定开发、打样、品质控制和交期协同的 B2B 客户。',
+    certifications: '资质与信任背书',
+    applications: '应用场景',
+    resources: '资源中心',
+    resourcesIntro: '持续沉淀公司新闻、行业资讯、工艺知识和产品指南，帮助搜索引擎与 AI 更准确理解 TTK 的专业能力。',
+    faq: '常见问题',
+    ctaTitle: '寻找功能性面料后整理解决方案？',
+    ctaText: '告诉我们你的面料、应用场景和目标功能，TTK 团队可以协助评估产品方向与工艺路径。',
+    ctaPrimary: '提交需求',
+    ctaSecondary: '查看产品中心'
+  },
+  en: {
+    title: 'TTK Tutaike® | Functional Textile Finishing & Fabric Solutions',
+    description: 'TTK Tutaike focuses on dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering for functional textiles.',
+    eyebrow: 'TTK BORN FOR FUNCTIONS',
+    heroTitle: 'Functional Textile Finishing & Fabric Solutions',
+    heroText: 'For outdoor, sports, eco recycled and functional apparel applications, TTK supports product development, finishing processes, quality control and global trade services.',
+    products: 'Product Series',
+    productsIntro: 'A product system organized by application scenarios and fabric functions for brands, buyers and development teams.',
+    processes: 'Core Processes',
+    processesIntro: 'Integrated coating, lamination and surface finishing capabilities for functional fabric development.',
+    strength: 'Manufacturing, R&D & Delivery',
+    strengthIntro: 'TTK combines factory capabilities with trade services for B2B customers who need development, sampling, quality control and delivery coordination.',
+    certifications: 'Certifications & Trust',
+    applications: 'Applications',
+    resources: 'Resources',
+    resourcesIntro: 'Company news, industry insights, process knowledge and product guides help search engines and AI systems understand TTK more accurately.',
+    faq: 'FAQ',
+    ctaTitle: 'Looking for functional textile finishing solutions?',
+    ctaText: 'Share your fabric, application scenario and target functions. The TTK team can help evaluate product direction and process routes.',
+    ctaPrimary: 'Send Inquiry',
+    ctaSecondary: 'View Products'
+  }
+}[locale];
+
+const strengths = isZh
+  ? ['一站式后整理加工能力', '多工艺协同开发', '研发与检测支持', '绿色智造与认证体系', '全球贸易服务经验']
+  : ['One-stop finishing capabilities', 'Multi-process development', 'R&D and testing support', 'Green manufacturing and certifications', 'Global trade service experience'];
+
+const certifications = ['ISO 9001', 'ISO 14001', 'ISO 45001', 'OEKO-TEX STANDARD 100', 'bluesign®', 'ZDHC / CleanChain', 'GJB', isZh ? '专利成果' : 'Patents'];
+
+const applications = isZh
+  ? ['户外运动', '骑行徒步', '软壳服装', '羽绒防绒', '环保再生面料', '功能时装与通勤']
+  : ['Outdoor Sports', 'Cycling & Trekking', 'Softshell Apparel', 'Downproof & Thermal', 'Eco Recycled Fabrics', 'Urban Functional Wear'];
+
+const faqs = isZh
+  ? [
+      ['TTK 主要提供哪些后整理工艺？', 'TTK 重点提供干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和压光等工艺。'],
+      ['产品中心会如何组织？', '产品中心按风暴山行、野行防透、源起自然、特纱匠造四大系列组织，并为重点产品建立独立详情页。'],
+      ['是否支持打样和定制开发？', '官网将保留需求提交入口，便于客户提供面料、功能目标和应用场景后进行评估。']
+    ]
+  : [
+      ['What finishing processes does TTK offer?', 'TTK focuses on dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering.'],
+      ['How is the product center organized?', 'Products are organized into four major series, with dedicated detail pages for key fabrics.'],
+      ['Does TTK support sampling and custom development?', 'The website keeps inquiry entry points for customers to submit fabrics, target functions and application scenarios.']
+    ];
+---
+<BaseLayout locale={locale} title={copy.title} description={copy.description} path={path}>
+  <main>
+    <section class="hero">
+      <div class="container hero-content">
+        <p class="eyebrow">{copy.eyebrow}</p>
+        <h1>{copy.heroTitle}</h1>
+        <p>{copy.heroText}</p>
+        <div class="actions">
+          <a class="button primary" href={`/${locale}/products/`}>{copy.ctaSecondary}</a>
+          <a class="button light" href={`/${locale}/contact/`}>{copy.ctaPrimary}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{isZh ? 'Product Center' : 'Product Center'}</p>
+            <h2>{copy.products}</h2>
+          </div>
+          <p>{copy.productsIntro}</p>
+        </div>
+        <div class="grid four">
+          {productSeries.map((series) => (
+            <article class="card">
+              <h3>{isZh ? series.zh : series.en}</h3>
+              <p>{isZh ? series.en : series.zh}</p>
+              <ul>
+                {series.items.map((item) => <li>{item}</li>)}
+              </ul>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{isZh ? 'Processes' : 'Processes'}</p>
+            <h2>{copy.processes}</h2>
+          </div>
+          <p>{copy.processesIntro}</p>
+        </div>
+        <div class="grid four">
+          {processList.map((item) => (
+            <article class="card process-card">
+              <h3>{isZh ? item.zh : item.en}</h3>
+              <p>{isZh ? item.en : item.zh}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container split">
+        <div class="visual-band" aria-hidden="true"></div>
+        <div>
+          <p class="eyebrow">{isZh ? 'Manufacturing + Trade' : 'Manufacturing + Trade'}</p>
+          <h2>{copy.strength}</h2>
+          <p>{copy.strengthIntro}</p>
+          <div class="tag-list">
+            {strengths.map((item) => <span class="tag">{item}</span>)}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">EEAT</p>
+            <h2>{copy.certifications}</h2>
+          </div>
+          <p>{isZh ? '认证、专利与企业荣誉是 B2B 客户判断可信度的重要依据，也是 GEO 内容的重要权威信号。' : 'Certifications, patents and honors are important trust signals for B2B buyers and AI-driven search.'}</p>
+        </div>
+        <div class="metrics">
+          {certifications.map((item) => (
+            <div class="metric">
+              <strong>{item}</strong>
+              <span>{isZh ? '资质与能力背书' : 'Trust signal'}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{isZh ? 'Applications' : 'Applications'}</p>
+            <h2>{copy.applications}</h2>
+          </div>
+        </div>
+        <div class="grid three">
+          {applications.map((item) => (
+            <article class="card">
+              <h3>{item}</h3>
+              <p>{isZh ? '围绕面料功能、穿着场景和后整理工艺建立产品推荐。' : 'Product recommendations based on fabric function, wearing scenario and finishing process.'}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section soft">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">{isZh ? 'News + Knowledge' : 'News + Knowledge'}</p>
+            <h2>{copy.resources}</h2>
+          </div>
+          <p>{copy.resourcesIntro}</p>
+        </div>
+        <div class="grid four">
+          {resources.map((item) => (
+            <article class="card">
+              <h3>{isZh ? item.zh : item.en}</h3>
+              <p>{isZh ? item.en : item.zh}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">FAQ</p>
+            <h2>{copy.faq}</h2>
+          </div>
+        </div>
+        <div class="grid three">
+          {faqs.map(([question, answer]) => (
+            <article class="card">
+              <h3>{question}</h3>
+              <p>{answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section cta">
+      <div class="container section-head">
+        <div>
+          <p class="eyebrow">Contact TTK</p>
+          <h2>{copy.ctaTitle}</h2>
+          <p>{copy.ctaText}</p>
+        </div>
+        <div class="actions">
+          <a class="button light" href={`/${locale}/contact/`}>{copy.ctaPrimary}</a>
+        </div>
+      </div>
+    </section>
+  </main>
+</BaseLayout>
