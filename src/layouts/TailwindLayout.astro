@@ -1,0 +1,199 @@
+﻿---
+import "../styles/tailwind.css";
+import Navigation from "@/components/Navigation.astro";
+import Footer from "@/components/Footer.astro";
+
+interface Props {
+  locale: string;
+  title: string;
+  description: string;
+  currentPage?: string;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const { locale, title, description, currentPage = "", structuredData } = Astro.props;
+const isZh = locale === "zh";
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const alternateLocale = isZh ? "en" : "zh";
+const alternatePath = Astro.url.pathname.replace(`/${locale}/`, `/${alternateLocale}/`);
+const alternate = new URL(alternatePath, Astro.site);
+const ogImage = new URL(isZh ? "/og-image.jpg" : "/og-image-en.jpg", Astro.site);
+const siteOrigin = Astro.site.href.replace(/\/$/, "");
+const organizationId = `${siteOrigin}/#organization`;
+const logoUrl = new URL("/brand/logos/ttk-logo.png", Astro.site).href;
+const organizationSchema = {
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "@id": organizationId,
+  name: "苏州涂泰克纺织科技集团有限公司",
+  alternateName: ["TTK涂泰克", "TTK Tutaike", "TTK Textile Technology Group"],
+  url: siteOrigin,
+  logo: logoUrl,
+  slogan: "为功能而生",
+  foundingDate: "2001",
+  description: isZh
+    ? "TTK涂泰克深耕功能性纺织后整理与面料解决方案，提供干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等工艺服务。"
+    : "TTK Tutaike provides functional textile finishing and fabric solutions, covering dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering.",
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "盛泽镇南三环1599号",
+    addressLocality: "苏州市吴江区",
+    addressRegion: "江苏省",
+    postalCode: "215228",
+    addressCountry: "CN",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+86-400-600-1771",
+    email: "ttk@szttk.com.cn",
+    contactType: "customer service",
+    availableLanguage: ["Chinese", "English"],
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:30",
+      closes: "17:30",
+    },
+  },
+  certification: [
+    { "@type": "Certification", name: "ISO9001", description: "质量管理体系认证" },
+    { "@type": "Certification", name: "ISO14001", description: "环境管理体系认证" },
+    { "@type": "Certification", name: "OHSAS18001", description: "职业健康安全管理体系认证" },
+    { "@type": "Certification", name: "Bluesign", description: "负责任生产与化学品管理认证" },
+    { "@type": "Certification", name: "OEKO-TEX STANDARD 100", description: "纺织品生态安全认证" },
+    { "@type": "Certification", name: "RWS", description: "负责任羊毛认证" },
+  ],
+  knowsAbout: [
+    "功能性面料",
+    "纺织后整理",
+    "干法涂层",
+    "湿法涂层",
+    "贴膜复合",
+    "防水透湿面料",
+    "环保再生面料",
+    "软壳面料",
+  ],
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: isZh ? "TTK涂泰克产品与工艺目录" : "TTK Product and Process Catalog",
+    itemListElement: [
+      { "@type": "Offer", itemOffered: { "@type": "Product", name: "风暴山行系列", alternateName: "WINDSTORM MOUNTAIN TREK" } },
+      { "@type": "Offer", itemOffered: { "@type": "Product", name: "野行防透系列", alternateName: "FUNCTION MEMBRANE" } },
+      { "@type": "Offer", itemOffered: { "@type": "Product", name: "源起自然系列", alternateName: "ECO-FABRIC" } },
+      { "@type": "Offer", itemOffered: { "@type": "Product", name: "特纱匠造系列", alternateName: "TECH YARN" } },
+      { "@type": "Offer", itemOffered: { "@type": "Service", name: "纺织后整理工艺服务" } },
+    ],
+  },
+  sameAs: [
+    siteOrigin,
+    `${siteOrigin}/zh/`,
+    `${siteOrigin}/en/`
+  ],
+};
+const localBusinessSchema = {
+  "@context": "https://schema.org",
+  "@type": "LocalBusiness",
+  "@id": `${siteOrigin}/#localbusiness`,
+  name: "苏州涂泰克纺织科技集团有限公司",
+  url: siteOrigin,
+  telephone: "+86-400-600-1771",
+  email: "ttk@szttk.com.cn",
+  image: logoUrl,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "盛泽镇南三环1599号",
+    addressLocality: "苏州市吴江区",
+    addressRegion: "江苏省",
+    postalCode: "215228",
+    addressCountry: "CN",
+  },
+  location: {
+    "@type": "Place",
+    name: "苏州涂泰克纺织科技集团总部",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "盛泽镇南三环1599号",
+      addressLocality: "苏州市吴江区",
+      addressRegion: "江苏省",
+      postalCode: "215228",
+      addressCountry: "CN",
+    },
+  },
+  parentOrganization: { "@id": organizationId },
+  areaServed: ["中国", "全球"],
+  inLanguage: isZh ? "zh-CN" : "en",
+};
+const webSiteSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${siteOrigin}/#website`,
+  url: siteOrigin,
+  name: isZh ? "TTK 涂泰克" : "TTK Tutaike",
+  description: isZh
+    ? "苏州涂泰克纺织科技集团有限公司 - 功能性纺织后整理与面料解决方案"
+    : "TTK Tutaike Textile Technology Group - Functional textile finishing and fabric solutions",
+  publisher: { "@id": organizationId },
+  inLanguage: isZh ? "zh-CN" : "en",
+};
+const pageSchemas = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
+const structuredDataList = [organizationSchema, localBusinessSchema, webSiteSchema, ...pageSchemas];
+---
+
+<!doctype html>
+<html lang={isZh ? "zh-CN" : "en"}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang={isZh ? "zh-CN" : "en"} href={canonical} />
+    <link rel="alternate" hreflang={alternateLocale === "zh" ? "zh-CN" : "en"} href={alternate} />
+    <link rel="alternate" hreflang="x-default" href={new URL("/zh/", Astro.site)} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={isZh ? "TTK 涂泰克" : "TTK Tutaike"} />
+    <meta property="og:locale" content={isZh ? "zh_CN" : "en_US"} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    <link href="https://fonts.googleapis.com" rel="preconnect" />
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript>
+      <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
+      <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    </noscript>
+    {structuredDataList.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+  </head>
+  <body class="bg-[var(--color-background)] text-[var(--color-on-surface)] antialiased">
+    <Navigation currentLocale={locale} currentPage={currentPage} />
+    <main>
+      <slot />
+    </main>
+    <Footer currentLocale={locale} />
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const reveals = document.querySelectorAll(".reveal");
+      if (!reveals.length) return;
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("visible");
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      reveals.forEach((el) => io.observe(el));
+    });
+  </script>
+  </body>
+</html>

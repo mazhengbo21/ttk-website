@@ -1,0 +1,187 @@
+---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+interface Props {
+  locale: "zh" | "en";
+  section: "brand" | "company" | "culture";
+}
+
+const { locale, section } = Astro.props;
+const isZh = locale === "zh";
+const prefix = `/${locale}`;
+
+const content = {
+  zh: {
+    brand: {
+      title: "品牌背书",
+      subtitle: "用研发、认证、工艺和长期交付能力，为功能性面料客户建立可信基础。",
+      eyebrow: "BRAND BACKING",
+      description: "TTK 涂泰克的品牌背书不是一句口号，而是由研发检测、绿色制造、稳定生产、质量追踪和多工艺协同共同组成的能力体系。",
+      cards: [
+        ["国家高新技术企业", "获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心、江苏省专精特新企业、江苏省企业技术中心。"],
+        ["国际权威认证", "通过 ISO 9001、ISO 14001、OHSAS 18001、Bluesign、OEKO-TEX STANDARD 100、RWS 等多项认证。具备美国 FDA 510(k)、欧盟 CE 认证。"],
+        ["AI 智能检测", "AI 来料预筛、AI 在线检测、AI 成品终检——三重视觉闭环，品质追溯精准到 0.1mm。"],
+        ["国际合作网络", "与 DUPONT、CLARIANT、TANREX、HUNTSMAN、nano-tex、TEXCOTE 等国际化工品牌建立长期合作。"],
+        ["九大部门", "干法涂层部、湿法涂层部、小湿法涂层部、贴膜复合部、转移涂层部、滚涂印花部、精品压光部、检测中心、贸易部，覆盖研发、生产、检测与贸易全链条。"],
+        ["研发检测中心", "拥有膜材测试、打样验证与功能指标评估能力，围绕 B2B 客户关心的稳定性、可追溯和指标表现建立长期服务能力。"],
+      ],
+    },
+    company: {
+      title: "关于涂泰克",
+      subtitle: "苏州涂泰克纺织科技集团有限公司，专注功能性纺织后整理与面料解决方案。",
+      eyebrow: "ABOUT TUTAIKE",
+      description: "公司位于江苏吴江盛泽纺织产业带，围绕后整理加工、面料开发、质量控制和贸易交付建立一站式服务能力。",
+      cards: [
+        ["26年深耕", "深耕功能性抗菌面料领域，起初为研发高科技军品面料、医用抗菌材料、民用功能面料的科研生产型企业。"],
+        ["全链条服务", "从原料到成品出货，形成研发-生产-检测-供应一站式服务体系。"],
+        ["150M+ 年产能", "面向批量交付、稳定生产和长期合作客户建立产能基础。"],
+        ["全球业务网络", "支持中文与英文业务沟通，服务国内外品牌、贸易商与开发团队。"],
+      ],
+    },
+    culture: {
+      title: "企业文化",
+      subtitle: "为功能而生，把专业、稳定、创新和共赢落实到每一次交付。",
+      eyebrow: "CULTURE",
+      description: "企业文化决定一家工厂如何面对复杂项目：是否愿意打磨细节、是否重视长期关系、是否能在变化中保持稳定。",
+      cards: [
+        ["使命", "以工艺赋能面料，让功能真正服务穿着场景。"],
+        ["愿景", "成为值得信赖的功能性纺织后整理伙伴。"],
+        ["价值观", "专业、稳定、创新、共赢。"],
+        ["企业精神", "BORN FOR FUNCTIONAL FABRIC, WE INSIST ON STANDARD OF HIGH-PERFORMANCE."],
+      ],
+    },
+  },
+  en: {
+    brand: {
+      title: "Brand Backing",
+      subtitle: "Building trust through R&D, certifications, process capability and stable long-term delivery.",
+      eyebrow: "BRAND BACKING",
+      description: "TTK brand backing is a capability system built around testing, green manufacturing, stable production, quality tracking and multi-process finishing.",
+      cards: [
+        ["National High-Tech Enterprise", "Recognized as a National High-Tech Enterprise and Jiangsu Provincial Engineering Technology Research Center."],
+        ["International Certifications", "ISO 9001, ISO 14001, OHSAS 18001, Bluesign, OEKO-TEX STANDARD 100, RWS, US FDA 510(k), EU CE."],
+        ["AI Intelligent Inspection", "Three visual gates: AI incoming pre-screen, AI in-line inspection, AI final audit. Traceable to 0.1mm."],
+        ["Global Partnership Network", "Long-term partnerships with DUPONT, CLARIANT, TANREX, HUNTSMAN, nano-tex, TEXCOTE."],
+        ["9 Departments", "Dry Coating, Wet Coating, Mini Wet Coating, Lamination, Transfer Coating, Roller Printing, Calendering, Test Centre, Trading Dept."],
+        ["R&D and Testing Centre", "Membrane testing, sampling validation and functional indicator assessment capabilities."],
+      ],
+    },
+    company: {
+      title: "About Tutaike",
+      subtitle: "Suzhou TTK Textile Technology Group, specializing in functional textile finishing and fabric solutions.",
+      eyebrow: "ABOUT TUTAIKE",
+      description: "Located in the Shengze textile industrial belt, providing one-stop services in fabric finishing, development, quality control and trade delivery.",
+      cards: [
+        ["26+ Years", "Deeply engaged in functional antimicrobial textiles since 2001."],
+        ["Full Chain Service", "From greige fabric to finished product, R&D-Production-Testing-Supply."],
+        ["150M+ Annual Capacity", "Built for bulk delivery, stable production and long-term partnerships."],
+        ["Global Business Network", "Chinese and English communication for brands, buyers, traders and development teams."],
+      ],
+    },
+    culture: {
+      title: "Culture",
+      subtitle: "Born for Functions: professional, stable, innovative and win-win in every delivery.",
+      eyebrow: "CULTURE",
+      description: "Culture shapes how a factory handles complex projects: attention to details, respect for long-term relationships and stable execution.",
+      cards: [
+        ["Mission", "Empower fabrics through finishing processes and make functions serve real wearing scenarios."],
+        ["Vision", "Become a trusted partner for functional textile finishing."],
+        ["Values", "Professional, stable, innovative and win-win."],
+        ["Spirit", "BORN FOR FUNCTIONAL FABRIC, WE INSIST ON STANDARD OF HIGH-PERFORMANCE."],
+      ],
+    },
+  },
+}[locale][section];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: isZh ? "首页" : "Home", item: `https://www.szttk.com.cn/${locale}/` },
+    { "@type": "ListItem", position: 2, name: isZh ? "关于我们" : "About", item: `https://www.szttk.com.cn/${locale}/about/` },
+    { "@type": "ListItem", position: 3, name: content.title, item: `https://www.szttk.com.cn/${locale}/about/${section}/` },
+  ],
+};
+
+const aboutPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  name: content.title,
+  headline: content.title,
+  description: content.subtitle,
+  inLanguage: locale === "zh" ? "zh-CN" : "en",
+  url: `https://www.szttk.com.cn/${locale}/about/${section}/`,
+  isPartOf: {
+    "@type": "WebSite",
+    name: isZh ? "苏州涂泰克纺织科技集团有限公司官网" : "TTK Tutaike Official Website",
+    url: "https://www.szttk.com.cn/",
+  },
+  about: {
+    "@type": "Organization",
+    name: isZh ? "苏州涂泰克纺织科技集团有限公司" : "Suzhou Tutaike Textile Technology Group Co., Ltd.",
+    alternateName: ["TTK", "Tutaike", "涂泰克"],
+    url: "https://www.szttk.com.cn/",
+  },
+  mainEntity: {
+    "@type": "Organization",
+    name: isZh ? "苏州涂泰克纺织科技集团有限公司" : "Suzhou Tutaike Textile Technology Group Co., Ltd.",
+    knowsAbout: content.cards.map(([title]) => title),
+  },
+};
+---
+
+<TailwindLayout
+  locale={locale}
+  title={`${content.title} - ${isZh ? "TTK 涂泰克" : "TTK Tutaike"}`}
+  description={content.subtitle}
+  currentPage="about"
+  structuredData={[aboutPageSchema, breadcrumbSchema]}
+>
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-30" src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=2200&q=80" alt={content.title} />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-3 text-[#a2d40a]">{content.eyebrow}</p>
+      <h1 class="mb-5 text-4xl font-black md:text-6xl">{content.title}</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-white/80">{content.subtitle}</p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href={`${prefix}/about/brand/`} class:list={["rounded-lg px-4 py-2 text-sm font-bold", section === "brand" ? "bg-[#a2d40a] text-[#001f61]" : "bg-white/10 text-white hover:bg-white/15"]}>{isZh ? "品牌背书" : "Brand Backing"}</a>
+        <a href={`${prefix}/about/company/`} class:list={["rounded-lg px-4 py-2 text-sm font-bold", section === "company" ? "bg-[#a2d40a] text-[#001f61]" : "bg-white/10 text-white hover:bg-white/15"]}>{isZh ? "关于涂泰克" : "About Tutaike"}</a>
+        <a href={`${prefix}/about/culture/`} class:list={["rounded-lg px-4 py-2 text-sm font-bold", section === "culture" ? "bg-[#a2d40a] text-[#001f61]" : "bg-white/10 text-white hover:bg-white/15"]}>{isZh ? "企业文化" : "Culture"}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.85fr_1.15fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">{content.eyebrow}</p>
+        <h2 class="mb-5 text-3xl font-black md:text-4xl">{content.title}</h2>
+        <p class="text-base leading-relaxed text-[#5a6874]">{content.description}</p>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2">
+        {content.cards.map(([title, text]) => (
+          <article class="ttk-tech-card bg-[#f5f7fb] p-6">
+            <span class="material-symbols-outlined mb-4 text-4xl text-[#001f61]">verified</span>
+            <h3 class="mb-2 text-xl font-black">{title}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:px-6 lg:grid-cols-2 lg:px-16">
+      <article class="ttk-card bg-white p-8">
+        <p class="ttk-eyebrow mb-2">TTK</p>
+        <h2 class="mb-4 text-2xl font-black">{isZh ? "我们做什么？" : "What TTK does"}</h2>
+        <p class="leading-relaxed text-[#5a6874]">{isZh ? "TTK 为客户提供功能性面料后整理、产品开发建议、工艺路线评估、打样与批量生产支持。" : "TTK supports functional textile finishing, product development advice, process route evaluation, sampling and bulk production."}</p>
+      </article>
+      <article class="ttk-card bg-white p-8">
+        <p class="ttk-eyebrow mb-2">TTK</p>
+        <h2 class="mb-4 text-2xl font-black">{isZh ? "适合哪些客户？" : "Who TTK serves"}</h2>
+        <p class="leading-relaxed text-[#5a6874]">{isZh ? "适合户外运动、工装防护、通勤功能、环保再生、秋冬保暖及功能时装品牌客户。" : "Outdoor, workwear, protective, commuter, recycled, thermal and functional fashion customers."}</p>
+      </article>
+    </div>
+  </section>
+</TailwindLayout>

@@ -1,0 +1,177 @@
+﻿---
+type IconItem = {
+  label: string;
+  en?: string;
+  icon?: string;
+  variant?: "function" | "scene";
+};
+
+type Props = {
+  items: IconItem[];
+  locale?: "zh" | "en";
+  limit?: number;
+};
+
+const { items, locale = "zh", limit = 6 } = Astro.props;
+const functionItems = items.filter((item) => item.variant !== "scene").slice(0, limit);
+const sceneItems = items.filter((item) => item.variant === "scene").slice(0, limit);
+const isZh = locale === "zh";
+
+const iconSvgMap: Record<string, string> = {
+  waterproof: '<path d="M12 2C8.2 6.7 6 10.2 6 13.4A6 6 0 0 0 18 13.4C18 10.2 15.8 6.7 12 2Z"/><path d="M9.4 14.2A3 3 0 0 0 12 16.5"/>',
+  windproof: '<path d="M4 9h9.2a2.3 2.3 0 1 0-2.1-3.2"/><path d="M4 13h13.3a2.7 2.7 0 1 1-2.4 3.8"/><path d="M4 17h7"/>',
+  breathable: '<path d="M4 9h9.2a2.3 2.3 0 1 0-2.1-3.2"/><path d="M4 13h13.3a2.7 2.7 0 1 1-2.4 3.8"/><path d="M4 17h7"/>',
+  stretch: '<path d="M8 4H4v4"/><path d="M16 4h4v4"/><path d="M8 20H4v-4"/><path d="M16 20h4v-4"/><path d="M4.7 4.7 9 9"/><path d="m15 9 4.3-4.3"/><path d="m9 15-4.3 4.3"/><path d="m15 15 4.3 4.3"/>',
+  recycle: '<path d="m7.5 7 1.4-2.5a2 2 0 0 1 3.5 0l.7 1.2"/><path d="M6 10 7.5 7l3.2.5"/><path d="m16.5 7 1.6 2.8a2 2 0 0 1-1.7 3H15"/><path d="m14.8 5.8 1.7 1.2-.3 3"/><path d="m16.5 17-1.4 2.5a2 2 0 0 1-3.5 0l-.7-1.2"/><path d="M18 14l-1.5 3-3.2-.5"/>',
+  lightweight: '<path d="M5 12c3-6 11-6 14 0"/><path d="M7 12c2 4 8 4 10 0"/><path d="M12 8v8"/>',
+  outdoor: '<path d="M3 19 9.5 8l4.2 7 2-3L21 19H3Z"/><path d="M9.5 8 11 19"/><path d="M15.7 12 17 19"/>',
+  rainwear: '<path d="M4 11a8 8 0 0 1 16 0H4Z"/><path d="M12 11v7a2 2 0 0 0 4 0"/><path d="M8 15h.1"/><path d="M7 19h.1"/><path d="M17 15h.1"/>',
+  cycling: '<circle cx="6.5" cy="17" r="3"/><circle cx="17.5" cy="17" r="3"/><path d="M9.5 17h3l2-6H10l-3.5 6"/><path d="M12 11 9.8 8"/><path d="M14.5 8h2"/><path d="M10 8h2.2"/>',
+  running: '<path d="M13 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m10 8 3 2 3-1"/><path d="m13 10-2 4 4 2"/><path d="m10 14-3 5"/><path d="m15 16 2 4"/><path d="M7 8l3-1"/>',
+  softshell: '<path d="M8 4 5 6v14h14V6l-3-2-2 3h-4L8 4Z"/><path d="M10 7v13"/><path d="M14 7v13"/><path d="M5 10h4"/><path d="M15 10h4"/>',
+  urban: '<path d="M4 20V8l6-3v15"/><path d="M10 20V4l10 4v12"/><path d="M7 10h.1"/><path d="M7 14h.1"/><path d="M14 10h.1"/><path d="M17 12h.1"/><path d="M14 16h.1"/><path d="M17 18h.1"/>',
+  eco: '<path d="M5 19c7-1 11-5 13-14-8 1-13 5-13 14Z"/><path d="M5 19c2.7-4.5 6.5-7.8 11-10"/>',
+};
+
+const iconAliasMap: Record<string, string> = {
+  "water-drop": "waterproof",
+  防水: "waterproof",
+  防泼水: "waterproof",
+  waterproof: "waterproof",
+  "water repellent": "waterproof",
+  wind: "windproof",
+  防风: "windproof",
+  windproof: "windproof",
+  air: "breathable",
+  透气: "breathable",
+  透湿: "breathable",
+  breathable: "breathable",
+  open_in_full: "stretch",
+  高弹: "stretch",
+  弹力: "stretch",
+  stretch: "stretch",
+  recycling: "recycle",
+  环保再生: "recycle",
+  recycled: "recycle",
+  recycle: "recycle",
+  轻量: "lightweight",
+  lightweight: "lightweight",
+  landscape: "outdoor",
+  mountain: "outdoor",
+  户外: "outdoor",
+  outdoor: "outdoor",
+  umbrella: "rainwear",
+  雨衣: "rainwear",
+  rainwear: "rainwear",
+  directions_bike: "cycling",
+  骑行: "cycling",
+  cycling: "cycling",
+  directions_run: "running",
+  跑步: "running",
+  running: "running",
+  checkroom: "softshell",
+  jacket: "softshell",
+  软壳: "softshell",
+  softshell: "softshell",
+  location_city: "urban",
+  city: "urban",
+  通勤: "urban",
+  urban: "urban",
+  eco: "eco",
+  环保服装: "eco",
+  "eco apparel": "eco",
+};
+
+const normalizeIcon = (item: IconItem) => {
+  const icon = item.icon?.toLowerCase();
+  const label = item.label?.toLowerCase();
+  const en = item.en?.toLowerCase();
+  return iconAliasMap[icon || ""] || iconAliasMap[item.icon || ""] || iconAliasMap[label || ""] || iconAliasMap[en || ""] || iconAliasMap[item.label] || "waterproof";
+};
+const iconSvg = (item: IconItem) => iconSvgMap[normalizeIcon(item)] || iconSvgMap.waterproof;
+const iconTitle = (item: IconItem) => [item.label, item.en].filter(Boolean).join(" / ");
+---
+
+{functionItems.length || sceneItems.length ? (
+  <div class="product-mini-icons">
+    {functionItems.length ? (
+      <div class="product-mini-icon-row">
+        <span class="product-mini-icon-title">{isZh ? "功能图标" : "Functions"}</span>
+        <div class="product-mini-icon-list">
+          {functionItems.map((item) => (
+            <span class="product-mini-icon" title={iconTitle(item)} aria-label={iconTitle(item)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={iconSvg(item)}></svg>
+            </span>
+          ))}
+        </div>
+      </div>
+    ) : null}
+    {sceneItems.length ? (
+      <div class="product-mini-icon-row">
+        <span class="product-mini-icon-title">{isZh ? "场景图标" : "Scenarios"}</span>
+        <div class="product-mini-icon-list">
+          {sceneItems.map((item) => (
+            <span class="product-mini-icon is-scene" title={iconTitle(item)} aria-label={iconTitle(item)}>
+              <svg viewBox="0 0 24 24" aria-hidden="true" set:html={iconSvg(item)}></svg>
+            </span>
+          ))}
+        </div>
+      </div>
+    ) : null}
+  </div>
+) : null}
+
+<style>
+  .product-mini-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .product-mini-icon-row {
+    align-items: center;
+    display: flex;
+    gap: 10px;
+  }
+
+  .product-mini-icon-title {
+    color: #001f61;
+    flex: 0 0 58px;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+  }
+
+  .product-mini-icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .product-mini-icon {
+    align-items: center;
+    background: #fff;
+    border: 2px solid #141414;
+    border-radius: 999px;
+    color: #111;
+    display: inline-flex;
+    height: 34px;
+    justify-content: center;
+    width: 34px;
+  }
+
+  .product-mini-icon.is-scene {
+    border-radius: 8px;
+  }
+
+  .product-mini-icon svg {
+    fill: none;
+    height: 21px;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.9;
+    width: 21px;
+  }
+</style>

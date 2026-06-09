@@ -1,0 +1,301 @@
+{
+    "_appVersion": 5000000,
+    "_dataVersion": 0,
+    "_saveTime": "2025-12-26_15-50-04",
+    "material": {
+        "name": "TTKAMCB210004-01正",
+        "physicalConfig": {
+            "bendingBiasRatio": 2000,
+            "bendingWarpRatio": 2000,
+            "bendingWeftRatio": 2000,
+            "bucklingRatioBiasRatio": 0,
+            "bucklingRatioWarpRatio": 0,
+            "bucklingRatioWeftRatio": 0,
+            "bucklingStiffBiasRatio": 1,
+            "bucklingStiffWarpRatio": 1,
+            "bucklingStiffWeftRatio": 1,
+            "className": "Default",
+            "dynamicFrictionCoefficient": 0.03,
+            "physicalMeasureData": {
+                "bendingTest": {
+                    "biasLength": 0,
+                    "warpLength": 0,
+                    "weftLength": 0
+                },
+                "composition": "Undefined",
+                "element": "Unselected",
+                "fabricType": "Woven",
+                "size": [
+                    220,
+                    30
+                ],
+                "stretchTest": {
+                    "biasForce": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "biasLength": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "warpForce": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "warpLength": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "warpMaxLength": 0,
+                    "weftForce": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "weftLength": [
+                        0,
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "weftMaxLength": 0
+                },
+                "stripType": "Normal",
+                "thickness": 0,
+                "type": "Undefined",
+                "weight": 0
+            },
+            "shearing": 10000,
+            "shearingFourthRatio": 0,
+            "shearingSecondRatio": 0,
+            "shearingThirdRatio": 0,
+            "simulationMode": 0,
+            "staticFrictionCoefficient": 0.03,
+            "stretchWarpRatio": 150000,
+            "stretchWarpSecondRatio": 0,
+            "stretchWarpThirdRatio": 0,
+            "stretchWeftRatio": 150000,
+            "stretchWeftSecondRatio": 0,
+            "stretchWeftThirdRatio": 0,
+            "subName": "Default",
+            "thickness": 0.5,
+            "version": 1,
+            "weight": 300
+        },
+        "renderConfig": {
+            "back": {
+                "alpha": {
+                    "value": 1
+                },
+                "baseColor": {
+                    "cmyk": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "colorBlendMode": "Multiply",
+                    "texture": {
+                        "angle": 0,
+                        "canvas": null,
+                        "ddsPath": "",
+                        "flipX": false,
+                        "flipY": false,
+                        "height": 88.60365295,
+                        "offset": [
+                            0,
+                            0
+                        ],
+                        "path": "textures/TTKAMCB210004-01正_Back_Diffuse.jpg",
+                        "width": 108.83899689
+                    },
+                    "value": [
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                "coatColor": [
+                    1,
+                    1,
+                    1
+                ],
+                "coatColorCMYK": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "coatIOR": 1.5,
+                "coatRoughness": 0.2,
+                "coatUseNormal": false,
+                "coatWeight": 0,
+                "displacement": {
+                    "edgeLength": 4,
+                    "offset": 0,
+                    "value": 3
+                },
+                "frontScale": 1,
+                "glossWithAnisotropy": {
+                    "isAnisotropic": false,
+                    "value": 0.19999999,
+                    "valueU": 0.19999999,
+                    "valueV": 0.19999999
+                },
+                "glossiness": {
+                    "value": 0.19999999
+                },
+                "indexOfRefraction": 1.5,
+                "ior": 1.5,
+                "isSpecularPass": false,
+                "isTransparent": false,
+                "isUniform": false,
+                "metalness": {
+                    "value": 0
+                },
+                "normal": {
+                    "value": 1
+                },
+                "reflection": 0.15000001,
+                "renderType": "Matte",
+                "sideLight": 0,
+                "sideScale": 1,
+                "specular": {
+                    "value": [
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                "translucency": 0,
+                "transparentOptimizeScale": 0
+            },
+            "front": {
+                "alpha": {
+                    "value": 1
+                },
+                "baseColor": {
+                    "cmyk": [
+                        0,
+                        0,
+                        0,
+                        0
+                    ],
+                    "colorBlendMode": "Multiply",
+                    "texture": {
+                        "angle": 0,
+                        "canvas": null,
+                        "ddsPath": "",
+                        "flipX": false,
+                        "flipY": false,
+                        "height": 103.54732513,
+                        "offset": [
+                            0,
+                            0
+                        ],
+                        "path": "textures/TTKAMCB210004-01正_Front_Diffuse.jpg",
+                        "width": 122.21632385
+                    },
+                    "value": [
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                "coatColor": [
+                    1,
+                    1,
+                    1
+                ],
+                "coatColorCMYK": [
+                    0,
+                    0,
+                    0,
+                    0
+                ],
+                "coatIOR": 1.5,
+                "coatRoughness": 0.2,
+                "coatUseNormal": false,
+                "coatWeight": 0,
+                "displacement": {
+                    "edgeLength": 4,
+                    "offset": 0,
+                    "value": 3
+                },
+                "frontScale": 1,
+                "glossWithAnisotropy": {
+                    "isAnisotropic": false,
+                    "value": 0.19999999,
+                    "valueU": 0.19999999,
+                    "valueV": 0.19999999
+                },
+                "glossiness": {
+                    "value": 0.19999999
+                },
+                "indexOfRefraction": 1.5,
+                "ior": 1.5,
+                "isSpecularPass": false,
+                "isTransparent": false,
+                "isUniform": false,
+                "metalness": {
+                    "value": 0
+                },
+                "normal": {
+                    "value": 1
+                },
+                "reflection": 0.15000001,
+                "renderType": "Matte",
+                "sideLight": 0,
+                "sideScale": 1,
+                "specular": {
+                    "value": [
+                        1,
+                        1,
+                        1
+                    ]
+                },
+                "translucency": 0,
+                "transparentOptimizeScale": 0
+            },
+            "side": {
+                "sameWithFront": true
+            },
+            "surfaceMaterials": [
+            ]
+        }
+    },
+    "metadata": {
+        "_appName": "Style3DFabric",
+        "_appVersion": "V5.0.370",
+        "_fileName": "",
+        "_lastSaveTime": "2025-12-26:15:50:03",
+        "_typeName": "sfab",
+        "_version": 212,
+        "hdThumb": "hdPreview.png",
+        "preview": "",
+        "style3DWeb": {
+            "cloudTimestamp": "",
+            "extarId": "",
+            "localTimestamp": "",
+            "uuid": ""
+        },
+        "thumb": "preview.png",
+        "thumb1": "",
+        "thumb2": ""
+    }
+}

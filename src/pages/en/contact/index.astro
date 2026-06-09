@@ -1,4 +1,153 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getContactDepartments } from "@/lib/cms";
+
+const contacts = (await getContactDepartments()).map((contact) => ({
+  department: contact.departmentEn,
+  name: contact.personEn,
+  mobile: contact.mobile,
+  phone: contact.phone,
+  fax: contact.fax,
+  email: contact.email,
+  note: contact.noteEn,
+}));
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${new URL("/en/contact/", Astro.site).href}#page`,
+  name: "Contact TTK Tutaike",
+  description: "Contact TTK Tutaike for functional fabrics, coating, lamination, calendering and textile finishing inquiries.",
+  url: new URL("/en/contact/", Astro.site).href,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: {
+    "@id": new URL("#organization", Astro.site).href,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+86-400-600-1771",
+    email: "ttk@szttk.com.cn",
+    contactType: "customer service",
+    areaServed: ["China", "Worldwide"],
+    availableLanguage: ["Chinese", "English"],
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:30",
+      closes: "17:30",
+    },
+  },
+};
 ---
-import InnerPage from '@/components/InnerPage.astro';
----
-<InnerPage locale="en" kind="contact" />
+
+<TailwindLayout locale="en" title="Contact - TTK Tutaike" description="Contact TTK Tutaike Textile Technology Group for functional fabrics, coating, lamination, calendering and textile finishing inquiries." currentPage="contact" structuredData={contactSchema}>
+  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">CONTACT TTK</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">Contact Us</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">Submit your fabric needs, application scenario and target functions. We will help evaluate product direction, process route and quotation.</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div class="space-y-6">
+        <div class="ttk-card bg-[#f5f7fb] p-6">
+          <p class="ttk-eyebrow mb-2">COMPANY</p>
+          <h2 class="mb-4 text-2xl font-black">Company Information</h2>
+          <div class="space-y-3 text-sm text-gray-600">
+            <p><strong class="text-[#1e2a3a]">Name: </strong>Suzhou Tutaike Textile Technology Group Co., Ltd.</p>
+            <p><strong class="text-[#1e2a3a]">Address: </strong>No.1599, South Third Ring Road, Shengze Town, Wujiang, Jiangsu, China</p>
+            <p><strong class="text-[#1e2a3a]">Hotline: </strong>400-600-1771</p>
+            <p><strong class="text-[#1e2a3a]">Email: </strong>ttk@szttk.com.cn</p>
+            <p><strong class="text-[#1e2a3a]">Website: </strong>www.szttk.com.cn</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {["Head Office", "R&D Testing Center", "Production Factory", "Business Service Center"].map((item) => (
+            <div class="ttk-tech-card p-5">
+              <span class="material-symbols-outlined mb-3 text-3xl text-[#001f61]">location_on</span>
+              <h3 class="font-bold">{item}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#4a5568]">Shengze, Wujiang, Jiangsu, China</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <form id="contact-form" class="ttk-card bg-[#f5f7fb] p-6 md:p-8">
+        <p class="ttk-eyebrow mb-2">INQUIRY</p>
+        <h2 class="mb-6 text-2xl font-black">Send Inquiry</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block text-sm font-semibold">Name<input name="name" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="Your name" /></label>
+          <label class="block text-sm font-semibold">Phone<input name="phone" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="Your phone" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">Email<input name="email" type="email" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="Your email" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">Inquiry Type<select name="type" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]"><option>Product Inquiry</option><option>Process Sampling</option><option>Quotation</option><option>Other Cooperation</option></select></label>
+          <label class="block text-sm font-semibold md:col-span-2">Details<textarea name="message" required class="mt-2 min-h-36 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="Describe base fabric, application, target functions, quantity or lead time"></textarea></label>
+        </div>
+        <button type="submit" class="mt-6 rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">Submit Inquiry</button>
+        <p id="contact-form-status" class="mt-3 text-sm text-[#4a5568]">Submitting opens your email client. Please confirm and send to ttk@szttk.com.cn.</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">DEPARTMENT CONTACTS</p>
+        <h2 class="text-3xl font-black md:text-4xl">Department Contacts</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {contacts.map((contact) => (
+          <article class="ttk-tech-card p-6">
+            <p class="ttk-eyebrow mb-2">{contact.department}</p>
+            <h3 class="mb-4 text-xl font-black">{contact.name || contact.department}</h3>
+            <div class="space-y-2 text-sm text-gray-600">
+              {contact.mobile ? <p>Mobile: {contact.mobile}</p> : null}
+              {contact.phone ? <p>Phone: {contact.phone}</p> : null}
+              {contact.fax ? <p>Fax: {contact.fax}</p> : null}
+              {contact.email ? <p class="break-all">Email: {contact.email}</p> : null}
+              {contact.note ? <p class="text-xs leading-relaxed text-[#5a6874]">{contact.note}</p> : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
+
+<script>
+  const contactForm = document.getElementById("contact-form") as HTMLFormElement | null;
+  const contactStatus = document.getElementById("contact-form-status");
+
+  contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const type = String(formData.get("type") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !phone || !message) {
+      contactStatus && (contactStatus.textContent = "Please fill in name, phone and inquiry details.");
+      return;
+    }
+
+    const subject = `Website Inquiry - ${type} - ${name}`;
+    const body = [
+      `Name: ${name}`,
+      `Phone: ${phone}`,
+      `Email: ${email || "Not provided"}`,
+      `Inquiry Type: ${type}`,
+      "",
+      "Details:",
+      message,
+      "",
+      "Source: TTK website contact form",
+    ].join("\n");
+
+    contactStatus && (contactStatus.textContent = "Opening your email client. Please confirm and send the email.");
+    window.location.href = `mailto:ttk@szttk.com.cn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

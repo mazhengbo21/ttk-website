@@ -1,4 +1,56 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getEnProcesses } from "@/lib/en-page-data";
+
+const processes = await getEnProcesses();
 ---
-import ProcessCenter from '@/components/ProcessCenter.astro';
----
-<ProcessCenter locale="en" />
+
+<TailwindLayout locale="en" title="Processes - TTK Tutaike" description="TTK process center: dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering." currentPage="processes">
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=2200&q=80" alt="Process center" />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PROCESS CENTER</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">Processes</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">Seven core textile finishing processes covering functional layers, membrane structures, surface effects and hand-feel optimization.</p>
+      <a href="/en/processes/compare/" class="mt-8 inline-flex rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">View Process Comparison</a>
+    </div>
+  </section>
+
+  <section class="ttk-data-strip py-12 text-white">
+    <div class="mx-auto grid max-w-[1440px] grid-cols-2 gap-8 px-4 text-center md:grid-cols-4 md:px-6 lg:px-16">
+      <div><p class="text-4xl font-black">7+</p><p class="mt-2 text-sm text-white/70">Core Processes</p></div>
+      <div><p class="text-4xl font-black">5</p><p class="mt-2 text-sm text-white/70">Flow Nodes</p></div>
+      <div><p class="text-4xl font-black">B2B</p><p class="mt-2 text-sm text-white/70">Sampling & Bulk</p></div>
+      <div><p class="text-4xl font-black">QC</p><p class="mt-2 text-sm text-white/70">Inspection Tracking</p></div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="ttk-eyebrow mb-2">TECHNOLOGY MATRIX</p>
+          <h2 class="text-3xl font-black md:text-4xl">Textile Finishing Matrix</h2>
+        </div>
+        <p class="max-w-xl text-sm leading-relaxed text-[#4a5568]">Each process is evaluated by base fabric, target function, hand feel and bulk production stability.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {processes.map((process) => (
+          <a href={`/en/processes/${process.slug}/`} class="ttk-tech-card group overflow-hidden">
+            <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={process.image} alt={process.name} />
+            <div class="p-6">
+              <p class="ttk-eyebrow mb-2">PROCESS</p>
+              <h2 class="mb-3 text-2xl font-black">{process.name}</h2>
+              <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{process.summary}</p>
+              <div class="mb-5 grid grid-cols-2 border border-[#e2e8f0]">
+                <div class="border-r border-[#e2e8f0] p-3"><span class="ttk-spec-label">Flow</span><strong class="block text-sm">{process.flow.length} Steps</strong></div>
+                <div class="p-3"><span class="ttk-spec-label">Capability</span><strong class="block text-sm">{process.features.length} Items</strong></div>
+              </div>
+              <span class="text-sm font-bold text-[#001f61]">View Process Detail →</span>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

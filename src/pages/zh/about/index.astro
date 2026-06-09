@@ -1,4 +1,162 @@
 ---
-import InnerPage from '@/components/InnerPage.astro';
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const milestones = [
+  { year: "2001", text: "公司成立，扎根盛泽纺织产业带，建立面料整理与生产基础。" },
+  { year: "2004", text: "引进先进涂层设备，拓展干法涂层与湿法涂层能力。" },
+  { year: "2009", text: "建立贴膜复合产线，形成多工艺协同服务能力。" },
+  { year: "2012", text: "获评国家高新技术企业，成立研发检测中心。" },
+  { year: "2015", text: "通过 Bluesign、OEKO-TEX 认证，获得自营进出口权。" },
+  { year: "2017", text: "成立医疗防护用品部门，获 FDA 510(k) 和欧盟 CE 认证。" },
+  { year: "2020", text: "新冠疫情期间为抗疫提供医用防护面料与成品。" },
+  { year: "2024", text: "推出涂睿特®与涂睿适®自有品牌膜材，布局全球销售网络。" },
+];
+
+const values = [
+  { title: "使命", text: "以工艺赋能面料，让功能真正服务穿着场景。", icon: "flag" },
+  { title: "愿景", text: "成为值得信赖的功能性纺织后整理伙伴。", icon: "visibility" },
+  { title: "价值观", text: "专业、稳定、创新、共赢。", icon: "star" },
+  { title: "企业精神", text: "為功能面料而生，我們執著於高標準。", icon: "bolt" },
+];
+
+const certifications = [
+  "ISO 9001", "ISO 14001", "OHSAS 18001", "Bluesign®", "OEKO-TEX® STANDARD 100", "RWS",
+  "FDA 510(k)", "EU CE", "国家高新技术企业", "江苏省专精特新企业", "苏州市绿色工厂"
+];
 ---
-<InnerPage locale="zh" kind="about" />
+
+<TailwindLayout locale="zh" title="关于我们 - 苏州涂泰克纺织科技集团" description="了解苏州涂泰克纺织科技集团有限公司的品牌背书、公司能力、企业文化与发展历程。" currentPage="about">
+  <!-- Hero -->
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-24 text-white md:py-32">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=2200&q=80" alt="涂泰克工厂与研发" />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-3 text-[#a2d40a]">BORN FOR FUNCTIONS</p>
+      <h1 class="mb-5 text-5xl font-black md:text-7xl">涂泰克</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-white/80">
+        苏州涂泰克纺织科技集团有限公司，专注功能性纺织后整理、工艺开发与面料解决方案，提供从基布到成品的一站式支持。
+      </p>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/zh/about/brand/" class="rounded-lg bg-[#a2d40a] px-5 py-2.5 text-sm font-bold text-[#001f61]">品牌背书</a>
+        <a href="/zh/about/company/" class="rounded-lg bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/15">关于涂泰克</a>
+        <a href="/zh/about/culture/" class="rounded-lg bg-white/10 px-5 py-2.5 text-sm font-bold text-white hover:bg-white/15">企业文化</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Company Overview -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">ABOUT TTK</p>
+        <h2 class="mb-5 text-3xl font-black md:text-4xl">功能性纺织后整理专家</h2>
+        <p class="mb-4 leading-relaxed text-[#5a6874]">
+          TTK 涂泰克®是一家拥有自营进出口权，通过 ISO 9001 质量管理体系认证的企业，并经过 Bluesign®、RWS、OEKO-TEX STANDARD 100 等多项国内外权威认证。
+        </p>
+        <p class="mb-4 leading-relaxed text-[#5a6874]">
+          公司主要从事纺织成品销售及各种面料后整理代加工。作为聚焦功能性面料的科研型生产企业，公司构建了从源头到终端的全链条服务能力。
+        </p>
+        <p class="leading-relaxed text-[#5a6874]">
+          TTK 涂泰克®为国家双白名单企业，深耕功能性抗菌面料 26 年，获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心、江苏省专精特新企业、江苏省企业技术中心等荣誉。
+        </p>
+      </div>
+      <div class="grid grid-cols-3 gap-4">
+        <div class="ttk-tech-card bg-[#f5f7fb] p-6 text-center"><span class="ttk-spec-label">Experience</span><p class="text-4xl font-black text-[#001f61]">26+</p><p class="mt-2 text-sm text-[#5a6874]">行业经验</p></div>
+        <div class="ttk-tech-card bg-[#f5f7fb] p-6 text-center"><span class="ttk-spec-label">Departments</span><p class="text-4xl font-black text-[#001f61]">9+</p><p class="mt-2 text-sm text-[#5a6874]">生产部门</p></div>
+        <div class="ttk-tech-card bg-[#f5f7fb] p-6 text-center"><span class="ttk-spec-label">Capacity</span><p class="text-4xl font-black text-[#001f61]">150M+</p><p class="mt-2 text-sm text-[#5a6874]">年产能</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brand Backing -->
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">BRAND BACKING</p>
+        <h2 class="text-3xl font-black md:text-4xl">品牌背书与可信能力</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        <article class="ttk-tech-card p-6">
+          <span class="material-symbols-outlined mb-4 text-4xl text-[#001f61]">science</span>
+          <h3 class="mb-2 text-xl font-bold">AI 智能检测</h3>
+          <p class="text-sm leading-relaxed text-[#5a6874]">AI 来料预筛、AI 在线检测、AI 成品终检——三重视觉闭环，品质追溯精准到 0.1mm。</p>
+        </article>
+        <article class="ttk-tech-card p-6">
+          <span class="material-symbols-outlined mb-4 text-4xl text-[#001f61]">workspace_premium</span>
+          <h3 class="mb-2 text-xl font-bold">国际认证体系</h3>
+          <p class="text-sm leading-relaxed text-[#5a6874]">ISO 9001、Bluesign®、OEKO-TEX® STANDARD 100、RWS、FDA 510(k)、EU CE 等多重认证。</p>
+        </article>
+        <article class="ttk-tech-card p-6">
+          <span class="material-symbols-outlined mb-4 text-4xl text-[#001f61]">precision_manufacturing</span>
+          <h3 class="mb-2 text-xl font-bold">九大生产部门</h3>
+          <p class="text-sm leading-relaxed text-[#5a6874]">干法涂层、湿法涂层、小湿法涂层、贴膜复合、转移涂层、滚涂印花、精品压光、检测中心、贸易部。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- Timeline -->
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-12 px-4 md:px-6 lg:grid-cols-2 lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">MILESTONES</p>
+        <h2 class="mb-8 text-3xl font-black md:text-4xl">发展历程</h2>
+        <div class="space-y-4">
+          {milestones.map((m) => (
+            <div class="ttk-card bg-[#f5f7fb] p-5 border border-[rgba(0,31,97,0.14)]">
+              <p class="mb-1 font-mono text-lg font-black text-[#001f61]">{m.year}</p>
+              <p class="text-sm leading-relaxed text-[#5a6874]">{m.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p class="ttk-eyebrow mb-2">CULTURE</p>
+        <h2 class="mb-8 text-3xl font-black md:text-4xl">企业文化</h2>
+        <div class="grid gap-5">
+          {values.map((v) => (
+            <article class="ttk-cta-band p-6 text-white">
+              <div class="flex items-center gap-3 mb-2">
+                <span class="material-symbols-outlined text-xl text-[#a2d40a]">{v.icon}</span>
+                <h3 class="text-xl font-bold text-[#a2d40a]">{v.title}</h3>
+              </div>
+              <p class="text-sm leading-relaxed text-white/80">{v.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Certifications -->
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2">CERTIFICATIONS</p>
+      <h2 class="mb-8 text-3xl font-black md:text-4xl">资质认证</h2>
+      <div class="grid grid-cols-2 gap-3 md:grid-cols-4 lg:grid-cols-6">
+        {certifications.map((cert) => (
+          <div class="flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-white px-4 py-3">
+            <span class="material-symbols-outlined text-lg text-[#a2d40a]">verified</span>
+            <span class="text-sm font-medium text-[#1e2a3a]">{cert}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="bg-white px-4 py-16 md:px-6 lg:px-16">
+    <div class="mx-auto max-w-[1440px]">
+      <div class="rounded-lg bg-[#001f61] px-8 py-12 text-white md:px-16 md:py-16">
+        <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+          <div>
+            <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">JOIN TTK</p>
+            <h2 class="mb-3 text-2xl font-semibold md:text-3xl">加入涂泰克</h2>
+            <p class="max-w-xl text-sm leading-relaxed text-white/70">我们正在寻找对功能性纺织充满热情的人才，一起推动行业创新。</p>
+          </div>
+          <a href="/zh/contact/" class="inline-flex shrink-0 items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808]">联系我们 <span class="material-symbols-outlined text-base">arrow_forward</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
+

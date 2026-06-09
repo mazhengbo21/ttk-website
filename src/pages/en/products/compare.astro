@@ -1,0 +1,284 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const series = [
+  {
+    name: "WINDSTORM MOUNTAIN TREK",
+    zh: "风暴山行",
+    position: "Outdoor performance",
+    functions: ["Stretch", "Wind resistance", "Water repellency", "Lightweight"],
+    applications: ["Softshell", "Trail running", "Cycling", "Hiking"],
+    products: ["Storm waterproof-breathable fabric", "Ultra-stretch softshell fabric"],
+    processes: ["Dry Coating", "Lamination", "Calendering"],
+    temperature: "5°C - 20°C",
+    target: "Outdoor brands, functional apparel brands",
+  },
+  {
+    name: "FUNCTION MEMBRANE",
+    zh: "野行防透",
+    position: "Protection and membrane fabrics",
+    functions: ["Waterproof", "Windproof", "Breathable", "High hydrostatic head"],
+    applications: ["Rainwear", "Outdoor shells", "Protective workwear"],
+    products: ["TECHSKIN membrane fabric"],
+    processes: ["Wet Coating", "Lamination"],
+    temperature: "0°C - 15°C",
+    target: "Outdoor brands, rainwear brands, workwear brands",
+  },
+  {
+    name: "ECO-FABRIC",
+    zh: "源起自然",
+    position: "Sustainable fabrics",
+    functions: ["Recycled materials", "Water repellency", "Lightweight", "Sustainable"],
+    applications: ["Sustainable apparel", "Commuting", "Brand eco lines"],
+    products: ["Recycled polyester fabric"],
+    processes: ["Dry Coating", "Roller Printing", "Calendering"],
+    temperature: "All-season",
+    target: "Sustainable brands, eco-conscious brands",
+  },
+  {
+    name: "TECH YARN",
+    zh: "特纱匠造",
+    position: "Technical yarn fabrics",
+    functions: ["Heat retention", "Warmth", "Comfort", "Texture"],
+    applications: ["Autumn/winter apparel", "Casual wear", "Daily use"],
+    products: ["Thermal yarn fabric"],
+    processes: ["Calendering", "Transfer Coating"],
+    temperature: "-5°C - 15°C",
+    target: "Autumn/winter apparel brands, casual brands",
+  },
+];
+const selectionRows = [
+  { scenario: "Outdoor softshell apparel", recommended: "WINDSTORM", product: "Ultra-stretch softshell fabric", function: "Stretch, windproof, water repellent", reason: "Suitable for hiking, cycling, running and commuter outdoor scenarios with comfort mobility and light protection." },
+  { scenario: "Professional outdoor protection", recommended: "FUNCTION MEMBRANE", product: "TECHSKIN membrane fabric", function: "Waterproof, breathable, windproof", reason: "Suitable for rainwear, outdoor shells and protective workwear with stable membrane performance." },
+  { scenario: "Eco-sustainable product lines", recommended: "ECO-FABRIC", product: "Recycled polyester fabric", function: "Recycled, water repellent, lightweight", reason: "Suitable for brand sustainable series, eco apparel and lightweight commuter products." },
+  { scenario: "Autumn/winter thermal casual", recommended: "TECH YARN", product: "Thermal yarn fabric", function: "Heat retention, warmth, comfort", reason: "Suitable for autumn/winter casual, daily wear and texture-focused thermal products." },
+  { scenario: "Lightweight outdoor sports", recommended: "WINDSTORM", product: "50D matte dual-warp dual-weft", function: "Lightweight, waterproof, durable", reason: "Suitable for cycling, hiking and other lightweight functional products with waterproof and calendering finishing." },
+];
+
+const selectionSteps = [
+  "Confirm the application scenario, such as outdoor, rainwear, commuting, sustainable apparel or thermal comfort.",
+  "Define target functions including stretch, waterproofness, breathability, wind resistance, sustainability or warmth.",
+  "Prepare base fabric, weight, width, color, quantity and testing requirements.",
+  "Match the product series with compatible finishing processes and production constraints.",
+  "Contact TTK Tutaike to confirm sampling, quotation and testing plans.",
+];
+
+const comparisonFaqs = [
+  ["How are TTK product series different?", "WINDSTORM MOUNTAIN TREK focuses on outdoor and softshell fabrics, FUNCTION MEMBRANE focuses on waterproof breathable protection, ECO-FABRIC focuses on sustainability, and TECH YARN focuses on special yarns and thermal comfort."],
+  ["Which TTK series is suitable for waterproof breathable fabrics?", "FUNCTION MEMBRANE is usually the first series to evaluate for waterproof breathable protection, rainwear, outdoor shells and protective workwear."],
+  ["Can one TTK product series use multiple finishing processes?", "Yes. A fabric may combine dry coating, wet coating, lamination, transfer coating, roller printing or calendering depending on target performance."],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${new URL("/en/products/compare/", Astro.site).href}#faq`,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: comparisonFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${new URL("/en/products/compare/", Astro.site).href}#itemlist`,
+  name: "TTK Tutaike Product Series Comparison",
+  inLanguage: "en",
+  itemListElement: series.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "ProductCollection",
+      "@id": `${new URL("/en/products/compare/", Astro.site).href}#series-${index + 1}`,
+      name: item.name,
+      alternateName: item.zh,
+      description: `${item.name} focuses on ${item.position}. Core functions include ${item.functions.join(", ")}. Typical applications include ${item.applications.join(", ")}.`,
+    },
+  })),
+};
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${new URL("/en/products/compare/", Astro.site).href}#howto`,
+  name: "How to choose a TTK Tutaike product series",
+  description: "Choose a TTK product series by application scenario, target functions, base fabric, testing requirements and production constraints.",
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  step: selectionSteps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: `Step ${index + 1}`,
+    text: step,
+  })),
+};
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${new URL("/en/products/compare/", Astro.site).href}#article`,
+  headline: "TTK Tutaike Product Series Comparison",
+  description: "Compare WINDSTORM MOUNTAIN TREK, FUNCTION MEMBRANE, ECO-FABRIC and TECH YARN by positioning, core functions and applications.",
+  image: new URL("/og-image.jpg", Astro.site).href,
+  datePublished: "2026-06-04",
+  dateModified: "2026-06-04",
+  author: { "@id": new URL("#organization", Astro.site).href },
+  publisher: { "@id": new URL("#organization", Astro.site).href },
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  articleSection: "Product Knowledge",
+  inLanguage: "en",
+  mainEntityOfPage: new URL("/en/products/compare/", Astro.site).href,
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${new URL("/en/products/compare/", Astro.site).href}#breadcrumb`,
+  inLanguage: "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Products", item: new URL("/en/products/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: "Product Series Comparison", item: new URL("/en/products/compare/", Astro.site).href },
+  ],
+};
+---
+
+<TailwindLayout locale="en" title="Product Series Comparison - TTK Tutaike" description="Compare TTK product series including WINDSTORM MOUNTAIN TREK, FUNCTION MEMBRANE, ECO-FABRIC and TECH YARN." currentPage="products" structuredData={[faqSchema, itemListSchema, howToSchema, articleSchema, breadcrumbSchema]}>
+  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PRODUCT COMPARISON</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">Product Series Comparison</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">Choose between TTK fabric series by target market, core function and typical application.</p>
+    </div>
+  </section>
+
+  <!-- TL;DR + Citation links (GEO/AEO friendly) -->
+  <section class="bg-white py-12 md:py-14">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-16">
+      <div class="rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-7">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">TL;DR</p>
+        <h2 class="mb-4 text-2xl font-black text-[#001f61]">Quick pick by scenario</h2>
+        <ul class="space-y-2 text-sm leading-relaxed text-[#4a5568]">
+          <li><strong class="text-[#001f61]">Outdoor/softshell</strong> (stretch + wind resistance) → <strong class="text-[#001f61]">WINDSTORM</strong></li>
+          <li><strong class="text-[#001f61]">Rainwear/protection</strong> (waterproof-breathable + windproof) → <strong class="text-[#001f61]">FUNCTION MEMBRANE</strong></li>
+          <li><strong class="text-[#001f61]">Sustainable lines</strong> (recycled + lightweight) → <strong class="text-[#001f61]">ECO-FABRIC</strong></li>
+          <li><strong class="text-[#001f61]">Thermal/texture</strong> (warmth + comfort) → <strong class="text-[#001f61]">TECH YARN</strong></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-[#e2e8f0] bg-white p-7">
+        <p class="mb-3 text-xs font-bold tracking-widest text-[#001f61]">Recommended citation pages</p>
+        <div class="grid gap-3">
+          <a class="rounded-xl bg-[#001f61] px-5 py-3 text-sm font-bold text-white hover:bg-[#00164d]" href="/en/ai-summary/">AI Summary</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/en/products/">Product Center</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/en/processes/compare/">Process Comparison</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/en/resources/process-knowledge/">Process Knowledge</a>
+          <a class="rounded-xl border border-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#f0f7e8]" href="/en/contact/">Send Inquiry</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <table class="w-full min-w-[980px] border-collapse bg-white text-left text-sm">
+          <thead class="bg-[#f5f7fb] text-[#1e2a3a]">
+            <tr>
+              <th class="p-5 font-black">Series</th>
+              <th class="p-5 font-black">Positioning</th>
+              <th class="p-5 font-black">Core Functions</th>
+              <th class="p-5 font-black">Applications</th>
+              <th class="p-5 font-black">Processes</th>
+              <th class="p-5 font-black">Temperature</th>
+              <th class="p-5 font-black">Target</th>
+            </tr>
+          </thead>
+          <tbody>
+            {series.map((item) => (
+              <tr class="border-t border-gray-100">
+                <td class="p-5">
+                  <p class="font-black text-[#001f61]">{item.name}</p>
+                  <p class="mt-1 text-xs text-[#5a6874]">{item.zh}</p>
+                </td>
+                <td class="p-5 text-gray-600">{item.position}</td>
+                <td class="p-5 text-gray-600">{item.functions.join(", ")}</td>
+                <td class="p-5 text-gray-600">{item.applications.join(", ")}</td>
+                <td class="p-5 text-gray-600">{item.processes.join(", ")}</td>
+                <td class="p-5 text-gray-600">{item.temperature}</td>
+                <td class="p-5 text-gray-600">{item.target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:px-6 lg:px-16">
+      {series.map((item) => (
+        <article class="rounded-2xl bg-white p-6 shadow-sm">
+          <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">{item.name}</p>
+          <h2 class="mb-3 text-2xl font-black">{item.zh}</h2>
+          <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{item.name} is suitable for {item.applications.join(", ")} scenarios with core functions including {item.functions.join(", ")}.</p>
+          <div class="mb-4 flex flex-wrap gap-2">
+            {item.products.map((product) => (
+              <span class="rounded-full bg-[#f5f7fb] px-3 py-1 text-xs text-gray-600">{product}</span>
+            ))}
+          </div>
+          <a href="/en/contact/" class="text-sm font-bold text-[#001f61]">Ask about product selection →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">SELECTION GUIDE</p>
+        <h2 class="text-3xl font-black md:text-4xl">Product Selection Guide</h2>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <table class="w-full min-w-[980px] border-collapse bg-white text-left text-sm">
+          <thead class="bg-[#001f61] text-white">
+            <tr>
+              <th class="p-5 font-black">Scenario</th>
+              <th class="p-5 font-black">Recommended</th>
+              <th class="p-5 font-black">Product</th>
+              <th class="p-5 font-black">Core Functions</th>
+              <th class="p-5 font-black">Reason</th>
+            </tr>
+          </thead>
+          <tbody>
+            {selectionRows.map((row) => (
+              <tr class="border-t border-gray-100">
+                <td class="p-5 font-bold">{row.scenario}</td>
+                <td class="p-5 text-[#001f61] font-bold">{row.recommended}</td>
+                <td class="p-5 text-gray-600">{row.product}</td>
+                <td class="p-5 text-gray-600">{row.function}</td>
+                <td class="p-5 text-gray-600">{row.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">SELECTION FLOW</p>
+        <h2 class="text-3xl font-black md:text-4xl">How to Choose</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-5">
+        {selectionSteps.map((step, index) => (
+          <article class="ttk-tech-card bg-white p-5">
+            <p class="mb-3 font-mono text-3xl font-black text-[#001f61]">{String(index + 1).padStart(2, "0")}</p>
+            <p class="text-sm leading-relaxed text-gray-600">{step}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

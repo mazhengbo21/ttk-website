@@ -1,7 +1,11 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { processList, productSeries, resources, type Locale } from '@/data/site';
+import { processList, productSeries, type Locale } from '@/data/site';
+import { getArticlesByCategory, getArticles, getResourceCategories } from '@/lib/cms';
 
+
+const categories = await getResourceCategories();
+const articles = await getArticles();
 interface Props {
   locale: Locale;
   kind: 'products' | 'processes' | 'resources' | 'about' | 'contact';
@@ -97,11 +101,14 @@ const items = kind === 'products'
         body: isZh ? '后续将补充工艺特点、设备能力、适用面料和应用场景。' : 'Process features, equipment capability, suitable fabrics and applications will be added.'
       }))
     : kind === 'resources'
-      ? resources.map((item) => ({
-          title: isZh ? item.zh : item.en,
-          subtitle: isZh ? item.en : item.zh,
-          body: isZh ? '用于发布新闻、行业趋势、工艺科普和产品选型指南。' : 'For news, trends, process knowledge and product selection guides.'
-        }))
+      ? categories.map((cat) => {
+          const count = articles.filter(a => a.category === cat.slug).length;
+          return {
+            title: isZh ? cat.zh : cat.en,
+            subtitle: isZh ? cat.en : cat.zh,
+            body: isZh ? `${count} 篇文章` : `${count} articles`
+          };
+        })
       : [];
 ---
 <BaseLayout locale={locale} title={content.title} description={content.description} path={path}>

@@ -1,0 +1,11 @@
+{
+  "framework": "astro",
+  "register": "brand",
+  "devServer": "http://localhost:4321/zh/",
+  "files": [
+    "src/layouts/TailwindLayout.astro"
+  ],
+  "insertBefore": "</body>",
+  "commentSyntax": "html",
+  "cspChecked": true
+}

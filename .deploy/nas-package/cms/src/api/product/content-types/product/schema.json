@@ -1,0 +1,79 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "系统产品资料库",
+    "description": "历史导入和高级结构化资料库，普通后台菜单已隐藏；日常发布统一使用“产品”。"
+  },
+  "pluginOptions": {
+    "content-manager": {
+      "visible": false
+    },
+    "content-type-builder": {
+      "visible": false
+    }
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "nameZh",
+      "required": true
+    },
+    "series": {
+      "type": "string",
+      "required": true
+    },
+    "nameZh": {
+      "type": "string",
+      "required": true
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "composition": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "yarn": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string"
+    },
+    "functions": {
+      "type": "json"
+    },
+    "usages": {
+      "type": "json"
+    },
+    "processes": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "summaryZh": {
+      "type": "text"
+    },
+    "summaryEn": {
+      "type": "text"
+    }
+  }
+}

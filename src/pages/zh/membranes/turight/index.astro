@@ -1,0 +1,188 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const advantages = [
+  { icon: "water_drop", title: "防水透湿", text: "面向雨衣、冲锋衣、户外外套等场景，关注耐水压、透湿率与穿着舒适之间的平衡。" },
+  { icon: "air", title: "防风防护", text: "适合软壳、骑行、徒步和通勤防护类面料，帮助建立稳定的阻风功能层。" },
+  { icon: "verified", title: "耐久验证", text: "可结合耐水洗、剥离强度、复合牢度和成品测试进行项目制验证。" },
+  { icon: "hub", title: "工艺协同", text: "与涂泰克贴膜复合、湿法涂层、干法涂层等能力协同，缩短从膜材到成品的开发链路。" },
+];
+
+const series = [
+  ["HYDRO FORCE PRO-MEMBRANE", "偏高指标防水透湿与户外防护方向，适合需要耐水压、透湿和耐久综合验证的项目。"],
+  ["INFINITY WASH MEMBRANE", "偏耐洗与长期使用稳定性方向，适合需要反复洗涤后仍保持功能表现的功能面料。"],
+  ["CUSTOM PERFORMANCE MEMBRANE", "按项目要求围绕厚度、手感、透湿、颜色、环保标准和复合结构进行定制评估。"],
+];
+
+const flow = ["需求确认", "膜材选型", "基布匹配", "复合打样", "测试定版"];
+
+const pptSlides = [
+  { src: "/membranes/turight/turight-slide-01.jpg", title: "超轻系列", note: "轻盈质感与防风透气，面向日常户外与轻量穿着。" },
+  { src: "/membranes/turight/turight-slide-02.jpg", title: "红标｜HYDRO FORCE PRO-MEMBRANE", note: "高防水、高防风、高透湿，适合恶劣气候下的防护项目。" },
+  { src: "/membranes/turight/turight-slide-03.jpg", title: "红标｜专业战场", note: "高山攀登、极地穿越、滑雪等极限环境应用表达。" },
+  { src: "/membranes/turight/turight-slide-04.jpg", title: "金标｜INFINITY WASH MEMBRANE", note: "洗涤耐久系统，强调多次水洗后的功能保持。" },
+  { src: "/membranes/turight/turight-slide-05.jpg", title: "PP / PES 膜材路线", note: "日常城市与专业极端两类膜材路线对照。" },
+];
+
+const downloads = [
+  {
+    icon: "slideshow",
+    title: "客户版 PPT",
+    href: "/downloads/TTK-TURIGHT-membrane-customer-deck.pptx",
+    meta: "5页横版 · 约 1.4MB · 可演示/二次整理",
+  },
+  {
+    icon: "picture_as_pdf",
+    title: "客户版 PDF",
+    href: "/downloads/TTK-TURIGHT-membrane-customer-deck.pdf",
+    meta: "5页横版 · 约 1.4MB · 适合直接发送客户",
+  },
+  {
+    icon: "description",
+    title: "单页资料 PDF",
+    href: "/downloads/TTK-TURIGHT-membrane-onepage.pdf",
+    meta: "1页概览 · 约 440KB · 适合快速转发",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "涂睿特膜材",
+  alternateName: "TURIGHT Functional Membrane",
+  brand: { "@type": "Brand", name: "TTK 涂泰克" },
+  category: "功能性纺织膜材",
+  description: "涂睿特膜材是 TTK 涂泰克面向高性能防护面料推出的功能膜材方案，适用于防水透湿、防风、户外防护和耐久复合开发。",
+  url: new URL("/zh/membranes/turight/", Astro.site).href,
+  additionalProperty: [
+    { "@type": "PropertyValue", name: "核心定位", value: "高性能功能防护膜材" },
+    { "@type": "PropertyValue", name: "适用场景", value: "雨衣、冲锋衣、户外外套、软壳、工装防护" },
+    { "@type": "PropertyValue", name: "开发重点", value: "防水透湿、防风、耐洗、复合牢度、量产稳定" },
+  ],
+};
+---
+
+<TailwindLayout locale="zh" title="涂睿特膜材｜高性能功能防护膜材 - TTK 涂泰克" description="涂睿特膜材面向高性能防护面料开发，适用于防水透湿、防风、户外防护和耐久复合项目。" currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 20% 18%, #a2d40a 0, transparent 28%), radial-gradient(circle at 80% 30%, #001a4d 0, transparent 32%);"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-16">
+      <div>
+        <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TURIGHT FUNCTIONAL MEMBRANE</p>
+        <h1 class="mb-5 text-4xl font-black leading-tight md:text-6xl">涂睿特膜材</h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-white/76">
+          面向高性能功能防护面料的膜材体系，适合防水透湿、防风、耐久复合与户外防护项目。指标可按基布、用途和测试标准共同评估，最终以样品测试为准。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/zh/contact/" class="rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">咨询涂睿特方案</a>
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pptx" download class="rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-white/90">下载客户PPT</a>
+          <a href="/zh/membranes/turis/" class="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">对比涂睿适</a>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/8 p-6 shadow-2xl backdrop-blur">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {advantages.map((item) => (
+            <article class="rounded-2xl border border-white/12 bg-white/8 p-5">
+              <span class="material-symbols-outlined mb-4 text-3xl text-[#a2d40a]">{item.icon}</span>
+              <h2 class="mb-2 text-lg font-black">{item.title}</h2>
+              <p class="text-sm leading-relaxed text-white/68">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#001f61] py-16 text-white md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-2 text-sm font-black tracking-[0.28em] text-[#a2d40a]">CUSTOMER DECK</p>
+          <h2 class="mb-4 text-3xl font-black md:text-4xl">PPT 风格客户资料预览</h2>
+          <p class="leading-relaxed text-white/68">
+            已根据你提供的三份涂睿特介绍资料，整理成可下载的客户版 PPT / PDF。页面中可快速预览，同事也可以直接下载后发给客户或做方案分析。
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pptx" download class="rounded-lg bg-[#a2d40a] px-5 py-3 text-sm font-black text-[#001f61] hover:bg-[#8cb808]">下载 PPTX</a>
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pdf" download class="rounded-lg border border-white/25 px-5 py-3 text-sm font-black text-white hover:bg-white/10">下载 PDF</a>
+        </div>
+      </div>
+
+      <div class="flex snap-x gap-5 overflow-x-auto pb-5">
+        {pptSlides.map((slide, index) => (
+          <article class="min-w-[86%] snap-center overflow-hidden rounded-3xl border border-white/15 bg-white/8 shadow-2xl md:min-w-[760px]">
+            <img src={slide.src} alt={`${slide.title} PPT资料页`} class="aspect-[1920/671] w-full object-cover" loading={index === 0 ? "eager" : "lazy"} />
+            <div class="flex flex-col justify-between gap-3 p-5 md:flex-row md:items-center">
+              <div>
+                <span class="text-xs font-black tracking-[0.24em] text-[#a2d40a]">SLIDE {String(index + 1).padStart(2, "0")}</span>
+                <h3 class="mt-1 text-xl font-black">{slide.title}</h3>
+              </div>
+              <p class="max-w-xl text-sm leading-relaxed text-white/62">{slide.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-4 md:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">DOWNLOAD CENTER</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">同事可直接下载的客户资料</h2>
+        <p class="mb-6 leading-relaxed text-gray-600">PPTX 适合内部讲解、客户演示和二次整理；PDF 适合直接通过微信、邮件或企业微信发送给客户。</p>
+        <div class="grid gap-4">
+          {downloads.map((item) => (
+            <a href={item.href} download class="group flex items-center gap-4 rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-5 transition hover:-translate-y-0.5 hover:border-[#001f61] hover:shadow-lg">
+              <span class="material-symbols-outlined rounded-2xl bg-[#001f61] p-3 text-3xl text-white">{item.icon}</span>
+              <span class="flex-1">
+                <strong class="block text-lg text-[#001f61]">{item.title}</strong>
+                <span class="text-sm text-[#4a5568]">{item.meta}</span>
+              </span>
+              <span class="material-symbols-outlined text-[#001f61] transition group-hover:translate-y-0.5">download</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="ttk-industrial-panel p-4">
+        <img src="/membranes/turight/turight-onepage.jpg" alt="涂睿特单页客户资料预览" class="w-full rounded-2xl border border-white object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">PRODUCT ROUTES</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">涂睿特的典型开发方向</h2>
+        <p class="leading-relaxed text-gray-600">以下为膜材开发方向的介绍，具体指标需要结合客户基布、用途、复合结构和目标测试标准确认。</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {series.map(([title, text], index) => (
+          <article class="ttk-tech-card p-6">
+            <span class="ttk-spec-label">ROUTE {String(index + 1).padStart(2, "0")}</span>
+            <h3 class="mb-3 mt-2 text-xl font-black">{title}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">DEVELOPMENT FLOW</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">从膜材到成品面料的 5 步路径</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-5">
+        {flow.map((item, index) => (
+          <div class="rounded-2xl border border-[#e2e8f0] bg-white p-5">
+            <span class="text-sm font-black text-[#001f61]">0{index + 1}</span>
+            <h3 class="mt-3 text-lg font-black">{item}</h3>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

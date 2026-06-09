@@ -1,0 +1,7 @@
+Host nas-ttk
+  HostName 192.168.6.4
+  User mazhengbo21
+  Port 22
+  IdentityFile E:/Documents/TTK/tmp/sshkeys/deploy_key
+  StrictHostKeyChecking no
+  ConnectTimeout 10

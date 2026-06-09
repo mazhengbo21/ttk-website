@@ -1,4 +1,4 @@
-export const products = [
+﻿export const products = [
   {
     slug: '50d-dull-double-warp-weft',
     series: 'windstorm',
@@ -74,6 +74,7 @@ export const products = [
   },
   {
     slug: 'recycled-polyester-fabric',
+    style3dUrl: 'https://www.style3d.com/fabric/2185885?share_state_id=251419&func=resfabric&is_share_page=1&share_lang=zh-CN',
     series: 'eco-fabric',
     nameZh: '环保再生涤纶面料',
     nameEn: 'Recycled Polyester Fabric',
@@ -143,3 +144,5 @@ export const seriesLabels = {
     en: 'TECH YARN'
   }
 } as const;
+
+

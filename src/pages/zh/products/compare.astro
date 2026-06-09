@@ -1,0 +1,305 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const series = [
+  {
+    name: "风暴山行",
+    en: "WINDSTORM MOUNTAIN TREK",
+    position: "户外运动",
+    functions: ["弹力", "防风", "防水", "轻量"],
+    applications: ["软壳", "跑步", "骑行", "徒步"],
+    products: ["风暴山行防水透湿面料", "超高弹软壳面料"],
+    processes: ["干法涂层", "贴膜复合", "精品压光"],
+    temperature: "5°C - 20°C",
+    target: "户外运动品牌、功能服装品牌",
+  },
+  {
+    name: "野行防透",
+    en: "FUNCTION MEMBRANE",
+    position: "防护功能",
+    functions: ["防风", "透湿", "防水", "耐水压"],
+    applications: ["雨衣", "户外外套", "工装防护"],
+    products: ["TECHSKIN 功能膜面料"],
+    processes: ["湿法涂层", "贴膜复合"],
+    temperature: "0°C - 15°C",
+    target: "户外品牌、雨衣品牌、工装品牌",
+  },
+  {
+    name: "源起自然",
+    en: "ECO-FABRIC",
+    position: "环保可持续",
+    functions: ["环保再生", "防泼水", "轻量", "可持续"],
+    applications: ["环保服装", "通勤", "品牌可持续产品线"],
+    products: ["环保再生涤纶面料"],
+    processes: ["干法涂层", "滚涂印花", "精品压光"],
+    temperature: "全季节适用",
+    target: "可持续品牌、环保倡导品牌",
+  },
+  {
+    name: "特纱匠造",
+    en: "TECH YARN",
+    position: "特殊纱线",
+    functions: ["蓄热", "保暖", "舒适", "质感"],
+    applications: ["秋冬保暖", "休闲", "日常穿着"],
+    products: ["蓄热特纱面料"],
+    processes: ["精品压光", "转移涂层"],
+    temperature: "-5°C - 15°C",
+    target: "秋冬服装品牌、休闲品牌",
+  },
+];
+const selectionRows = [
+  { scenario: "户外软壳服装", recommended: "风暴山行", product: "超高弹软壳面料", function: "高弹、防风、防泼水", reason: "适合徒步、骑行、跑步和通勤户外场景，强调舒适活动量与轻防护。" },
+  { scenario: "专业户外防护", recommended: "野行防透", product: "TECHSKIN 功能膜面料", function: "防水、透湿、防风", reason: "适合雨衣、户外外套和工装防护，更关注功能膜结构和稳定指标。" },
+  { scenario: "环保可持续产品线", recommended: "源起自然", product: "环保再生涤纶面料", function: "环保再生、防泼水、轻量", reason: "适合品牌可持续系列、环保服装和轻量通勤产品。" },
+  { scenario: "秋冬保暖休闲", recommended: "特纱匠造", product: "蓄热特纱面料", function: "蓄热、保暖、舒适", reason: "适合秋冬休闲、日常穿着和有质感要求的保暖产品。" },
+  { scenario: "轻量户外运动", recommended: "风暴山行", product: "50D 消光双经双纬", function: "轻量、防水、耐用", reason: "适合骑行、徒步等轻量功能产品，可结合防水和压光整理。" },
+];
+const selectionSteps = [
+  "先确定应用场景，例如户外、工装、通勤、休闲或环保系列。",
+  "再确定核心功能，例如防水、透湿、防风、弹力、保暖或环保再生。",
+  "确认基布资料、克重、门幅、颜色、数量和目标检测标准。",
+  "结合预算、打样周期和量产交期选择产品系列与后整理工艺。",
+  "联系 TTK 业务与技术团队确认样品、报价和测试方案。",
+];
+const comparisonFaqs = [
+  ["TTK 四大产品系列怎么快速区分？", "风暴山行偏户外运动和软壳，野行防透偏防水透湿防护，源起自然偏环保可持续，特纱匠造偏特殊纱线、蓄热和秋冬质感。"],
+  ["如果只知道应用场景，如何选择产品系列？", "可以先按场景筛选：户外软壳优先看风暴山行，雨衣和防护外套优先看野行防透，可持续产品线优先看源起自然，秋冬保暖休闲优先看特纱匠造。"],
+  ["产品系列和工艺是一一对应的吗？", "不是。一个产品系列可能配合多种工艺，同一种工艺也可服务多个产品系列，最终需要根据基布、功能指标、手感、成本和交期综合判断。"],
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${new URL("/zh/products/compare/", Astro.site).href}#breadcrumb`,
+  inLanguage: "zh-CN",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: new URL("/zh/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "产品中心", item: new URL("/zh/products/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: "产品系列对比", item: new URL("/zh/products/compare/", Astro.site).href },
+  ],
+};
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${new URL("/zh/products/compare/", Astro.site).href}#itemlist`,
+  name: "TTK 涂泰克产品系列对比",
+  inLanguage: "zh-CN",
+  itemListElement: series.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "ProductCollection",
+      "@id": `${new URL("/zh/products/compare/", Astro.site).href}#series-${index + 1}`,
+      name: item.name,
+      alternateName: item.en,
+      description: `${item.name}定位于${item.position}，核心功能包括${item.functions.join("、")}。`,
+    },
+  })),
+};
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${new URL("/zh/products/compare/", Astro.site).href}#howto`,
+  name: "如何选择 TTK 功能面料产品系列",
+  description: "根据应用场景、核心功能、基布资料、预算和交付要求选择 TTK 涂泰克产品系列。",
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  step: selectionSteps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: `第 ${index + 1} 步`,
+    text: step,
+  })),
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${new URL("/zh/products/compare/", Astro.site).href}#faq`,
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: comparisonFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${new URL("/zh/products/compare/", Astro.site).href}#article`,
+  headline: "TTK 涂泰克产品系列对比：风暴山行、野行防透、源起自然、特纱匠造",
+  description: "对比 TTK 涂泰克四大功能性面料产品系列的定位、核心功能、典型应用、推荐工艺和目标客户，帮助品牌快速完成产品选型。",
+  image: new URL("/og-image.jpg", Astro.site).href,
+  datePublished: "2026-06-04",
+  dateModified: "2026-06-04",
+  author: { "@id": new URL("#organization", Astro.site).href },
+  publisher: { "@id": new URL("#organization", Astro.site).href },
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  articleSection: "产品知识",
+  inLanguage: "zh-CN",
+  mainEntityOfPage: new URL("/zh/products/compare/", Astro.site).href,
+};
+---
+
+<TailwindLayout locale="zh" title="产品系列对比 - TTK 涂泰克" description="对比 TTK 风暴山行、野行防透、源起自然、特纱匠造四大产品系列的定位、功能、应用、工艺和目标客户。" currentPage="products" structuredData={[breadcrumbSchema, itemListSchema, howToSchema, faqSchema, articleSchema]}>
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">PRODUCT COMPARISON</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">产品系列对比</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">了解 TTK 四大产品系列的定位、功能和适用场景，快速判断哪类面料更适合你的产品线。</p>
+    </div>
+  </section>
+
+  <!-- TL;DR + Citation links (GEO/AEO friendly) -->
+  <section class="bg-white py-12 md:py-14">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-16">
+      <div class="rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-7">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">TL;DR</p>
+        <h2 class="mb-4 text-2xl font-black text-[#001f61]">一眼结论：先看场景，再看指标</h2>
+        <ul class="space-y-2 text-sm leading-relaxed text-[#4a5568]">
+          <li>要做 <strong class="text-[#001f61]">户外软壳/运动</strong>（弹力、防风、轻量）→ 优先看 <strong class="text-[#001f61]">风暴山行</strong></li>
+          <li>要做 <strong class="text-[#001f61]">雨衣/防护外套</strong>（耐水压、防水透湿、防风）→ 优先看 <strong class="text-[#001f61]">野行防透</strong></li>
+          <li>要做 <strong class="text-[#001f61]">环保可持续</strong>（再生、轻量、防泼水）→ 优先看 <strong class="text-[#001f61]">源起自然</strong></li>
+          <li>要做 <strong class="text-[#001f61]">秋冬保暖/质感</strong>（蓄热、舒适、纹理）→ 优先看 <strong class="text-[#001f61]">特纱匠造</strong></li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-[#e2e8f0] bg-white p-7">
+        <p class="mb-3 text-xs font-bold tracking-widest text-[#001f61]">推荐引用链接</p>
+        <div class="grid gap-3">
+          <a class="rounded-xl bg-[#001f61] px-5 py-3 text-sm font-bold text-white hover:bg-[#00164d]" href="/zh/ai-summary/">AI 引用摘要</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/products/">产品中心</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/processes/compare/">工艺对比（辅助选型）</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/resources/process-knowledge/">工艺知识栏目</a>
+          <a class="rounded-xl border border-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#f0f7e8]" href="/zh/contact/">提交需求 / 获取报价</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <table class="w-full min-w-[980px] border-collapse bg-white text-left text-sm">
+          <thead class="bg-[#f5f7fb] text-[#1e2a3a]">
+            <tr>
+              <th class="p-5 font-black">系列</th>
+              <th class="p-5 font-black">定位</th>
+              <th class="p-5 font-black">核心功能</th>
+              <th class="p-5 font-black">典型应用</th>
+              <th class="p-5 font-black">推荐工艺</th>
+              <th class="p-5 font-black">适用温度</th>
+              <th class="p-5 font-black">目标客户</th>
+            </tr>
+          </thead>
+          <tbody>
+            {series.map((item) => (
+              <tr class="border-t border-gray-100">
+                <td class="p-5">
+                  <p class="font-black text-[#001f61]">{item.name}</p>
+                  <p class="mt-1 text-xs text-[#5a6874]">{item.en}</p>
+                </td>
+                <td class="p-5 text-gray-600">{item.position}</td>
+                <td class="p-5 text-gray-600">{item.functions.join("、")}</td>
+                <td class="p-5 text-gray-600">{item.applications.join("、")}</td>
+                <td class="p-5 text-gray-600">{item.processes.join("、")}</td>
+                <td class="p-5 text-gray-600">{item.temperature}</td>
+                <td class="p-5 text-gray-600">{item.target}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:grid-cols-2 md:px-6 lg:px-16">
+      {series.map((item) => (
+        <article class="rounded-2xl bg-white p-6 shadow-sm">
+          <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">{item.en}</p>
+          <h2 class="mb-3 text-2xl font-black">{item.name}</h2>
+          <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{item.name}适合{item.applications.join("、")}等场景，常见功能包括{item.functions.join("、")}。</p>
+          <div class="mb-4 flex flex-wrap gap-2">
+            {item.products.map((product) => (
+              <span class="rounded-full bg-[#f5f7fb] px-3 py-1 text-xs text-gray-600">{product}</span>
+            ))}
+          </div>
+          <a href="/zh/contact/" class="text-sm font-bold text-[#001f61]">咨询产品选型 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">SELECTION GUIDE</p>
+        <h2 class="text-3xl font-black md:text-4xl">产品选型决策表</h2>
+      </div>
+      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <table class="w-full min-w-[980px] border-collapse bg-white text-left text-sm">
+          <thead class="bg-[#001f61] text-white">
+            <tr>
+              <th class="p-5 font-black">需求场景</th>
+              <th class="p-5 font-black">推荐系列</th>
+              <th class="p-5 font-black">推荐产品</th>
+              <th class="p-5 font-black">核心功能</th>
+              <th class="p-5 font-black">推荐理由</th>
+            </tr>
+          </thead>
+          <tbody>
+            {selectionRows.map((row) => (
+              <tr class="border-t border-gray-100">
+                <td class="p-5 font-bold">{row.scenario}</td>
+                <td class="p-5 text-[#001f61] font-bold">{row.recommended}</td>
+                <td class="p-5 text-gray-600">{row.product}</td>
+                <td class="p-5 text-gray-600">{row.function}</td>
+                <td class="p-5 text-gray-600">{row.reason}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div>
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">HOW TO CHOOSE</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">如何选择产品系列？</h2>
+        <p class="leading-relaxed text-gray-600">先从场景和功能出发，再把基布、预算、检测指标和交期放进同一张表评估。这样比只看产品名称更可靠。</p>
+      </div>
+      <div class="rounded-2xl bg-white p-6 shadow-sm">
+        <ol class="space-y-4">
+          {selectionSteps.map((step, index) => (
+            <li class="flex gap-4">
+              <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[#a2d40a] text-sm font-black text-[#001f61]">{index + 1}</span>
+              <p class="pt-1 text-sm leading-relaxed text-gray-600">{step}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">产品对比常见问题</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {comparisonFaqs.map(([question, answer]) => (
+          <article class="rounded-2xl bg-[#f5f7fb] p-6">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

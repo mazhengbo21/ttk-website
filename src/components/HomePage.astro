@@ -78,8 +78,20 @@ const faqs = isZh
       ['How is the product center organized?', 'Products are organized into four major series, with dedicated detail pages for key fabrics.'],
       ['Does TTK support sampling and custom development?', 'The website keeps inquiry entry points for customers to submit fabrics, target functions and application scenarios.']
     ];
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
 ---
-<BaseLayout locale={locale} title={copy.title} description={copy.description} path={path}>
+<BaseLayout locale={locale} title={copy.title} description={copy.description} path={path} structuredData={faqSchema}>
   <main>
     <section class="hero">
       <div class="container hero-content">

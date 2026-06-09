@@ -1,0 +1,96 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const advantages = [
+  { icon: "air", title: "舒适透气", text: "面向城市通勤、休闲外套和轻运动穿着，优先关注穿着闷热感、透气体验和日常舒适。" },
+  { icon: "texture", title: "柔软手感", text: "适合与柔软基布、弹力基布和轻量面料复合，减少膜材对手感和垂感的影响。" },
+  { icon: "checkroom", title: "日常应用", text: "适用于软壳、休闲夹克、通勤防护、轻户外等更贴近日常穿着的功能面料。" },
+  { icon: "tune", title: "灵活定制", text: "可围绕厚度、颜色、手感、透气、弹力适配和环保要求进行项目制开发。" },
+];
+
+const scenarios = [
+  ["城市通勤", "轻防护、舒适、低负担，适合日常外套和商务休闲功能面料。"],
+  ["软壳外套", "关注防风、弹力、柔软手感和运动时的舒适体验。"],
+  ["轻运动", "适合骑行、徒步、轻户外等需要透气与轻量兼顾的场景。"],
+  ["品牌舒适系列", "帮助品牌建立区别于高硬核户外的舒适型功能卖点。"],
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "涂睿适膜材",
+  alternateName: "TURIS Comfort Membrane",
+  brand: { "@type": "Brand", name: "TTK 涂泰克" },
+  category: "舒适型功能纺织膜材",
+  description: "涂睿适膜材是 TTK 涂泰克面向舒适穿着功能面料推出的膜材方案，适用于通勤、休闲、软壳和轻运动产品开发。",
+  url: new URL("/zh/membranes/turis/", Astro.site).href,
+  additionalProperty: [
+    { "@type": "PropertyValue", name: "核心定位", value: "舒适型功能膜材" },
+    { "@type": "PropertyValue", name: "适用场景", value: "城市通勤、软壳、休闲夹克、轻运动服装" },
+    { "@type": "PropertyValue", name: "开发重点", value: "轻量、柔软、透气、弹力适配、日常穿着体验" },
+  ],
+};
+---
+
+<TailwindLayout locale="zh" title="涂睿适膜材｜舒适型功能膜材 - TTK 涂泰克" description="涂睿适膜材面向舒适穿着功能面料开发，适用于通勤、休闲、软壳和轻运动产品。" currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 18% 18%, #a2d40a 0, transparent 26%), radial-gradient(circle at 78% 35%, #465b9e 0, transparent 32%);"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-16">
+      <div>
+        <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TURIS COMFORT MEMBRANE</p>
+        <h1 class="mb-5 text-4xl font-black leading-tight md:text-6xl">涂睿适膜材</h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-white/76">
+          面向舒适穿着功能面料的膜材体系，更适合通勤、休闲、软壳与轻运动产品。它不是只追求单一高指标，而是把轻量、柔软、透气和穿着体验放在同一套开发逻辑里。
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/zh/contact/" class="rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">咨询涂睿适方案</a>
+          <a href="/zh/membranes/turight/" class="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">对比涂睿特</a>
+        </div>
+      </div>
+      <div class="rounded-3xl border border-white/10 bg-white/8 p-6 shadow-2xl backdrop-blur">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {advantages.map((item) => (
+            <article class="rounded-2xl border border-white/12 bg-white/8 p-5">
+              <span class="material-symbols-outlined mb-4 text-3xl text-[#a2d40a]">{item.icon}</span>
+              <h2 class="mb-2 text-lg font-black">{item.title}</h2>
+              <p class="text-sm leading-relaxed text-white/68">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">COMFORT APPLICATIONS</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">适合偏舒适体验的功能面料开发</h2>
+        <p class="leading-relaxed text-gray-600">涂睿适更适合需要“功能感不要太硬、穿着体验更友好”的项目。实际指标以基布、复合结构和测试结果为准。</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-4">
+        {scenarios.map(([title, text]) => (
+          <article class="ttk-tech-card p-6">
+            <span class="material-symbols-outlined mb-4 text-3xl text-[#001f61]">check_circle</span>
+            <h3 class="mb-3 text-xl font-black">{title}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-4 md:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">SELECTION NOTE</p>
+        <h2 class="text-3xl font-black md:text-4xl">什么时候优先选涂睿适？</h2>
+      </div>
+      <div class="grid gap-5">
+        {["客户更关注柔软手感和日常穿着体验", "产品是城市通勤、休闲外套、轻运动或软壳方向", "需要在基础防护之外兼顾透气、轻量和低负担", "希望通过膜材与复合工艺共同形成品牌舒适功能卖点"].map((item) => (
+          <div class="rounded-2xl border border-[#e2e8f0] bg-white p-5 font-bold text-[#001f61]">{item}</div>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

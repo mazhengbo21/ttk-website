@@ -1,4 +1,79 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import ProductMiniIcons from "@/components/ProductMiniIcons.astro";
+import { getEnProducts, productSeries } from "@/lib/en-page-data";
+
+const products = await getEnProducts();
+
+const productMiniIconItems = (product: (typeof products)[number]) =>
+  [
+    ...(product.functionIcons.length >= 3
+      ? product.functionIcons
+      : product.features.map((feature) => ({ label: feature, en: feature, icon: feature }))),
+    ...product.usageIcons.map((item) => ({ ...item, variant: "scene" as const })),
+  ];
 ---
-import ProductCenter from '@/components/ProductCenter.astro';
----
-<ProductCenter locale="en" />
+
+<TailwindLayout locale="en" title="Products - TTK Tutaike" description="TTK product center: WINDSTORM MOUNTAIN TREK, FUNCTION MEMBRANE, ECO-FABRIC and TECH YARN functional fabric series." currentPage="products">
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80" alt="Product center" />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PRODUCT CENTER</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">Products</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">Functional fabric series organized by application scenario, target performance and finishing process.</p>
+      <a href="/en/products/compare/" class="mt-8 inline-flex rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">View Product Comparison</a>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-4 md:px-6 lg:grid-cols-[280px_1fr] lg:px-16">
+      <aside class="lg:sticky lg:top-28 lg:h-fit">
+        <div class="ttk-card bg-[#f5f7fb] p-6">
+          <p class="ttk-eyebrow mb-2">FILTER</p>
+          <h2 class="mb-4 text-lg font-black">Product Series</h2>
+          <div class="space-y-2">
+            {productSeries.map((series) => (
+              <a href="#products" class="block border border-transparent px-4 py-3 text-sm font-semibold text-gray-600 hover:border-[#e2e8f0] hover:bg-white hover:text-[#001f61]">{series.name}</a>
+            ))}
+          </div>
+          <div class="mt-6 border-t border-[#e2e8f0] pt-5">
+            <p class="ttk-spec-label">Common Specs</p>
+            <div class="mt-3 flex flex-wrap gap-2">
+              <span class="ttk-chip">Waterproof</span>
+              <span class="ttk-chip">Breathable</span>
+              <span class="ttk-chip">Eco</span>
+            </div>
+          </div>
+        </div>
+      </aside>
+
+      <div id="products">
+        <div class="mb-8 grid gap-4 md:grid-cols-4">
+          {productSeries.map((series) => (
+            <article class="ttk-tech-card bg-[#f5f7fb] p-5">
+              <p class="ttk-eyebrow mb-2">{series.zh}</p>
+              <h3 class="mb-2 text-lg font-black">{series.name}</h3>
+              <p class="text-sm leading-relaxed text-[#4a5568]">{series.description}</p>
+            </article>
+          ))}
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+          {products.map((product) => (
+            <a href={`/en/products/${product.slug}/`} class="ttk-tech-card group overflow-hidden">
+              <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={product.image} alt={product.name} />
+              <div class="p-6">
+                <div class="mb-3 flex items-center justify-between gap-4">
+                  <span class="ttk-chip">{product.series}</span>
+                  <span class="font-mono text-xs text-[#5a6874]">{product.code}</span>
+                </div>
+                <h3 class="mb-3 text-xl font-black">{product.name}</h3>
+                <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{product.summary}</p>
+                <ProductMiniIcons items={productMiniIconItems(product)} locale="en" />
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

@@ -1,0 +1,52 @@
+﻿---
+import TailwindLayout from '@/layouts/TailwindLayout.astro';
+import { getEnProcesses } from '@/lib/en-page-data';
+
+const processes = await getEnProcesses();
+const process = processes.find((item) => item.slug === 'test-centre');
+if (!process) return Astro.redirect('/en/processes/', 302);
+
+const processUrl = `https://www.szttk.com.cn/en/processes/test-centre/`;
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: "https://www.szttk.com.cn/en/" },
+    { "@type": "ListItem", position: 2, name: "Departments & Processes", item: "https://www.szttk.com.cn/en/processes/" },
+    { "@type": "ListItem", position: 3, name: process.name, item: processUrl },
+  ],
+};
+---
+
+<TailwindLayout locale="en" title={`${process.name} - TTK Department`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema]}>
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src={process.image} alt={process.name} />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">DEPARTMENT</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">{process.name}</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">{process.summary}</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="ttk-eyebrow mb-3">INTRODUCTION</p>
+          <h2 class="mb-6 text-3xl font-black md:text-4xl">{process.name} Overview</h2>
+          <div class="space-y-4 text-[#1e2a3a] leading-relaxed">
+            {process.features.map((item) => (
+              <p>{item}</p>
+            ))}
+          </div>
+        </div>
+        <div class="ttk-card bg-[#f5f7fb] p-6">
+          <p class="ttk-eyebrow mb-4">CONTACT</p>
+          <h3 className="mb-4 text-xl font-bold">Get in touch</h3>
+          <p className="mb-4 text-sm text-[#5a6874]">For testing scope, submission process or cooperation details, please contact the department lead.</p>
+          <a href="/en/contact/" className="inline-flex rounded bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">View contact</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

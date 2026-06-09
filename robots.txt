@@ -1,5 +1,0 @@
-﻿User-agent: *
-Allow: /
-Sitemap: https://www.ttk.com/sitemap.xml
-
-Disallow: /assets/private/

@@ -1,8 +1,7 @@
 ---
 import BaseLayout from '@/layouts/BaseLayout.astro';
-import { products, seriesLabels } from '@/data/products';
-import { processes } from '@/data/processes';
 import type { Locale } from '@/data/site';
+import { getProducts, getProcesses, seriesLabels } from '@/lib/cms';
 
 interface Props {
   locale: Locale;
@@ -11,6 +10,8 @@ interface Props {
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
 const path = `/${locale}/products/`;
+const products = await getProducts();
+const processes = await getProcesses();
 
 const labels = {
   zh: {

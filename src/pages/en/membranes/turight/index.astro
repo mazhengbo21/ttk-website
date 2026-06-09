@@ -1,0 +1,164 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const advantages = [
+  { icon: "water_drop", title: "Waterproof-Breathable", text: "For rainwear, shell jackets and outdoor fabrics where waterproofness and breathability must be balanced." },
+  { icon: "air", title: "Windproof Protection", text: "Suitable for softshell, cycling, trekking and commuter protective fabrics." },
+  { icon: "verified", title: "Durability Validation", text: "Can be validated with wash durability, peel strength, bonding stability and finished fabric testing." },
+  { icon: "hub", title: "Process Integration", text: "Works with TTK lamination, wet coating, dry coating and finishing capabilities." },
+];
+
+const series = [
+  ["HYDRO FORCE PRO-MEMBRANE", "For waterproof-breathable and outdoor protection projects requiring balanced performance validation."],
+  ["INFINITY WASH MEMBRANE", "For projects focusing on wash durability and long-term functional stability."],
+  ["CUSTOM PERFORMANCE MEMBRANE", "Project-based evaluation around thickness, hand feel, breathability, color, eco requirements and laminate structure."],
+];
+
+const pptSlides = [
+  { src: "/membranes/turight/turight-slide-01.jpg", title: "Ultra Light Series", note: "Lightweight feel with windproof and breathable comfort for daily outdoor use." },
+  { src: "/membranes/turight/turight-slide-02.jpg", title: "HYDRO FORCE PRO-MEMBRANE", note: "High waterproof, windproof and breathable performance for protective projects." },
+  { src: "/membranes/turight/turight-slide-03.jpg", title: "Performance Protection", note: "A visual customer slide for alpine, snow and extreme outdoor scenarios." },
+  { src: "/membranes/turight/turight-slide-04.jpg", title: "INFINITY WASH MEMBRANE", note: "Wash-durable membrane route for long-term functional stability." },
+  { src: "/membranes/turight/turight-slide-05.jpg", title: "PP / PES Membrane Routes", note: "Two material directions for urban daily use and professional extreme protection." },
+];
+
+const downloads = [
+  {
+    icon: "slideshow",
+    title: "Customer PPT",
+    href: "/downloads/TTK-TURIGHT-membrane-customer-deck.pptx",
+    meta: "5 landscape slides · about 1.4MB · editable presentation file",
+  },
+  {
+    icon: "picture_as_pdf",
+    title: "Customer PDF",
+    href: "/downloads/TTK-TURIGHT-membrane-customer-deck.pdf",
+    meta: "5 landscape pages · about 1.4MB · ready to share",
+  },
+  {
+    icon: "description",
+    title: "One-page PDF",
+    href: "/downloads/TTK-TURIGHT-membrane-onepage.pdf",
+    meta: "1-page overview · about 440KB · quick customer handout",
+  },
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "TURIGHT Membrane",
+  alternateName: "涂睿特膜材",
+  brand: { "@type": "Brand", name: "TTK Tutaike" },
+  category: "Functional Textile Membrane",
+  description: "TURIGHT is TTK's performance membrane route for waterproof-breathable, windproof, outdoor protection and durable laminated fabrics.",
+  url: new URL("/en/membranes/turight/", Astro.site).href,
+};
+---
+
+<TailwindLayout locale="en" title="TURIGHT Membrane｜Performance Protective Membrane - TTK" description="TURIGHT is TTK's performance membrane route for waterproof-breathable, windproof, outdoor protection and durable laminated fabrics." currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 20% 18%, #a2d40a 0, transparent 28%), radial-gradient(circle at 80% 30%, #001a4d 0, transparent 32%);"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-16">
+      <div>
+        <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TURIGHT FUNCTIONAL MEMBRANE</p>
+        <h1 class="mb-5 text-4xl font-black leading-tight md:text-6xl">TURIGHT Membrane</h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-white/76">
+          A performance membrane route for protective functional fabrics, suitable for waterproof-breathable, windproof, durable lamination and outdoor protection projects.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/en/contact/" class="rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">Ask About TURIGHT</a>
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pptx" download class="rounded-lg bg-white px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-white/90">Download PPT</a>
+          <a href="/en/membranes/turis/" class="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">Compare TURIS</a>
+        </div>
+      </div>
+      <div class="rounded-[28px] border border-white/10 bg-white/8 p-6 shadow-2xl backdrop-blur">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {advantages.map((item) => (
+            <article class="rounded-2xl border border-white/12 bg-white/8 p-5">
+              <span class="material-symbols-outlined mb-4 text-3xl text-[#a2d40a]">{item.icon}</span>
+              <h2 class="mb-2 text-lg font-black">{item.title}</h2>
+              <p class="text-sm leading-relaxed text-white/68">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#001f61] py-16 text-white md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
+        <div class="max-w-3xl">
+          <p class="mb-2 text-sm font-black tracking-[0.28em] text-[#a2d40a]">CUSTOMER DECK</p>
+          <h2 class="mb-4 text-3xl font-black md:text-4xl">PPT-style customer material preview</h2>
+          <p class="leading-relaxed text-white/68">
+            A lightweight customer deck has been prepared from the TURIGHT PDF materials. Sales colleagues can preview it here and download PPT/PDF files for customer communication.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pptx" download class="rounded-lg bg-[#a2d40a] px-5 py-3 text-sm font-black text-[#001f61] hover:bg-[#8cb808]">Download PPTX</a>
+          <a href="/downloads/TTK-TURIGHT-membrane-customer-deck.pdf" download class="rounded-lg border border-white/25 px-5 py-3 text-sm font-black text-white hover:bg-white/10">Download PDF</a>
+        </div>
+      </div>
+
+      <div class="flex snap-x gap-5 overflow-x-auto pb-5">
+        {pptSlides.map((slide, index) => (
+          <article class="min-w-[86%] snap-center overflow-hidden rounded-[24px] border border-white/15 bg-white/8 shadow-2xl md:min-w-[760px]">
+            <img src={slide.src} alt={`${slide.title} customer deck slide`} class="aspect-[1920/671] w-full object-cover" loading={index === 0 ? "eager" : "lazy"} />
+            <div class="flex flex-col justify-between gap-3 p-5 md:flex-row md:items-center">
+              <div>
+                <span class="text-xs font-black tracking-[0.24em] text-[#a2d40a]">SLIDE {String(index + 1).padStart(2, "0")}</span>
+                <h3 class="mt-1 text-xl font-black">{slide.title}</h3>
+              </div>
+              <p class="max-w-xl text-sm leading-relaxed text-white/62">{slide.note}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-8 px-4 md:px-6 lg:grid-cols-[0.95fr_1.05fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">DOWNLOAD CENTER</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">Ready-to-share customer files</h2>
+        <p class="mb-6 leading-relaxed text-gray-600">Use PPTX for presentations and internal analysis. Use PDF for quick sharing via email, WeCom or WeChat.</p>
+        <div class="grid gap-4">
+          {downloads.map((item) => (
+            <a href={item.href} download class="group flex items-center gap-4 rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-5 transition hover:-translate-y-0.5 hover:border-[#001f61] hover:shadow-lg">
+              <span class="material-symbols-outlined rounded-2xl bg-[#001f61] p-3 text-3xl text-white">{item.icon}</span>
+              <span class="flex-1">
+                <strong class="block text-lg text-[#001f61]">{item.title}</strong>
+                <span class="text-sm text-[#4a5568]">{item.meta}</span>
+              </span>
+              <span class="material-symbols-outlined text-[#001f61] transition group-hover:translate-y-0.5">download</span>
+            </a>
+          ))}
+        </div>
+      </div>
+      <div class="rounded-[28px] border border-[#e2e8f0] bg-[#f5f7fb] p-4 shadow-xl">
+        <img src="/membranes/turight/turight-onepage.jpg" alt="TURIGHT one-page customer material preview" class="w-full rounded-2xl border border-white object-cover" loading="lazy" />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">PRODUCT ROUTES</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">Typical TURIGHT development routes</h2>
+        <p class="leading-relaxed text-gray-600">Final specifications should be confirmed by base fabric, end use, laminate structure and testing standard.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {series.map(([title, text], index) => (
+          <article class="ttk-tech-card p-6">
+            <span class="ttk-spec-label">ROUTE {String(index + 1).padStart(2, "0")}</span>
+            <h3 class="mb-3 mt-2 text-xl font-black">{title}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

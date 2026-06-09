@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-high": "#e8e8e8", "surface-tint": "#4d6700", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "on-secondary": "#ffffff", background: "#f9f9f9", "surface-bright": "#f9f9f9", surface: "#f9f9f9", "surface-dim": "#dadada", "on-surface-variant": "#444935", "inverse-surface": "#2f3131", "on-secondary-fixed": "#00174c", "primary-container": "#a0d103", primary: "#4d6700", "surface-container": "#eeeeee", secondary: "#465b9e", "primary-fixed-dim": "#a6d712", "on-error-container": "#93000a", "on-tertiary": "#ffffff", "on-tertiary-container": "#8a3200", "on-error": "#ffffff", "tertiary-fixed-dim": "#ffb597", error: "#ba1a1a", "surface-container-highest": "#e2e2e2", "on-surface": "#1a1c1c", "primary-fixed": "#c0f439", "on-secondary-fixed-variant": "#2d4384", "secondary-fixed": "#dbe1ff", "tertiary-container": "#ffad8b", "on-tertiary-fixed-variant": "#7d2d00", "tertiary-fixed": "#ffdbcd", "on-primary-container": "#405600", "outline-variant": "#c4c9af", "on-background": "#1a1c1c", "inverse-primary": "#a6d712", outline: "#747a62", "on-secondary-container": "#2f4587", "on-primary-fixed-variant": "#394d00", tertiary: "#a43d00", "on-tertiary-fixed": "#360f00", "secondary-container": "#a1b6ff", "error-container": "#ffdad6", "surface-container-low": "#f3f3f4", "surface-variant": "#e2e2e2", "secondary-fixed-dim": "#b5c4ff", "on-primary-fixed": "#151f00", "inverse-on-surface": "#f0f1f1"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"margin-mobile": "16px", xs: "4px", "margin-desktop": "64px", unit: "4px", md: "16px", sm: "8px", xl: "48px", gutter: "24px", lg: "24px"}, fontFamily: {"headline-lg": ["Inter"], "body-lg": ["Inter"], "label-sm": ["JetBrains Mono"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "label-md": ["JetBrains Mono"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .timeline-line {
+            background: linear-gradient(180deg, transparent 0%, #4d6700 15%, #4d6700 85%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body-md">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-desktop bg-surface/95 backdrop-blur-sm border-b border-outline-variant h-20">
+<div class="text-headline-md font-headline-lg font-bold text-primary">TTK</div>
+<nav class="hidden md:flex gap-lg items-center">
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Products</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Processes</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Resource Center</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-label-md" href="#">About Us</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Sustainability</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Contact</a>
+</nav>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:bg-surface-container-low p-2 rounded-full transition-all">search</button>
+<button class="bg-primary text-on-primary px-lg py-sm font-label-md rounded hover:bg-primary-container hover:text-on-primary-container transition-all">Request Quote</button>
+</div>
+</header>
+<main>
+<!-- Hero Section -->
+<section class="relative h-[614px] flex items-center overflow-hidden">
+<img class="absolute inset-0 w-full h-full object-cover grayscale brightness-[0.3]" data-alt="A detailed close-up of high-tech industrial textile machinery in a clean, modern factory environment. The lighting is dramatic and focused, highlighting the precision metal components and woven fabric. The overall atmosphere is professional, technical, and grounded in a palette of deep forest greens and industrial greys, reflecting TTK's 'Born for Functions' philosophy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0vWI61iQxkrJOHrkvLnSbT0Dui404414LfahdCn7-1JDAfBMicWTpNxLxc1ESohJ5EggZRlsS6OxlqfXTB174EpFVXwXkzNSKTBuPwbZzC2TgqiiISBFqdCwgGuCGHDqYkJQvNu7hLxb5RqmSfoFgWx19f4uxI6GXXxsgeYxNB53ecIhpKdTLmzjHDeAc1inVimpAxrKma8KFOFleptju3h8wfvhdin6vgNwAYBjBmOGfXje1X_X0VyyKY8CZ3sS-UL6__JeO6zI"/>
+<div class="relative z-10 px-margin-desktop max-w-4xl">
+<span class="font-label-md text-primary-fixed bg-primary/20 px-3 py-1 mb-md inline-block">BORN FOR FUNCTIONS</span>
+<h1 class="font-display-lg text-white mb-md">为功能而生：<br/>深耕高性能纺织后整理</h1>
+<p class="text-white/80 font-body-lg max-w-2xl">
+                    吴江涂泰克（TTK）致力于为全球军工、医疗及高端户外品牌提供卓越的材料功能化解决方案。
+                </p>
+</div>
+</section>
+<!-- Company Introduction: Bento Grid Layout -->
+<section class="py-xl px-margin-desktop">
+<div class="grid grid-cols-12 gap-gutter">
+<div class="col-span-12 md:col-span-7 bg-surface-container-low p-xl border border-outline-variant flex flex-col justify-center">
+<h2 class="font-headline-lg text-on-surface mb-lg">关于涂泰克</h2>
+<p class="font-body-md text-on-surface-variant mb-md leading-relaxed">
+                        吴江涂泰克纺织整理有限公司（TTK）坐落于中国绸都盛泽，是一家专注于高性能特种纺织品研发与生产的高新技术企业。我们不仅是面料的整理者，更是功能边界的探索者。
+                    </p>
+<p class="font-body-md text-on-surface-variant leading-relaxed">
+                        从极端气候下的户外探索到严苛的医疗防疫，从精密的电子屏蔽到高标准的军事防护，TTK 以“为功能而生”为核心使命，通过持续的技术创新，赋予织物防火、防水、透湿、抗静电、防辐射等关键性能。
+                    </p>
+</div>
+<div class="col-span-12 md:col-span-5 grid grid-rows-2 gap-gutter">
+<div class="bg-primary p-lg flex flex-col justify-end border border-primary">
+<div class="text-on-primary font-display-lg font-bold">20+</div>
+<div class="text-on-primary font-label-md opacity-80 uppercase">Years of Technical Mastery</div>
+</div>
+<div class="bg-secondary p-lg flex flex-col justify-end border border-secondary">
+<div class="text-on-secondary font-display-lg font-bold">100+</div>
+<div class="text-on-secondary font-label-md opacity-80 uppercase">Performance Patents</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Development Timeline -->
+<section class="py-xl bg-surface-container">
+<div class="px-margin-desktop mb-xl">
+<h2 class="font-headline-lg text-center">发展历程</h2>
+<div class="w-16 h-1 bg-primary mx-auto mt-sm"></div>
+</div>
+<div class="relative px-margin-desktop">
+<!-- Timeline vertical line -->
+<div class="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-px timeline-line hidden md:block"></div>
+<div class="space-y-xl relative">
+<!-- 2001 -->
+<div class="flex flex-col md:flex-row items-center gap-gutter">
+<div class="flex-1 md:text-right">
+<div class="font-label-md text-primary mb-xs">2001</div>
+<h3 class="font-headline-md mb-xs">企业创立</h3>
+<p class="font-body-md text-on-surface-variant">吴江涂泰克正式挂牌成立，开启深耕涂层整理之路。</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary relative z-10 ring-4 ring-background"></div>
+<div class="flex-1"></div>
+</div>
+<!-- 2011 -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-gutter">
+<div class="flex-1 md:text-left">
+<div class="font-label-md text-primary mb-xs">2011</div>
+<h3 class="font-headline-md mb-xs">蓝标认证</h3>
+<p class="font-body-md text-on-surface-variant">正式获得 bluesign® 认证，标志着企业进入国际绿色供应链体系。</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary relative z-10 ring-4 ring-background"></div>
+<div class="flex-1"></div>
+</div>
+<!-- 2018 -->
+<div class="flex flex-col md:flex-row items-center gap-gutter">
+<div class="flex-1 md:text-right">
+<div class="font-label-md text-primary mb-xs">2018</div>
+<h3 class="font-headline-md mb-xs">实验中心升级</h3>
+<p class="font-body-md text-on-surface-variant">全面升级高标准理化实验室，实现产品性能的全流程自主监控。</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary relative z-10 ring-4 ring-background"></div>
+<div class="flex-1"></div>
+</div>
+<!-- 2021 -->
+<div class="flex flex-col md:flex-row-reverse items-center gap-gutter">
+<div class="flex-1 md:text-left">
+<div class="font-label-md text-primary mb-xs">2021</div>
+<h3 class="font-headline-md mb-xs">国家高新技术企业</h3>
+<p class="font-body-md text-on-surface-variant">荣获“高新技术企业”称号，技术创新实力获得国家级认可。</p>
+</div>
+<div class="w-4 h-4 rounded-full bg-primary relative z-10 ring-4 ring-background"></div>
+<div class="flex-1"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Certifications: Grid Layout -->
+<section class="py-xl px-margin-desktop">
+<h2 class="font-headline-lg mb-xl border-l-4 border-primary pl-lg">企业荣誉与国际认证</h2>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-gutter">
+<div class="aspect-square bg-white border border-outline-variant p-lg flex flex-col items-center justify-center text-center hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md group-hover:scale-110 transition-transform">verified</span>
+<span class="font-label-md font-bold">bluesign® SYSTEM</span>
+<span class="text-xs text-on-surface-variant mt-sm">全球纺织环保认证</span>
+</div>
+<div class="aspect-square bg-white border border-outline-variant p-lg flex flex-col items-center justify-center text-center hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md group-hover:scale-110 transition-transform">workspace_premium</span>
+<span class="font-label-md font-bold">OEKO-TEX®</span>
+<span class="text-xs text-on-surface-variant mt-sm">Standard 100 信心纺织品</span>
+</div>
+<div class="aspect-square bg-white border border-outline-variant p-lg flex flex-col items-center justify-center text-center hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md group-hover:scale-110 transition-transform">inventory</span>
+<span class="font-label-md font-bold">ISO 9001 / 14001</span>
+<span class="text-xs text-on-surface-variant mt-sm">质量与环境管理体系</span>
+</div>
+<div class="aspect-square bg-white border border-outline-variant p-lg flex flex-col items-center justify-center text-center hover:border-primary transition-all group">
+<span class="material-symbols-outlined text-[48px] text-primary mb-md group-hover:scale-110 transition-transform">shield</span>
+<span class="font-label-md font-bold">GJB 9001C</span>
+<span class="text-xs text-on-surface-variant mt-sm">武器装备质量管理体系</span>
+</div>
+</div>
+</section>
+<!-- R&D and Team -->
+<section class="py-xl bg-inverse-surface text-white">
+<div class="px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-xl items-center">
+<div>
+<h2 class="font-headline-lg text-primary-fixed mb-lg">实验室研发实力</h2>
+<p class="font-body-md text-white/70 mb-lg">
+                        我们建立了行业领先的理化实验室，配备了从静水压测试、透湿量分析到阻燃、拉伸性能全套进口检测设备。
+                    </p>
+<ul class="space-y-md">
+<li class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">全天候模拟气候环境实验室</span>
+</li>
+<li class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">资深高分子材料工程师专家团队</span>
+</li>
+<li class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">与国内多家重点纺织院校产学研合作</span>
+</li>
+</ul>
+</div>
+<div class="relative aspect-video">
+<img class="w-full h-full object-cover rounded-lg grayscale opacity-80" data-alt="A scientist in a white lab coat meticulously examining a textile sample under a sophisticated laboratory microscope. The lab is equipped with modern, high-precision measuring instruments in a clean, minimalist setting. Cold, blue-ish lighting suggests precision and technical rigor, contrasting with warm accents of primary lime that represent the brand's innovation." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9Af_Eg34OQUgdYVcX4v01b1oM0CXFddQUe0MCP-jCB11fUoiQ5VK9N4m-4IwqWyQ_R-jF7xDvUP50FJzVJPxiAOa2aE6pt45l6ASKwmUovLSx8IB_WPBzw15K4CYxb44-xLhUgpsOsUmO0wlmb9MNcEysLhMA87sA1bj2shmdL0iVZUg6G8-wf5elxGJnDy6NXVDqLy1ymgSEfBAfITRkjF_wQ37YNapHaDsn9epXKUNL8vrIyo3kCN14q4H3CAU2cuaDFkYxGkA"/>
+<div class="absolute -bottom-4 -left-4 bg-primary p-lg max-w-[200px]">
+<p class="font-label-sm text-on-primary">PRECISION CONTROL</p>
+<p class="font-body-md text-on-primary font-bold">100% 数据可追溯性</p>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="py-xl px-margin-desktop text-center">
+<div class="bg-surface-container-highest p-xl border border-outline">
+<h2 class="font-headline-lg mb-md">寻求高性能纺织合作伙伴？</h2>
+<p class="font-body-md text-on-surface-variant mb-lg max-w-2xl mx-auto">
+                    涂泰克技术顾问团队随时待命，为您提供从方案设计到成品量产的全方位技术支持。
+                </p>
+<div class="flex flex-col md:flex-row justify-center gap-md">
+<button class="bg-primary text-on-primary px-xl py-md font-label-md rounded hover:bg-primary-container hover:text-on-primary-container transition-all">立即联系我们</button>
+<button class="border border-outline text-on-surface px-xl py-md font-label-md rounded hover:bg-surface-variant transition-all">获取技术手册</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop grid grid-cols-12 gap-gutter bg-surface-container-lowest border-t border-outline-variant">
+<div class="col-span-12 md:col-span-4">
+<div class="text-headline-md font-headline-md font-bold text-primary mb-md">TTK</div>
+<p class="font-body-md text-secondary max-w-xs">
+                吴江涂泰克纺织整理有限公司 — 高性能功能性纺织整理专家。
+            </p>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-md font-bold text-on-surface mb-md">导航</h4>
+<ul class="space-y-sm">
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">产品中心</a></li>
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">后整理工艺</a></li>
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">关于我们</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h4 class="font-label-md font-bold text-on-surface mb-md">合规</h4>
+<ul class="space-y-sm">
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">隐私政策</a></li>
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">服务条款</a></li>
+<li><a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">合规说明</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4">
+<h4 class="font-label-md font-bold text-on-surface mb-md">联系我们</h4>
+<p class="font-label-sm text-secondary mb-sm">地址：江苏省苏州市吴江区盛泽镇</p>
+<p class="font-label-sm text-secondary mb-sm">电话：+86 (0) 512-XXXX XXXX</p>
+<p class="font-label-sm text-secondary">邮箱：info@ttk-textile.com</p>
+</div>
+<div class="col-span-12 pt-xl mt-xl border-t border-outline-variant flex justify-between items-center">
+<p class="font-label-sm text-secondary">© 2024 TTK Textile Finishing Specialist. All rights reserved.</p>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined text-secondary cursor-pointer hover:text-primary">share</span>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions
+        document.addEventListener('DOMContentLoaded', () => {
+            const observerOptions = {
+                threshold: 0.1
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('opacity-100', 'translate-y-0');
+                        entry.target.classList.remove('opacity-0', 'translate-y-10');
+                    }
+                });
+            }, observerOptions);
+
+            document.querySelectorAll('section').forEach(section => {
+                section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-10');
+                observer.observe(section);
+            });
+        });
+    </script>
+</body></html>

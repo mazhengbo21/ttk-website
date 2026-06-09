@@ -1,4 +1,152 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getContactDepartments } from "@/lib/cms";
+
+const contacts = (await getContactDepartments()).map((contact) => ({
+  department: contact.departmentZh,
+  name: contact.personZh,
+  mobile: contact.mobile,
+  phone: contact.phone,
+  fax: contact.fax,
+  email: contact.email,
+  note: contact.noteZh,
+}));
+
+const contactSchema = {
+  "@context": "https://schema.org",
+  "@type": "ContactPage",
+  "@id": `${new URL("/zh/contact/", Astro.site).href}#page`,
+  name: "联系 TTK 涂泰克",
+  description: "TTK 涂泰克业务联系页面，支持电话、邮箱和在线表单咨询功能性面料、涂层、复合、压光等需求。",
+  url: new URL("/zh/contact/", Astro.site).href,
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: {
+    "@id": new URL("#organization", Astro.site).href,
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+86-400-600-1771",
+    email: "ttk@szttk.com.cn",
+    contactType: "customer service",
+    availableLanguage: ["Chinese", "English"],
+    hoursAvailable: {
+      "@type": "OpeningHoursSpecification",
+      dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+      opens: "08:30",
+      closes: "17:30",
+    },
+  },
+};
 ---
-import InnerPage from '@/components/InnerPage.astro';
----
-<InnerPage locale="zh" kind="contact" />
+
+<TailwindLayout locale="zh" title="联系我们 - 苏州涂泰克纺织科技集团" description="联系苏州涂泰克纺织科技集团有限公司，获取功能性面料、涂层、复合、压光等业务咨询。" currentPage="contact" structuredData={contactSchema}>
+  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">CONTACT TTK</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">联系我们</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">提交你的面料需求、应用场景与目标功能，我们会协助评估产品方向、工艺路线和报价。</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div class="space-y-6">
+        <div class="ttk-card bg-[#f5f7fb] p-6">
+          <p class="ttk-eyebrow mb-2">COMPANY</p>
+          <h2 class="mb-4 text-2xl font-black">公司信息</h2>
+          <div class="space-y-3 text-sm text-gray-600">
+            <p><strong class="text-[#1e2a3a]">名称：</strong>苏州涂泰克纺织科技集团有限公司</p>
+            <p><strong class="text-[#1e2a3a]">地址：</strong>中国江苏吴江市盛泽镇南三环1599号</p>
+            <p><strong class="text-[#1e2a3a]">总机：</strong>400-600-1771</p>
+            <p><strong class="text-[#1e2a3a]">邮箱：</strong>ttk@szttk.com.cn</p>
+            <p><strong class="text-[#1e2a3a]">网址：</strong>www.szttk.com.cn</p>
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-4">
+          {["总部办公室", "研发检测中心", "生产工厂", "业务服务中心"].map((item) => (
+            <div class="ttk-tech-card p-5">
+              <span class="material-symbols-outlined mb-3 text-3xl text-[#001f61]">location_on</span>
+              <h3 class="font-bold">{item}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#4a5568]">江苏吴江盛泽南三环1599号</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <form id="contact-form" class="ttk-card bg-[#f5f7fb] p-6 md:p-8">
+        <p class="ttk-eyebrow mb-2">INQUIRY</p>
+        <h2 class="mb-6 text-2xl font-black">提交需求</h2>
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block text-sm font-semibold">姓名<input name="name" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入姓名" /></label>
+          <label class="block text-sm font-semibold">电话<input name="phone" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入电话" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">邮箱<input name="email" type="email" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入邮箱" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">需求类型<select name="type" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]"><option>产品咨询</option><option>工艺打样</option><option>报价需求</option><option>其他合作</option></select></label>
+          <label class="block text-sm font-semibold md:col-span-2">需求说明<textarea name="message" required class="mt-2 min-h-36 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请描述基布、应用场景、目标功能、数量或交期"></textarea></label>
+        </div>
+        <button type="submit" class="mt-6 rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">提交需求</button>
+        <p id="contact-form-status" class="mt-3 text-sm text-[#4a5568]">提交后会打开邮件客户端，请确认发送给 ttk@szttk.com.cn。</p>
+      </form>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">DEPARTMENT CONTACTS</p>
+        <h2 class="text-3xl font-black md:text-4xl">部门联系方式</h2>
+      </div>
+      <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
+        {contacts.map((contact) => (
+          <article class="ttk-tech-card p-6">
+            <p class="ttk-eyebrow mb-2">{contact.department}</p>
+            <h3 class="mb-4 text-xl font-black">{contact.name || contact.department}</h3>
+            <div class="space-y-2 text-sm text-gray-600">
+              {contact.mobile ? <p>手机：{contact.mobile}</p> : null}
+              {contact.phone ? <p>电话：{contact.phone}</p> : null}
+              {contact.fax ? <p>传真：{contact.fax}</p> : null}
+              {contact.email ? <p class="break-all">邮箱：{contact.email}</p> : null}
+              {contact.note ? <p class="text-xs leading-relaxed text-[#5a6874]">{contact.note}</p> : null}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
+
+<script>
+  const contactForm = document.getElementById("contact-form") as HTMLFormElement | null;
+  const contactStatus = document.getElementById("contact-form-status");
+
+  contactForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    const formData = new FormData(contactForm);
+    const name = String(formData.get("name") || "").trim();
+    const phone = String(formData.get("phone") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const type = String(formData.get("type") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+
+    if (!name || !phone || !message) {
+      contactStatus && (contactStatus.textContent = "请至少填写姓名、电话和需求说明。");
+      return;
+    }
+
+    const subject = `官网需求咨询 - ${type} - ${name}`;
+    const body = [
+      `姓名：${name}`,
+      `电话：${phone}`,
+      `邮箱：${email || "未填写"}`,
+      `需求类型：${type}`,
+      "",
+      "需求说明：",
+      message,
+      "",
+      "来源：TTK 官网联系表单",
+    ].join("\n");
+
+    contactStatus && (contactStatus.textContent = "正在打开邮件客户端，请确认发送邮件。");
+    window.location.href = `mailto:ttk@szttk.com.cn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>

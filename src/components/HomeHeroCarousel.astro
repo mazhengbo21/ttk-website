@@ -1,0 +1,83 @@
+---
+import type { HomeBanner } from "@/lib/cms";
+
+interface Props {
+  slides: HomeBanner[];
+}
+
+const { slides } = Astro.props;
+---
+
+<section id="hero-carousel" class="relative -mt-[72px] h-[672px] overflow-hidden pt-[72px] md:h-[792px]">
+  {slides.map((slide, index) => (
+    <div class:list={["hero-slide absolute inset-0 transition-opacity duration-700", index === 0 ? "active" : "opacity-0"]}>
+      <img src={slide.image} alt={slide.title} class="absolute inset-0 h-full w-full object-cover" />
+      <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.88) 0%, rgba(0,31,97,0.55) 40%, rgba(0,31,97,0.15) 65%, transparent 100%);"></div>
+      <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
+        <div class="max-w-3xl">
+          {slide.eyebrow && <p class="mb-4 text-sm font-semibold uppercase tracking-[0.2em] text-[#a2d40a]">{slide.eyebrow}</p>}
+          <h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{slide.title}</h1>
+          {slide.subtitle && <p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{slide.subtitle}</p>}
+          {slide.description && <p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{slide.description}</p>}
+          <div class="flex flex-wrap gap-4">
+            {slide.primaryLabel && slide.primaryHref && (
+              <a href={slide.primaryHref} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
+                {slide.primaryLabel}
+                <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+            )}
+            {slide.secondaryLabel && slide.secondaryHref && (
+              <a href={slide.secondaryHref} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">
+                {slide.secondaryLabel}
+              </a>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  ))}
+
+  {slides.length > 1 && (
+    <div class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">
+      {slides.map((_, index) => (
+        <button
+          class:list={["hero-dot h-2 rounded-full transition-all", index === 0 ? "w-8 bg-[#a2d40a]" : "w-2 bg-white/40 hover:bg-white/60"]}
+          data-index={index}
+          aria-label={`Slide ${index + 1}`}
+        />
+      ))}
+    </div>
+  )}
+
+  <script>
+    (() => {
+      const slides = Array.from(document.querySelectorAll<HTMLElement>(".hero-slide"));
+      const dots = Array.from(document.querySelectorAll<HTMLElement>(".hero-dot"));
+      if (slides.length <= 1 || dots.length <= 1) return;
+
+      let current = 0;
+      const goTo = (index: number) => {
+        slides[current]?.classList.remove("active");
+        slides[current]?.classList.add("opacity-0");
+        dots[current]?.classList.remove("bg-[#a2d40a]", "w-8");
+        dots[current]?.classList.add("bg-white/40", "w-2");
+
+        current = index;
+
+        slides[current]?.classList.remove("opacity-0");
+        slides[current]?.classList.add("active");
+        dots[current]?.classList.remove("bg-white/40", "w-2");
+        dots[current]?.classList.add("bg-[#a2d40a]", "w-8");
+      };
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => {
+          const index = Number(dot.dataset.index || 0);
+          goTo(index);
+        });
+      });
+
+      window.setInterval(() => goTo((current + 1) % slides.length), 5000);
+    })();
+  </script>
+</section>

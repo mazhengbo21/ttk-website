@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+
+<html class="light" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TTK 资源中心 | 纺织后整理专家</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {"surface-container-high": "#e8e8e8", "surface-tint": "#4d6700", "surface-container-lowest": "#ffffff", "on-primary": "#ffffff", "on-secondary": "#ffffff", background: "#f9f9f9", "surface-bright": "#f9f9f9", surface: "#f9f9f9", "surface-dim": "#dadada", "on-surface-variant": "#444935", "inverse-surface": "#2f3131", "on-secondary-fixed": "#00174c", "primary-container": "#a0d103", primary: "#4d6700", "surface-container": "#eeeeee", secondary: "#465b9e", "primary-fixed-dim": "#a6d712", "on-error-container": "#93000a", "on-tertiary": "#ffffff", "on-tertiary-container": "#8a3200", "on-error": "#ffffff", "tertiary-fixed-dim": "#ffb597", error: "#ba1a1a", "surface-container-highest": "#e2e2e2", "on-surface": "#1a1c1c", "primary-fixed": "#c0f439", "on-secondary-fixed-variant": "#2d4384", "secondary-fixed": "#dbe1ff", "tertiary-container": "#ffad8b", "on-tertiary-fixed-variant": "#7d2d00", "tertiary-fixed": "#ffdbcd", "on-primary-container": "#405600", "outline-variant": "#c4c9af", "on-background": "#1a1c1c", "inverse-primary": "#a6d712", outline: "#747a62", "on-secondary-container": "#2f4587", "on-primary-fixed-variant": "#394d00", tertiary: "#a43d00", "on-tertiary-fixed": "#360f00", "secondary-container": "#a1b6ff", "error-container": "#ffdad6", "surface-container-low": "#f3f3f4", "surface-variant": "#e2e2e2", "secondary-fixed-dim": "#b5c4ff", "on-primary-fixed": "#151f00", "inverse-on-surface": "#f0f1f1"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"margin-mobile": "16px", xs: "4px", "margin-desktop": "64px", unit: "4px", md: "16px", sm: "8px", xl: "48px", gutter: "24px", lg: "24px"}, fontFamily: {"headline-lg": ["Inter"], "body-lg": ["Inter"], "label-sm": ["JetBrains Mono"], "headline-lg-mobile": ["Inter"], "display-lg": ["Inter"], "headline-md": ["Inter"], "body-md": ["Inter"], "label-md": ["JetBrains Mono"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .technical-border {
+            box-shadow: 0 0 0 1px inset var(--tw-outline-variant);
+        }
+        .hover-lift {
+            transition: transform 0.2s ease-out;
+        }
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 flex justify-between items-center px-margin-desktop bg-surface/95 backdrop-blur-sm border-b border-outline-variant">
+<div class="flex items-center gap-xl h-20">
+<a class="text-headline-md font-headline-lg font-bold text-primary" href="/">TTK</a>
+<nav class="hidden md:flex gap-lg h-full items-center">
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Products</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Processes</a>
+<a class="text-primary border-b-2 border-primary font-bold pb-1 font-label-md" href="#">Resource Center</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">About Us</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Sustainability</a>
+<a class="text-secondary hover:text-primary transition-colors font-label-md" href="#">Contact</a>
+</nav>
+</div>
+<div class="flex items-center gap-md">
+<button class="material-symbols-outlined text-on-surface-variant hover:text-primary p-2">search</button>
+<button class="bg-primary text-on-primary px-lg py-sm font-label-md rounded-lg hover:bg-primary-container hover:text-on-primary-container transition-all">Request Quote</button>
+</div>
+</header>
+<main class="max-w-[1440px] mx-auto px-margin-desktop py-xl">
+<!-- Hero Section -->
+<section class="mb-xl">
+<div class="flex flex-col md:flex-row justify-between items-end gap-lg mb-xl">
+<div class="max-w-2xl">
+<span class="font-label-sm text-primary uppercase tracking-widest block mb-sm">Technical Knowledge Base</span>
+<h1 class="font-display-lg text-display-lg mb-md">资源中心</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                        探索纺织后整理的前沿技术、行业洞察与工艺指南。我们分享半个世纪以来的行业积累，助力合作伙伴实现卓越性能。
+                    </p>
+</div>
+<div class="flex gap-md border border-outline-variant p-sm bg-surface-container-low">
+<div class="px-lg py-md text-center">
+<div class="font-headline-md text-primary">1,240+</div>
+<div class="font-label-sm text-secondary uppercase">专业文献</div>
+</div>
+<div class="w-px bg-outline-variant"></div>
+<div class="px-lg py-md text-center">
+<div class="font-headline-md text-primary">45</div>
+<div class="font-label-sm text-secondary uppercase">工艺白皮书</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Resource Categories - Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-12 gap-gutter mb-xl">
+<a class="md:col-span-4 group relative overflow-hidden bg-surface-container hover:bg-surface-container-high transition-all p-lg border border-outline-variant" href="#">
+<div class="flex justify-between items-start mb-xl">
+<span class="material-symbols-outlined text-4xl text-primary">newspaper</span>
+<span class="font-label-sm bg-primary-container text-on-primary-container px-sm py-xs">245 ARTICLES</span>
+</div>
+<h3 class="font-headline-md mb-sm">公司新闻</h3>
+<p class="font-body-md text-on-surface-variant mb-lg">TTK 最新动态、企业活动与全球市场战略布局。</p>
+<span class="font-label-md text-primary group-hover:translate-x-2 transition-transform inline-block">进入分类 →</span>
+</a>
+<a class="md:col-span-4 group relative overflow-hidden bg-secondary text-on-secondary p-lg border border-outline-variant" href="#">
+<div class="flex justify-between items-start mb-xl">
+<span class="material-symbols-outlined text-4xl text-primary-fixed">query_stats</span>
+<span class="font-label-sm bg-white/20 px-sm py-xs">182 ARTICLES</span>
+</div>
+<h3 class="font-headline-md mb-sm">行业资讯</h3>
+<p class="font-body-md text-on-secondary/80 mb-lg">全球纺织市场趋势分析、军用与医疗领域技术合规要求。</p>
+<span class="font-label-md text-primary-fixed group-hover:translate-x-2 transition-transform inline-block">进入分类 →</span>
+</a>
+<a class="md:col-span-4 group relative overflow-hidden bg-surface-container hover:bg-surface-container-high transition-all p-lg border border-outline-variant" href="#">
+<div class="flex justify-between items-start mb-xl">
+<span class="material-symbols-outlined text-4xl text-primary">science</span>
+<span class="font-label-sm bg-primary-container text-on-primary-container px-sm py-xs">512 ARTICLES</span>
+</div>
+<h3 class="font-headline-md mb-sm">工艺知识</h3>
+<p class="font-body-md text-on-surface-variant mb-lg">涂层、复合、印染等后整理核心工艺深度拆解与常见问题解决。</p>
+<span class="font-label-md text-primary group-hover:translate-x-2 transition-transform inline-block">进入分类 →</span>
+</a>
+<a class="md:col-span-12 group relative flex flex-col md:flex-row gap-lg items-center bg-surface-container-lowest p-lg border-2 border-primary border-dashed overflow-hidden" href="#">
+<div class="flex-1">
+<div class="flex items-center gap-sm mb-sm text-primary">
+<span class="material-symbols-outlined">menu_book</span>
+<span class="font-label-sm uppercase tracking-tighter">Documentation</span>
+</div>
+<h3 class="font-headline-md mb-md">产品指南</h3>
+<p class="font-body-md text-on-surface-variant max-w-2xl">
+                        针对不同应用场景（如户外运动、特种防护、医疗卫生）的产品选择建议及性能参数对照表。
+                    </p>
+</div>
+<div class="flex gap-md items-center">
+<span class="font-label-sm text-secondary">301 技术文档</span>
+<button class="bg-primary text-on-primary px-xl py-md font-label-md rounded-lg flex items-center gap-sm">
+                        浏览全部指南 <span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</a>
+</section>
+<!-- Technical Whitepaper & Lead Gen (GEO Module) -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-gutter mb-xl">
+<div class="relative bg-inverse-surface text-inverse-on-surface p-xl overflow-hidden flex flex-col justify-center min-h-[400px]">
+<div class="absolute top-0 right-0 p-lg opacity-10">
+<span class="material-symbols-outlined text-[160px]">file_download</span>
+</div>
+<div class="z-10">
+<span class="font-label-sm text-primary-fixed mb-md block">NEW RELEASE 2024</span>
+<h2 class="font-display-lg text-headline-lg mb-lg">2024 高性能功能面料<br/>后整理技术白皮书</h2>
+<ul class="space-y-md mb-xl">
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">全氟化合物 (PFAS) 替代方案最新进展</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">特种军用红外防护涂层标准解读</span>
+</li>
+<li class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary-fixed">check_circle</span>
+<span class="font-body-md">可持续纺织工艺中的水资源循环技术</span>
+</li>
+</ul>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-xl border border-outline-variant flex flex-col justify-center">
+<h3 class="font-headline-md mb-md">获取完整技术白皮书</h3>
+<p class="font-body-md text-on-surface-variant mb-xl">
+                    输入您的工作电子邮箱，我们将系统性地为您发送行业深度报告与技术细节。
+                </p>
+<form class="space-y-lg">
+<div>
+<label class="block font-label-md text-on-surface mb-xs">工作邮箱 *</label>
+<input class="w-full border-outline-variant focus:border-primary focus:ring-primary rounded bg-surface p-md" placeholder="example@company.com" type="email"/>
+</div>
+<div class="grid grid-cols-2 gap-md">
+<div>
+<label class="block font-label-md text-on-surface mb-xs">公司名称</label>
+<input class="w-full border-outline-variant focus:border-primary focus:ring-primary rounded bg-surface p-md" placeholder="您的企业名称" type="text"/>
+</div>
+<div>
+<label class="block font-label-md text-on-surface mb-xs">行业类别</label>
+<select class="w-full border-outline-variant focus:border-primary focus:ring-primary rounded bg-surface p-md">
+<option>户外装备</option>
+<option>军工防护</option>
+<option>医疗耗材</option>
+<option>其它</option>
+</select>
+</div>
+</div>
+<button class="w-full bg-primary text-on-primary py-lg font-label-md hover:bg-primary-container hover:text-on-primary-container transition-all uppercase tracking-widest">立即下载 PDF 文档</button>
+<p class="text-[12px] text-on-surface-variant text-center">提交即代表您同意我们的《隐私政策》和《合规声明》。</p>
+</form>
+</div>
+</section>
+<!-- Trending Articles -->
+<section>
+<div class="flex justify-between items-center mb-lg">
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-tertiary">trending_up</span>
+<h2 class="font-headline-md">热门/推荐文章</h2>
+</div>
+<a class="font-label-md text-primary hover:underline" href="#">查看全部文章</a>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Article Card 1 -->
+<div class="group bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="A macro photograph showing a high-tech textile surface with water droplets beading perfectly on its dark charcoal surface. The lighting is sharp and industrial, highlighting the intricate mesh weave and the repellent properties of the material. The overall aesthetic is professional, technical, and clean, aligned with a corporate modern design style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9c0PbYy6nvXov8TeGu-uz8lrjipSc7Blp5hBQS-XuAI2l5jsp8XNQzoJ9gjL2IvKz2BKIo2HbpazqYweD7w144INxpxt3HTmDS2VOesVTMip--Xd3MikZurUk-jPHIN3bxDBdVWmNPxxGWYIHXGApdp62LRutOA2snyJOktvz1iuvtw1tyyZh9oP6mWtwTczr4QsgM4KOduBL32XL9mdxUIpqO20Yiio76ZS4PPxrjZ9v-GvKjZtJyYp2YlM11s4E2axYUKr12wU"/>
+<div class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm px-sm py-xs">行业趋势</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="font-label-sm text-on-surface-variant mb-xs">2024年10月15日 • 阅读 8 分钟</div>
+<h4 class="font-headline-md mb-md leading-tight group-hover:text-primary transition-colors">解析 OEKO-TEX® 2024 新标：出口欧洲的合规要点</h4>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-3">
+                            随着全球环保标准的不断提升，后整理工艺中的化学制剂控制已成为出口业务的核心竞争力。本文深度解读了新标中关于 PFAS 的全面限制条款...
+                        </p>
+<div class="mt-auto flex items-center gap-sm">
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">合规性</span>
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">欧洲市场</span>
+</div>
+</div>
+</div>
+<!-- Article Card 2 -->
+<div class="group bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="A focused close-up of an industrial textile manufacturing machine, showcasing metallic components, precision gears, and a high-performance fabric roll. The lighting is cool-toned and clear, emphasizing technical mastery and engineering precision. The composition follows a structured 12-column grid feeling, presenting a clean and efficient laboratory-like atmosphere." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCmji9y7p0uG4zzyjKvDja5mxP8adgcVhe750Mk4FJQJGDNP43POWW8m0-KrzKKgvwMclN_BKcHmo_sXWLsWHFHTkhfFNUofn9Wh8u7GvFRJZRuirUc6nb4iNXMey2Gz0kkp5qgyJqlcdpocRvtN4eNTIW4nmPQDnx45WUuKYe-o_GxeEKguuHu2yHcFU-uv2XqaubrWn_NNrk4bSKnWh9XQc3qYTk0RuygIxnbMkVKvf6OS_isMqeKdfO-TEsi2675K7cZUojOsGM"/>
+<div class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm px-sm py-xs">工艺指南</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="font-label-sm text-on-surface-variant mb-xs">2024年10月02日 • 阅读 12 分钟</div>
+<h4 class="font-headline-md mb-md leading-tight group-hover:text-primary transition-colors">如何提升三防面料的耐水洗性能？基于 TTK-Max 技术的实验数据</h4>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-3">
+                            在经历 50 次工业水洗后，面料的防水等级如何保持在 4 级以上？本文公开了涂泰克实验室关于新型交联剂应用的测试数据...
+                        </p>
+<div class="mt-auto flex items-center gap-sm">
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">技术研发</span>
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">耐洗度</span>
+</div>
+</div>
+</div>
+<!-- Article Card 3 -->
+<div class="group bg-surface-container-lowest border border-outline-variant hover:border-primary transition-colors flex flex-col">
+<div class="aspect-video relative overflow-hidden">
+<img class="w-full h-full object-cover grayscale group-hover:grayscale-0 group-hover:scale-105 transition-all duration-500" data-alt="An artistic view of multiple textile samples displayed in a structured modular layout. The samples range from deep navy to metallic grey, showing different textures and functional finishes. High-contrast lighting creates subtle shadows that define the boundaries between different material tiers, reflecting a modern corporate aesthetic with a technical edge." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9lF3-W_eXXInUzD9YidIYmDVjNKi2UkFZg5een_KDpL2h5sOfC1cIItB9mX715zzDYmitSai1N12gFMcqwgXE1OMBsOHNXFIrAP6bK3nhBpd0lb4Hi_sIE-HR3jvkW2xy6OClw3Gy7_6ao-7-6velPZYWxTW_DZquL7nXv03wiq67QvGpGVSR9tgmEbw2pdQNxEffniHpYmVciteIKi1Ou8ulRqaDpeenLdHZu7JZNxmlExUgl1tPM08sKtqArrj3dU2qW9FJAx8"/>
+<div class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm px-sm py-xs">产品解析</div>
+</div>
+<div class="p-lg flex-1 flex flex-col">
+<div class="font-label-sm text-on-surface-variant mb-xs">2024年09月20日 • 阅读 6 分钟</div>
+<h4 class="font-headline-md mb-md leading-tight group-hover:text-primary transition-colors">高透湿 TPU 膜与面料复合中的界面失效预防</h4>
+<p class="font-body-md text-on-surface-variant mb-lg line-clamp-3">
+                            界面剥离是复合面料最常见的失效形式之一。通过精确控制压轮温度与张力系数，可以有效解决由于材料极性不同导致的粘合不牢问题...
+                        </p>
+<div class="mt-auto flex items-center gap-sm">
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">复合工艺</span>
+<span class="font-label-sm bg-surface-container text-secondary px-sm py-xs">TPU</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full py-xl px-margin-desktop grid grid-cols-12 gap-gutter bg-surface-container-lowest border-t border-outline-variant mt-xl">
+<div class="col-span-12 md:col-span-4">
+<a class="text-headline-md font-headline-md font-bold text-primary mb-md block" href="/">TTK</a>
+<p class="font-body-md text-secondary max-w-xs mb-lg">
+                涂泰克 (TTK) 是全球领先的高性能纺织后整理专家，专注于为军事、医疗和高端户外领域提供功能化解决方案。
+            </p>
+<div class="flex gap-md">
+<a class="material-symbols-outlined text-secondary hover:text-primary" href="#">language</a>
+<a class="material-symbols-outlined text-secondary hover:text-primary" href="#">share</a>
+<a class="material-symbols-outlined text-secondary hover:text-primary" href="#">mail</a>
+</div>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h5 class="font-label-md text-primary mb-lg uppercase">产品与技术</h5>
+<ul class="space-y-sm">
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">功能涂层</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">特种复合</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">高性能整理</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">实验室服务</a></li>
+</ul>
+</div>
+<div class="col-span-6 md:col-span-2">
+<h5 class="font-label-md text-primary mb-lg uppercase">资源库</h5>
+<ul class="space-y-sm">
+<li><a class="text-primary underline font-body-md" href="#">行业资讯</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">技术白皮书</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">操作指南</a></li>
+<li><a class="text-secondary hover:text-primary font-body-md" href="#">视频教程</a></li>
+</ul>
+</div>
+<div class="col-span-12 md:col-span-4">
+<h5 class="font-label-md text-primary mb-lg uppercase">订阅我们的技术通讯</h5>
+<div class="flex gap-xs">
+<input class="flex-1 border-outline-variant focus:border-primary focus:ring-primary rounded-lg bg-surface px-md" placeholder="输入邮箱地址" type="email"/>
+<button class="bg-secondary text-on-secondary px-lg py-sm font-label-md rounded-lg hover:bg-secondary-container transition-all">订阅</button>
+</div>
+</div>
+<div class="col-span-12 flex flex-col md:flex-row justify-between items-center border-t border-outline-variant pt-lg mt-xl gap-md">
+<p class="font-label-sm text-secondary">© 2024 TTK Textile Finishing Specialist. All rights reserved.</p>
+<div class="flex gap-lg">
+<a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">Privacy Policy</a>
+<a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">Terms of Service</a>
+<a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">Compliance</a>
+<a class="font-label-sm text-secondary hover:text-primary transition-colors" href="#">Sitemap</a>
+</div>
+</div>
+</footer>
+<script>
+        // Micro-interactions: Intersection Observer for fade-in effect
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '20px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-4');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-4');
+            observer.observe(section);
+        });
+    </script>
+</body></html>

@@ -1,0 +1,98 @@
+{
+  "kind": "collectionType",
+  "collectionName": "quick_products",
+  "info": {
+    "singularName": "quick-product",
+    "pluralName": "quick-products",
+    "displayName": "\u4ea7\u54c1\uff08\u4e2d\u82f1\u53cc\u8bed\uff09",
+    "description": "\u65e5\u5e38\u4ea7\u54c1\u53d1\u5e03\u5165\u53e3\uff1a\u4e00\u4e2a\u4ea7\u54c1\u540c\u65f6\u7ef4\u62a4\u4e2d\u6587\u7ad9\u548c\u82f1\u6587\u7ad9\u5185\u5bb9\uff0c\u50cf\u7535\u5546\u4e0a\u67b6\u4e00\u6837\u586b\u5199\u4ea7\u54c1\u540d\u79f0\u3001\u7f16\u53f7\u3001\u7cfb\u5217\u3001\u56fe\u7247\u3001\u5356\u70b9\u3001\u7528\u9014\u548c\u89c4\u683c\u3002"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "series": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "A_\u98ce\u66b4\u5c71\u884c",
+        "B_\u91ce\u884c\u9632\u900f",
+        "C_\u6e90\u8d77\u81ea\u7136",
+        "D_\u7279\u7eb1\u5320\u9020"
+      ],
+      "default": "A_\u98ce\u66b4\u5c71\u884c"
+    },
+    "composition": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "functions": {
+      "type": "text"
+    },
+    "functionsEn": {
+      "type": "text"
+    },
+    "functionIcons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.function-icon"
+    },
+    "usages": {
+      "type": "text"
+    },
+    "usagesEn": {
+      "type": "text"
+    },
+    "usageIcons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.usage-icon"
+    },
+    "processes": {
+      "type": "text"
+    },
+    "processesEn": {
+      "type": "text"
+    },
+    "yarn": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "summaryEn": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    }
+  }
+}

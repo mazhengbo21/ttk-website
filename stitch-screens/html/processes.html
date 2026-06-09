@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>TTK 核心后整理工艺 - Born for Functions</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&amp;family=Jetbrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">tailwind.config = {darkMode: "class", theme: {extend: {colors: {error: "#ba1a1a", primary: "#4d6700", "surface-variant": "#e2e2e2", "surface-bright": "#f9f9f9", "tertiary-container": "#ffad8b", "on-primary": "#ffffff", "on-secondary": "#ffffff", "on-error": "#ffffff", "on-tertiary-fixed": "#360f00", "surface-container-low": "#f3f3f4", "on-tertiary-fixed-variant": "#7d2d00", "on-primary-fixed": "#151f00", "tertiary-fixed-dim": "#ffb597", "surface-tint": "#4d6700", "secondary-fixed": "#dbe1ff", outline: "#747a62", "surface-container": "#eeeeee", "primary-fixed": "#c0f439", "on-surface": "#1a1c1c", "surface-container-highest": "#e2e2e2", "on-secondary-fixed": "#00174c", "error-container": "#ffdad6", "on-secondary-fixed-variant": "#2d4384", "on-secondary-container": "#2f4587", "inverse-surface": "#2f3131", "surface-dim": "#dadada", surface: "#f9f9f9", "primary-container": "#a0d103", "on-background": "#1a1c1c", "outline-variant": "#c4c9af", secondary: "#465b9e", "on-error-container": "#93000a", "on-primary-container": "#405600", "on-surface-variant": "#444935", "on-tertiary-container": "#8a3200", "primary-fixed-dim": "#a6d712", tertiary: "#a43d00", "tertiary-fixed": "#ffdbcd", "secondary-fixed-dim": "#b5c4ff", "on-tertiary": "#ffffff", "surface-container-lowest": "#ffffff", "secondary-container": "#a1b6ff", "surface-container-high": "#e8e8e8", "inverse-primary": "#a6d712", background: "#f9f9f9", "inverse-on-surface": "#f0f1f1", "on-primary-fixed-variant": "#394d00"}, borderRadius: {DEFAULT: "0.125rem", lg: "0.25rem", xl: "0.5rem", full: "0.75rem"}, spacing: {"margin-desktop": "64px", lg: "24px", md: "16px", gutter: "24px", "margin-mobile": "16px", xs: "4px", sm: "8px", xl: "48px", unit: "4px"}, fontFamily: {"label-md": ["JetBrains Mono"], "display-lg": ["Inter"], "headline-lg": ["Inter"], "label-sm": ["JetBrains Mono"], "headline-lg-mobile": ["Inter"], "body-md": ["Inter"], "body-lg": ["Inter"], "headline-md": ["Inter"], headline: ["Inter"], display: ["Inter"], body: ["Inter"], label: ["Jetbrains Mono"]}, fontSize: {"label-md": ["14px", {lineHeight: "20px", letterSpacing: "0.05em", fontWeight: "500"}], "display-lg": ["48px", {lineHeight: "56px", letterSpacing: "-0.02em", fontWeight: "700"}], "headline-lg": ["32px", {lineHeight: "40px", letterSpacing: "-0.01em", fontWeight: "600"}], "label-sm": ["12px", {lineHeight: "16px", letterSpacing: "0.05em", fontWeight: "500"}], "headline-lg-mobile": ["28px", {lineHeight: "36px", fontWeight: "600"}], "body-md": ["16px", {lineHeight: "24px", fontWeight: "400"}], "body-lg": ["18px", {lineHeight: "28px", fontWeight: "400"}], "headline-md": ["24px", {lineHeight: "32px", fontWeight: "600"}]}}}};</script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { background-color: #fbf9f5; }
+        .technical-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; }
+        .process-card:hover .process-image { transform: scale(1.05); }
+    </style>
+</head>
+<body class="font-body-md text-on-surface">
+<!-- TopNavBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline w-full h-16 sticky top-0 z-50">
+<nav class="flex justify-between items-center px-margin-desktop w-full max-w-[1440px] mx-auto h-full">
+<div class="font-headline-md text-headline-md font-bold tracking-tighter text-on-surface dark:text-inverse-on-surface cursor-pointer">TTK</div>
+<div class="hidden md:flex gap-lg items-center h-full">
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Home</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Products</a>
+<a class="font-body-md text-body-md text-primary dark:text-primary-fixed-dim border-b-2 border-primary font-bold pb-1 cursor-pointer active:opacity-80" href="#">Processes</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer active:opacity-80" href="#">Resource Center</a>
+<a class="font-body-md text-body-md text-on-surface-variant dark:text-outline-variant hover:text-primary dark:hover:text-primary-fixed-dim transition-colors duration-200 cursor-pointer active:opacity-80" href="#">About Us</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="font-body-md text-body-md text-on-surface-variant cursor-pointer hover:text-primary">CN/EN</span>
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded font-bold hover:opacity-90 transition-opacity">Request Quote</button>
+</div>
+</nav>
+</header>
+<main class="max-w-[1440px] mx-auto">
+<!-- Hero Section -->
+<section class="px-margin-desktop py-xl bg-surface-bright flex flex-col items-center text-center border-b border-outline-variant">
+<span class="font-label-md text-label-md text-primary mb-sm tracking-widest uppercase">Precision Finishing</span>
+<h1 class="font-display-lg text-display-lg mb-md max-w-3xl">核心后整理工艺</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+                TTK 专注于高性能纺织品整理，在多功能涂层、高精密复合以及功能性薄膜贴合领域拥有数十年的技术沉淀。我们以工业级严苛标准，赋予面料极致的功能表现。
+            </p>
+</section>
+<!-- Process Cards Grid (Bento Style Layout) -->
+<section class="px-margin-desktop py-xl">
+<div class="flex justify-between items-end mb-xl">
+<div>
+<h2 class="font-headline-lg text-headline-lg">7大核心工艺体系</h2>
+<p class="text-on-surface-variant mt-sm">Born for Functions: 技术驱动的性能边界</p>
+</div>
+<div class="font-label-sm text-label-sm text-outline flex items-center gap-sm">
+                    SCROLL TO EXPLORE <span class="material-symbols-outlined">arrow_downward</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+<!-- Card 1: PU Coating (Large) -->
+<div class="md:col-span-8 bg-surface-container border border-outline-variant rounded p-lg process-card overflow-hidden group">
+<div class="flex flex-col md:flex-row gap-lg h-full">
+<div class="w-full md:w-1/2 aspect-video md:aspect-square overflow-hidden rounded relative">
+<img class="w-full h-full object-cover transition-transform duration-500 process-image" data-alt="A macro photograph of a high-tech PU coating process being applied to a dark industrial fabric. The lighting is clinical and sharp, highlighting the smooth and uniform surface tension of the liquid polymer. The aesthetic is professional and corporate, emphasizing technical precision and high-performance manufacturing standards." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBpSOROgrGWyTs_L6xgiWq8sY93cIwfFQTfN27IwcHUSrfddB9HfcR7rd1gZe4sPVvI6BYh6dp3t6hGm_ykaU5ZNaboFUxeGcS4Lh5td_OwdJjJ_kpNLFCulNZ0ylNyZg2ANt8iIIg9wEALJHPBpL98YcjxJWG8fWqxJnBf11Ur6e2cTYo49_J_ZabyxMcBAQRMyBxet5nPU0CUMiO7rddlsPjaUZXV37-LCRnHCcTcgW0Hr9SN5lSUwf2EeTumfTdF7GFYUzV9aMQ"/>
+<div class="absolute top-sm left-sm bg-primary text-on-primary font-label-sm px-sm py-xs">HOT SELLER</div>
+</div>
+<div class="w-full md:w-1/2 flex flex-col justify-between">
+<div>
+<h3 class="font-headline-md text-headline-md mb-sm">PU 多功能涂层</h3>
+<p class="text-on-surface-variant mb-md">通过精准控制浆料配比，在面料表面形成致密膜层。提供卓越的防风、拒水及抗磨损性能，适用于各种极端户外环境。</p>
+<div class="flex flex-wrap gap-sm mb-md">
+<span class="font-label-sm text-label-sm px-sm py-xs bg-surface-variant border border-outline rounded">防水压 &gt; 10,000MM</span>
+<span class="font-label-sm text-label-sm px-sm py-xs bg-surface-variant border border-outline rounded">高耐磨</span>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-md">
+<span class="font-label-sm text-label-sm text-on-surface block mb-xs">适用面料</span>
+<p class="text-on-surface-variant">涤纶、尼龙、牛津布、塔丝隆</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Card 2: Breathable Coating -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded p-lg flex flex-col group">
+<div class="aspect-video mb-md overflow-hidden rounded">
+<img class="w-full h-full object-cover transition-transform duration-500 process-image" data-alt="Close-up of a microscopic porous structure of a breathable membrane, showcasing the intricate web-like patterns that allow moisture to escape while blocking water droplets. The lighting is soft but detailed, using a monochrome color palette with subtle navy blue tones to convey a technical, high-end scientific mood." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtt826CxdZZWnJ3btvk5iWILk9yDthlir3Dk9KTYYFuRiL9CxvF9D6QMz1KjrXtvJOkKiWWZJIFYossz8yuR_F9RHFIk86IpPE5yith7h8FZXNwk6PiGybpHYgAlDcgSeT2ziwm_PLg1RWQieuKOk8O0DtKbECNSGAERB9M9a2gfEiJXMj_J9KpzdmLJDqn0GI7IGlgrBtcrHHbXahWeHY8o_3CMxeLLkY4Y9BRpXZYV9csxs0xM_F1btZcyBB5hCTtJMCdnmTAn0"/>
+</div>
+<h3 class="font-headline-md text-headline-md mb-sm">透湿涂层 (B/P)</h3>
+<p class="text-on-surface-variant text-sm mb-lg flex-grow">平衡防护与舒适的平衡点，利用微孔技术实现汗汽排出，保持内部干爽。</p>
+<div class="font-label-md text-label-md text-secondary mt-auto">TECH: MICROP_FINISH</div>
+</div>
+<!-- Card 3: TPU Lamination -->
+<div class="md:col-span-4 bg-white border border-outline-variant rounded p-lg flex flex-col group">
+<div class="aspect-video mb-md overflow-hidden rounded">
+<img class="w-full h-full object-cover transition-transform duration-500 process-image" data-alt="A industrial lamination machine processing two layers of fabric with a clear TPU film in between. The image captures the mechanical rollers and the tensioned textile, with high-contrast lighting that emphasizes the metallic surfaces and the pristine quality of the composite material. The color palette is dominated by industrial greys and whites." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsWyogu0-qrRgussb3ckq6amAn1P-u9LUpiw4K80eulaA7DwCUHAet3N_Vh6pzfU5ET2AO5u5-FZTSWXNgCocaRICKrqLvwIMRnpXmSKu7LLRut2h5kGzu-gf4dOgjLkdVXsMfVCfk30SSkCk35wg7TDlU7Ljnfnd1RhSYELa3osuqcwTyLNfmyd7xkWliT5uGrkjAw76pAlJOJASPEnoSXkN4lIBLq-I4ztL4aOGtUVi_WcslCMaJh6NK5DLldGdKo0Ked174nCI"/>
+</div>
+<h3 class="font-headline-md text-headline-md mb-sm">TPU/PTFE 薄膜复合</h3>
+<p class="text-on-surface-variant text-sm mb-lg">采用 PUR 点贴或喷胶技术，将高性能膜与面料永久贴合，实现医疗级或极限运动级防护。</p>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-tertiary">HIGH DURABILITY</span>
+<span class="material-symbols-outlined text-outline">verified</span>
+</div>
+</div>
+<!-- Card 4: Silicone Coating -->
+<div class="md:col-span-4 bg-surface-container-high border border-outline-variant rounded p-lg flex flex-col group">
+<h3 class="font-headline-md text-headline-md mb-sm">有机硅涂层</h3>
+<p class="text-on-surface-variant text-sm mb-md">极佳的手感与抗撕裂强度，无毒环保，广泛应用于超轻量化户外装备与特种防护领域。</p>
+<div class="mb-md flex gap-xs">
+<div class="h-1 w-full bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[95%]"></div>
+</div>
+</div>
+<div class="aspect-square w-full mt-auto overflow-hidden rounded">
+<img class="w-full h-full object-cover transition-transform duration-500 process-image" data-alt="A sample of silicone-coated textile being stretched to show its elasticity and high-tensile strength. The lighting is dramatic, coming from the side to reveal the smooth, matte texture of the coating. The overall aesthetic is minimalist and functional, featuring neutral tones with a focus on material science and durability." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBqcm3dd8LAQ66SP3JL9Jc_Sn115T6DHpzw-JEyYGbSEQIX3Zpp6SUZhL19qobKyKdJBOqMqOMMLlEgJcMxrVT743SCKuw8G0iOT5Bjh70iHvrbSrfIITEkHEq3CqDqmCEAIpQgP0FeQKzM-mDm8sloDwIenEPpW1F4fa6nr_-oflmjsl-DcWckdB0K_1W4pI5fkzv0KFqgU4HlPwsCrkYyGkugARUY29QAKHVGA5ImeE28Hh9IIhKHzBBBsyI8qg789b_9in3UIEY"/>
+</div>
+</div>
+<!-- Card 5-7: List format for others -->
+<div class="md:col-span-4 grid grid-rows-3 gap-md">
+<div class="bg-white border border-outline-variant p-md flex items-center gap-md rounded">
+<div class="w-16 h-16 bg-surface-container rounded shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">flare</span>
+</div>
+<div>
+<h4 class="font-bold">阻燃整理 (FR)</h4>
+<p class="text-xs text-on-surface-variant">满足 BS5852, NFPA701 等多项国际阻燃标准。</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-md flex items-center gap-md rounded">
+<div class="w-16 h-16 bg-surface-container rounded shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">science</span>
+</div>
+<div>
+<h4 class="font-bold">特氟龙 (Teflon) 整理</h4>
+<p class="text-xs text-on-surface-variant">Dupont 认证，卓越的防油、防污、拨水性能。</p>
+</div>
+</div>
+<div class="bg-white border border-outline-variant p-md flex items-center gap-md rounded">
+<div class="w-16 h-16 bg-surface-container rounded shrink-0 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">ac_unit</span>
+</div>
+<div>
+<h4 class="font-bold">抗静电/导电处理</h4>
+<p class="text-xs text-on-surface-variant">为电子车间、加油站等特种环境提供稳定电荷逸散。</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Technical Comparison Table -->
+<section class="px-margin-desktop py-xl bg-surface-container-low">
+<div class="mb-lg">
+<h2 class="font-headline-lg text-headline-lg">工艺性能对比数据表</h2>
+<p class="text-on-surface-variant mt-xs">基于标准化 75D 尼龙面料的测试参考值 (ASTM Standards)</p>
+</div>
+<div class="overflow-x-auto border border-outline-variant rounded bg-white shadow-sm">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container border-b border-outline-variant">
+<th class="p-md font-label-md text-label-md text-on-surface">整理工艺 (Process)</th>
+<th class="p-md font-label-md text-label-md text-on-surface">耐水压 (WP)</th>
+<th class="p-md font-label-md text-label-md text-on-surface">透湿量 (MVP)</th>
+<th class="p-md font-label-md text-label-md text-on-surface">手感 (Handle)</th>
+<th class="p-md font-label-md text-label-md text-on-surface">核心特性</th>
+</tr>
+</thead>
+<tbody class="font-body-md text-body-md divide-y divide-outline-variant">
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-md font-bold">PU 涂层 (Standard)</td>
+<td class="p-md">3,000 - 5,000mm</td>
+<td class="p-md">N/A</td>
+<td class="p-md">挺括 (Crisp)</td>
+<td class="p-md"><span class="text-xs bg-secondary-container px-sm py-1 rounded">高性价比</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-md font-bold">PU 透湿涂层 (B/P)</td>
+<td class="p-md">5,000 - 8,000mm</td>
+<td class="p-md">3,000 - 5,000g/m²/24h</td>
+<td class="p-md">中等 (Medium)</td>
+<td class="p-md"><span class="text-xs bg-secondary-container px-sm py-1 rounded">全天候舒适</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-md font-bold">TPU 透明膜复合</td>
+<td class="p-md">10,000 - 20,000mm</td>
+<td class="p-md">1,000 - 10,000g/m²/24h</td>
+<td class="p-md">柔软 (Soft)</td>
+<td class="p-md"><span class="text-xs bg-secondary-container px-sm py-1 rounded">极强防水</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-md font-bold">PTFE 膜三层复合</td>
+<td class="p-md">&gt; 20,000mm</td>
+<td class="p-md">&gt; 15,000g/m²/24h</td>
+<td class="p-md">结构感 (Structural)</td>
+<td class="p-md"><span class="text-xs bg-primary-container px-sm py-1 rounded">专业攀登级</span></td>
+</tr>
+<tr class="hover:bg-surface-bright transition-colors">
+<td class="p-md font-bold">有机硅涂层</td>
+<td class="p-md">1,500 - 3,000mm</td>
+<td class="p-md">N/A</td>
+<td class="p-md">丝滑 (Slippery)</td>
+<td class="p-md"><span class="text-xs bg-secondary-container px-sm py-1 rounded">超轻撕裂强</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="text-label-sm text-label-sm text-outline mt-md">* 实际测试数据可能因底布规格及具体工艺参数调整而有所变动。</p>
+</section>
+<!-- R&D Strength Section -->
+<section class="px-margin-desktop py-xl">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-xl items-center">
+<div class="order-2 lg:order-1">
+<div class="grid grid-cols-2 gap-md">
+<div class="rounded overflow-hidden aspect-square">
+<img class="w-full h-full object-cover" data-alt="An interior shot of a sterile, modern textile laboratory featuring rows of testing equipment like color spectrophotometers and tensile strength testers. The environment is well-lit with high-key lighting, maintaining a clean-room aesthetic. Professionals in lab coats are visible in the background, reinforcing a mood of scientific rigor and industrial excellence." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBcqQPLSB4jqgx-3MfpqcaNmw99ZHlGnxrwV5GDc_lR_W0OJrVENsmsi9sVrb0u4s8ScCHZb5fZXBhbVg4uVTRGrJ861M9I8fpm446HVHMGzQUBoH2gH2J1IDolfckllTZSJ-ePwSzjgvbx9fMulL_Q6gHscuVYEqwfSRCj4c7iHjY6mZ6rtAep7yTrIc9exTptqSQMXj83f1aFBphj_o8fbABQqdWcbRLhTIw9FOTYxwuZjdCwQHFCs3zrZgzZ_I-t9VgkDVZR4LY"/>
+</div>
+<div class="rounded overflow-hidden aspect-square mt-lg">
+<img class="w-full h-full object-cover" data-alt="A technician operating a computerized textile quality control machine. Bright indicators and a screen with data graphs are in focus, representing the high-tech, digital-first approach to textile manufacturing. The lighting is crisp and modern, emphasizing the technical edge and reliable performance of the products." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAeLOwaQBDAmvK95p_rKAwOkRHVLjjBRF-o2m8Mwf4lheb0YBOimIzWGVAVT3vnHiVD2bNWeX1A5nDzq33nlHQewRJe9piGww0G1VXUOmMltQZf3hD0kFdePJZ0SadGlCaunUUiFPl6tzLZwRqYBcWoiAkCyxzP6bKASU-oAnELqV6uidPQeqoqUBH1Oko-AwzCFMHOsZS95lwM29NDIgNPGhAW91AIRhUcY7nojbSiCc-v1qzjoaTqrN-3dSEq16t4uwj8y1aqzSQ"/>
+</div>
+</div>
+</div>
+<div class="order-1 lg:order-2">
+<h2 class="font-headline-lg text-headline-lg mb-md">研发与技术主权</h2>
+<p class="text-body-lg text-on-surface-variant mb-lg">
+                        TTK 建立有国家级标准实验室，拥有超过 45 项后整理工艺相关发明专利。从浆料的分子结构设计到大型机械的精密调教，我们掌控每一个技术环节，确保每一卷面料都能经受住最严苛的考验。
+                    </p>
+<div class="space-y-md">
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary">verified_user</span>
+<div>
+<h4 class="font-bold">自研功能浆料</h4>
+<p class="text-sm text-on-surface-variant">针对不同纤维特性定制开发的配方，确保涂层持久不脱层。</p>
+</div>
+</div>
+<div class="flex items-start gap-sm">
+<span class="material-symbols-outlined text-primary">speed</span>
+<div>
+<h4 class="font-bold">精密速度控制</h4>
+<p class="text-sm text-on-surface-variant">变频控制系统确保张力恒定，膜层厚度误差控制在 ±2μm 范围内。</p>
+</div>
+</div>
+</div>
+<div class="mt-xl grid grid-cols-3 gap-md border-t border-outline-variant pt-lg">
+<div class="text-center">
+<div class="font-headline-md text-primary">45+</div>
+<div class="font-label-sm text-outline">发明专利</div>
+</div>
+<div class="text-center border-x border-outline-variant">
+<div class="font-headline-md text-primary">12k</div>
+<div class="font-label-sm text-outline">年测试次数</div>
+</div>
+<div class="text-center">
+<div class="font-headline-md text-primary">ISO</div>
+<div class="font-label-sm text-outline">国际认证体系</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-desktop py-xl text-center bg-primary text-on-primary">
+<h2 class="font-headline-lg text-headline-lg mb-md">需要定制化的工艺解决方案？</h2>
+<p class="mb-lg opacity-90 max-w-xl mx-auto">我们的技术团队随时为您提供支持。无论是特殊功能需求还是极端的性能指标，TTK 都能为您提供精准的后整理工艺开发。</p>
+<div class="flex justify-center gap-md">
+<button class="bg-primary-fixed text-on-primary-fixed px-xl py-md rounded font-bold hover:opacity-90 transition-all">
+                    联系技术专家
+                </button>
+<button class="border border-on-primary px-xl py-md rounded font-bold hover:bg-white/10 transition-all">
+                    获取样品册
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-highest dark:bg-surface-container-low border-t border-outline-variant dark:border-outline w-full pt-xl pb-lg mt-xl">
+<div class="flex flex-col gap-md px-margin-desktop w-full max-w-[1440px] mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-start md:items-center gap-lg">
+<div class="font-headline-md text-headline-md font-bold text-on-surface dark:text-inverse-on-surface">TTK</div>
+<div class="flex flex-wrap gap-lg">
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:underline transition-all" href="#">Legal</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:underline transition-all" href="#">Sitemap</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-label-md text-label-md text-on-surface-variant dark:text-outline-variant hover:underline transition-all" href="#">Terms of Service</a>
+</div>
+</div>
+<div class="border-t border-outline-variant pt-md flex justify-between items-center text-on-surface-variant">
+<span class="font-label-md text-label-md">© 2024 TTK Industrial Textiles. All rights reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">language</span>
+<span class="material-symbols-outlined cursor-pointer hover:text-primary">share</span>
+</div>
+</div>
+</div>
+</footer>
+</body></html>

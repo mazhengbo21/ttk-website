@@ -1,66 +1,158 @@
----
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { processes } from '@/data/processes';
-import { products } from '@/data/products';
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getEnProcesses } from "@/lib/en-page-data";
 
-export function getStaticPaths() {
-  return processes.map((process) => ({ params: { slug: process.slug }, props: { process } }));
+const processes = await getEnProcesses();
+const process = processes.find((item) => item.slug === Astro.params.slug);
+
+if (!process) {
+  return Astro.redirect("/en/processes/", 302);
 }
 
-const { process } = Astro.props;
-const relatedProducts = products.filter((product) => product.processes.includes(process.slug));
-const path = `/en/processes/${process.slug}/`;
+const processUrl = new URL(`/en/processes/${process.slug}/`, Astro.site).href;
+const faqs = [
+  ["What projects is this process suitable for?", "It is suitable for fabric projects that need finishing design around target performance, hand feel, appearance or production stability."],
+  ["Can TTK support sampling before bulk production?", "Yes. TTK can support sample or small-batch validation based on base fabric and target functions before production parameters are confirmed."],
+  ["How should a process route be selected?", "The route should be evaluated by base fabric structure, weight, stretch, application scenario, target performance, testing standards, cost and lead time."],
+  [`What indicators does ${process.name} usually focus on?`, `${process.name} is usually evaluated by weight, width, hand feel, fastness, waterproofness, breathability, environmental requirements and customer acceptance standards.`],
+  [`How does ${process.name} match product series?`, "TTK first evaluates application scenario, then matches process parameters by base fabric and target functions."],
+];
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${processUrl}#service`,
+  name: `TTK ${process.name} Service`,
+  serviceType: process.name,
+  description: process.summary,
+  provider: {
+    "@id": new URL("#organization", Astro.site).href,
+  },
+  areaServed: ["China", "Worldwide"],
+  inLanguage: "en",
+  audience: {
+    "@type": "BusinessAudience",
+    name: "Functional textile brands, buyers and development teams",
+  },
+};
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${processUrl}#howto`,
+  name: `${process.name} Technical Flow`,
+  description: process.summary,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  step: process.flow.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: step,
+    text: `${process.name} process step ${index + 1}: ${step}.`,
+  })),
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${processUrl}#faq`,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${processUrl}#breadcrumb`,
+  inLanguage: "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Processes", item: new URL("/en/processes/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: process.name, item: processUrl },
+  ],
+};
 ---
-<BaseLayout locale="en" title={`${process.en} | Processes | TTK Tutaike`} description={process.summaryEn} path={path}>
-  <main>
-    <section class="section soft">
-      <div class="container">
-        <p class="eyebrow">{process.zh}</p>
-        <h1 style="color: var(--ink); font-size: 52px;">{process.en}</h1>
-        <p style="max-width: 820px; color: var(--muted); font-size: 19px;">{process.summaryEn}</p>
+
+<TailwindLayout locale="en" title={`${process.name} - TTK Process Detail`} description={process.summary} currentPage="processes" structuredData={[serviceSchema, howToSchema, faqSchema, breadcrumbSchema]}>
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src={process.image} alt={process.name} />
+    <div class="relative mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1fr_420px] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PROCESS DETAIL</p>
+        <h1 class="mb-4 text-4xl font-black md:text-6xl">{process.name}</h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-gray-300">{process.summary}</p>
       </div>
-    </section>
-    <section class="section">
-      <div class="container split">
-        <div>
-          <h2>Applications</h2>
-          <div class="tag-list">
-            {process.applicationsEn.map((item) => <span class="tag">{item}</span>)}
-          </div>
-        </div>
-        <div class="card">
-          <h3>Page Content Plan</h3>
-          <ul>
-            <li>Process principle and features</li>
-            <li>Suitable base fabrics and product directions</li>
-            <li>Target functional performance</li>
-            <li>Sampling and production notes</li>
-            <li>Related products and FAQ</li>
-          </ul>
+      <div class="ttk-hero-panel p-6">
+        <p class="ttk-eyebrow mb-4 text-[#a2d40a]">PROCESS CARD</p>
+        <div class="space-y-3">
+          <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-sm text-white/60">Flow Nodes</span><strong>{process.flow.length} Steps</strong></div>
+          <div class="flex items-center justify-between border-b border-white/10 pb-3"><span class="text-sm text-white/60">Capability Tags</span><strong>{process.features.length} Items</strong></div>
+          <div class="flex items-center justify-between"><span class="text-sm text-white/60">Mode</span><strong>Sampling / Bulk</strong></div>
         </div>
       </div>
-    </section>
-    <section class="section soft">
-      <div class="container">
-        <div class="section-head">
-          <div>
-            <p class="eyebrow">Related Products</p>
-            <h2>Related Products</h2>
-          </div>
-        </div>
-        <div class="grid three">
-          {relatedProducts.map((product) => (
-            <a class="card product-card" href={`/en/products/${product.slug}/`}>
-              <img src={product.image} alt={product.nameEn} loading="lazy" />
-              <div class="product-card-body">
-                <h3>{product.nameEn}</h3>
-                <p>{product.code}</p>
-                <p>{product.summaryEn}</p>
-              </div>
-            </a>
-          ))}
-        </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">TECH FLOW</p>
+        <h2 class="text-3xl font-black md:text-4xl">{process.flow.length}-Step Technical Flow</h2>
       </div>
-    </section>
-  </main>
-</BaseLayout>
+      <div class="grid gap-4 md:grid-cols-5">
+        {process.flow.map((step, index) => (
+          <article class="ttk-tech-card bg-[#f5f7fb] p-5">
+            <p class="mb-3 font-mono text-3xl font-black text-[#001f61]">{String(index + 1).padStart(2, "0")}</p>
+            <h3 class="font-bold">{step}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div>
+        <p class="ttk-eyebrow mb-2">PROCESS VALUE</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">Process Value</h2>
+        <p class="leading-relaxed text-gray-600">{process.summary} TTK sets parameters by base fabric, target performance, hand-feel requirements and delivery needs.</p>
+        <table class="ttk-table mt-8">
+          <tbody>
+            <tr><th>Input</th><td>Base fabric, structure, weight, width, stretch and application scenario</td></tr>
+            <tr><th>Control</th><td>Formula, temperature, speed, pressure, tension and finishing parameters</td></tr>
+            <tr><th>Output</th><td>Hand feel, appearance, protection, fastness and bulk stability</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="grid gap-4 sm:grid-cols-2">
+        {process.features.map((feature) => (
+          <article class="ttk-tech-card p-6">
+            <span class="material-symbols-outlined mb-3 text-3xl text-[#001f61]">verified</span>
+            <h3 class="font-bold">{feature}</h3>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">Frequently Asked Questions</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {faqs.map(([question, answer]) => (
+          <article class="ttk-card bg-[#f5f7fb] p-6">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

@@ -1,4 +1,172 @@
 ---
-import ProductCenter from '@/components/ProductCenter.astro';
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getZhProducts, productSeries } from "@/lib/zh-page-data";
+
+const products = await getZhProducts();
+
+// Collect unique function and usage tags for filters
+const allFunctions = [...new Set(products.flatMap(p => p.functionIcons.map(f => f.label)))];
+const allUsages = [...new Set(products.flatMap(p => p.usageIcons.map(u => u.label)))];
 ---
-<ProductCenter locale="zh" />
+
+<TailwindLayout locale="zh" title="产品中心 - TTK 涂泰克" description="TTK 涂泰克产品中心：风暴山行、野行防透、源起自然、特纱匠造等功能性面料系列。" currentPage="products">
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80" alt="产品中心" />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PRODUCT CENTER</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">产品中心</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">按应用场景、面料功能和后整理工艺组织产品系列，帮助品牌、采购与开发团队快速锁定方向。</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+
+      <!-- Filter bar -->
+      <div id="filter-bar" class="mb-10 rounded-lg border border-[#e2e8f0] bg-[#f5f7fb] p-6">
+        <div class="mb-4 flex flex-wrap items-center gap-3">
+          <span class="text-sm font-bold text-[#001f61]">筛选：</span>
+          <button data-filter="all" class="filter-btn active rounded-full border border-[#001f61] bg-[#001f61] px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-[#001a4d]">全部</button>
+          {productSeries.map((s) => (
+            <button data-filter={`series:${s.name}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-4 py-1.5 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#001f61] hover:text-[#001f61]">{s.name}</button>
+          ))}
+        </div>
+        {allFunctions.length > 0 && (
+          <div class="mb-3 flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-[#5a6874]">功能：</span>
+            {allFunctions.map((fn) => (
+              <button data-filter={`func:${fn}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#a2d40a] hover:text-[#001f61]">{fn}</button>
+            ))}
+          </div>
+        )}
+        {allUsages.length > 0 && (
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-bold text-[#5a6874]">场景：</span>
+            {allUsages.map((u) => (
+              <button data-filter={`usage:${u}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#a2d40a] hover:text-[#001f61]">{u}</button>
+            ))}
+          </div>
+        )}
+        <div id="active-filters" class="mt-3 hidden">
+          <span id="filter-count" class="text-xs text-[#5a6874]"></span>
+          <button id="clear-filters" class="ml-2 text-xs font-semibold text-[#a2d40a] hover:underline">清除筛选</button>
+        </div>
+      </div>
+
+      <!-- Product grid -->
+      <div id="product-grid" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {products.map((product) => (
+          <a
+            href={`/zh/products/${product.slug}/`}
+            class="product-card group overflow-hidden rounded-lg border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5"
+            data-series={product.series}
+            data-functions={product.functionIcons.map(f => f.label).join(',')}
+            data-usages={product.usageIcons.map(u => u.label).join(',')}
+          >
+            <div class="overflow-hidden bg-[#f5f7fb]">
+              <img class="h-56 w-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} alt={product.name} onerror="this.onerror=null;this.src='/og-image.jpg';" />
+            </div>
+            <div class="p-6">
+              <div class="mb-3 flex items-center justify-between gap-4">
+                <span class="rounded bg-[#f5f7fb] px-2 py-0.5 text-xs font-semibold text-[#001f61]">{product.series}</span>
+                <span class="font-mono text-xs text-[#5a6874]">{product.code}</span>
+              </div>
+              <h3 class="mb-3 text-lg font-semibold text-[#1e2a3a]">{product.name}</h3>
+              <p class="mb-4 text-sm leading-relaxed text-[#5a6874]">{product.summary}</p>
+              <div class="mb-4 flex flex-wrap gap-1.5">
+                {product.functionIcons.slice(0, 3).map((f) => (
+                  <span class="rounded-full bg-[#f5f7fb] px-2.5 py-0.5 text-[11px] font-semibold text-[#001f61]">{f.label}</span>
+                ))}
+                {product.usageIcons.slice(0, 2).map((u) => (
+                  <span class="rounded-full bg-[#e8f5e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#2e7d32]">{u.label}</span>
+                ))}
+              </div>
+              <span class="inline-flex items-center gap-1 text-sm font-semibold text-[#001f61]">
+                查看详情 <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </span>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="hidden py-20 text-center">
+        <span class="material-symbols-outlined mb-4 text-5xl text-[#d0d5dd]">search_off</span>
+        <p class="text-lg font-semibold text-[#5a6874]">没有匹配的产品</p>
+        <p class="mt-1 text-sm text-[#8a96a3]">请尝试调整筛选条件</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Filter script -->
+  <script>
+    (function() {
+      const buttons = document.querySelectorAll('.filter-btn');
+      const cards = document.querySelectorAll('.product-card');
+      const emptyState = document.getElementById('empty-state');
+      const activeFilters = document.getElementById('active-filters');
+      const filterCount = document.getElementById('filter-count');
+      const clearBtn = document.getElementById('clear-filters');
+      let activeFilter = 'all';
+
+      function applyFilter() {
+        let visible = 0;
+        cards.forEach((card) => {
+          const series = card.getAttribute('data-series') || '';
+          const funcs = card.getAttribute('data-functions') || '';
+          const usages = card.getAttribute('data-usages') || '';
+          let show = false;
+
+          if (activeFilter === 'all') {
+            show = true;
+          } else if (activeFilter.startsWith('series:')) {
+            show = series === activeFilter.slice(7);
+          } else if (activeFilter.startsWith('func:')) {
+            const tag = activeFilter.slice(5);
+            show = funcs.split(',').includes(tag);
+          } else if (activeFilter.startsWith('usage:')) {
+            const tag = activeFilter.slice(6);
+            show = usages.split(',').includes(tag);
+          }
+
+          card.style.display = show ? '' : 'none';
+          if (show) visible++;
+        });
+
+        emptyState.classList.toggle('hidden', visible > 0);
+        activeFilters.classList.toggle('hidden', activeFilter === 'all');
+        filterCount.textContent = `显示 ${visible} 个产品`;
+      }
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          buttons.forEach((b) => {
+            b.classList.remove('active', 'bg-[#001f61]', 'border-[#001f61]', 'text-white');
+            b.classList.add('bg-white', 'border-[#e2e8f0]', 'text-[#5a6874]');
+          });
+          btn.classList.add('active', 'bg-[#001f61]', 'border-[#001f61]', 'text-white');
+          btn.classList.remove('bg-white', 'border-[#e2e8f0]', 'text-[#5a6874]');
+          activeFilter = btn.getAttribute('data-filter') || 'all';
+          applyFilter();
+        });
+      });
+
+      if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+          activeFilter = 'all';
+          buttons.forEach((b) => {
+            b.classList.remove('active', 'bg-[#001f61]', 'border-[#001f61]', 'text-white');
+            b.classList.add('bg-white', 'border-[#e2e8f0]', 'text-[#5a6874]');
+          });
+          const allBtn = document.querySelector('[data-filter="all"]');
+          if (allBtn) {
+            allBtn.classList.add('active', 'bg-[#001f61]', 'border-[#001f61]', 'text-white');
+            allBtn.classList.remove('bg-white', 'border-[#e2e8f0]', 'text-[#5a6874]');
+          }
+          applyFilter();
+        });
+      }
+    })();
+  </script>
+</TailwindLayout>

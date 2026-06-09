@@ -1,0 +1,154 @@
+[2026/06/06 ÷‹¡˘ 16:59:42.63] Starting deploy... 
+[1/5] Building... 
+16:59:44 [types] Generated 71ms
+16:59:44 [build] output: "server"
+16:59:44 [build] directory: E:\Documents\TTK\dist\
+16:59:44 [build] adapter: @astrojs/node
+16:59:44 [build] Collecting build info...
+16:59:44 [build] ‚úì Completed in 100ms.
+16:59:44 [build] Building server entrypoints...
+16:59:47 [vite] [32m‚úì built in 2.60s[39m
+16:59:47 [build] ‚úì Completed in 2.64s.
+
+ building client (vite) 
+16:59:47 [vite] transforming...
+16:59:47 [vite] [32m‚úì[39m 16 modules transformed.
+16:59:47 [vite] rendering chunks...
+16:59:47 [vite] computing gzip size...
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.CGj8EUJO.js  [39m[1m[2m0.72 kB[22m[1m[22m[2m ‚îÇ gzip: 0.58 kB[22m
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.Dj7Lr9Ru.js  [39m[1m[2m0.81 kB[22m[1m[22m[2m ‚îÇ gzip: 0.33 kB[22m
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.ZFYrEuuS.js  [39m[1m[2m0.82 kB[22m[1m[22m[2m ‚îÇ gzip: 0.43 kB[22m
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.Et9P4-rQ.js  [39m[1m[2m0.86 kB[22m[1m[22m[2m ‚îÇ gzip: 0.50 kB[22m
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.ac8RnMAw.js  [39m[1m[2m1.56 kB[22m[1m[22m[2m ‚îÇ gzip: 0.67 kB[22m
+16:59:47 [vite] [2mdist/client/[22m[36m_astro/hoisted.DEZjMBjw.js  [39m[1m[2m1.64 kB[22m[1m[22m[2m ‚îÇ gzip: 0.62 kB[22m
+16:59:47 [vite] [32m‚úì built in 208ms[39m
+16:59:47 [build] Rearranging server assets...
+16:59:47 [build] Server built in 3.10s
+16:59:47 [build] Complete!
+Build exit code: 0 
+[2/5] Packaging dist... 
+OK
+[3/5] Creating remote directory... 
+mkdir exit code: 0 
+[4/5] Uploading files... 
+  dist upload exit: 0 
+  Dockerfile upload exit: 0 
+  compose upload exit: 0 
+[5/5] Deploying on NAS... 
+DEPLOY_START
+ Image ttk-deploy-ttk-website Building 
+ Image ttk-deploy-ttk-cms Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 991B done
+#1 DONE 0.0s
+
+#2 [ttk-cms internal] load build definition from Dockerfile
+#2 transferring dockerfile: 353B done
+#2 DONE 0.1s
+
+#3 [ttk-cms internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 ...
+
+#4 [ttk-website internal] load build definition from Dockerfile
+#4 transferring dockerfile: 261B done
+#4 DONE 0.1s
+
+#5 [ttk-website internal] load metadata for docker.io/library/node:22-alpine
+#5 DONE 0.3s
+
+#3 [ttk-cms internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 ...
+
+#6 [ttk-website internal] load .dockerignore
+#6 transferring context: 2B done
+#6 DONE 0.1s
+
+#7 [ttk-website 1/5] FROM docker.io/library/node:22-alpine@sha256:968df39aedcea65eeb078fb336ed7191baf48f972b4479711397108be0966920
+#7 DONE 0.0s
+
+#8 [ttk-website internal] load build context
+#8 transferring context: 6.87kB done
+#8 DONE 0.0s
+
+#9 [ttk-website 2/5] WORKDIR /app
+#9 CACHED
+
+#10 [ttk-website 3/5] COPY package.json package-lock.json ./
+#10 CACHED
+
+#11 [ttk-website 4/5] RUN npm ci --omit=dev
+#11 CACHED
+
+#12 [ttk-website 5/5] COPY dist ./dist
+#12 CACHED
+
+#13 [ttk-website] exporting to image
+#13 exporting layers done
+#13 writing image sha256:d13bfd6a24e0b359a06229c45d0c6cde2f014e463bf0e80f2953781e8dc210b3 0.0s done
+#13 naming to docker.io/library/ttk-deploy-ttk-website done
+#13 DONE 0.1s
+
+#3 [ttk-cms internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 ...
+
+#14 [ttk-website] resolving provenance for metadata file
+#14 DONE 0.0s
+
+#3 [ttk-cms internal] load metadata for docker.io/library/node:22-bookworm-slim
+#3 DONE 1.2s
+
+#15 [ttk-cms internal] load .dockerignore
+#15 transferring context: 2B done
+#15 DONE 0.1s
+
+#16 [ttk-cms 1/7] FROM docker.io/library/node:22-bookworm-slim@sha256:7af03b14a13c8cdd38e45058fd957bf00a72bbe17feac43b1c15a689c029c732
+#16 DONE 0.0s
+
+#17 [ttk-cms internal] load build context
+#17 transferring context: 6.00kB done
+#17 DONE 0.1s
+
+#18 [ttk-cms 5/7] RUN npm install
+#18 CACHED
+
+#19 [ttk-cms 6/7] COPY . .
+#19 CACHED
+
+#20 [ttk-cms 2/7] WORKDIR /app
+#20 CACHED
+
+#21 [ttk-cms 3/7] RUN apt-get update   && apt-get install -y --no-install-recommends python3 make g++   && rm -rf /var/lib/apt/lists/*
+#21 CACHED
+
+#22 [ttk-cms 4/7] COPY package.json package-lock.json ./
+#22 CACHED
+
+#23 [ttk-cms 7/7] RUN npm run build
+#23 CACHED
+
+#24 [ttk-cms] exporting to image
+#24 exporting layers done
+#24 writing image sha256:b34fd3151c4a90d866a612394324703b4894ade06ccb04a25de08a5ee240bbcc 0.0s done
+#24 naming to docker.io/library/ttk-deploy-ttk-cms 0.0s done
+#24 DONE 0.1s
+
+#25 [ttk-cms] resolving provenance for metadata file
+#25 DONE 0.0s
+ Image ttk-deploy-ttk-cms Built 
+ Image ttk-deploy-ttk-website Built 
+ Network ttk-deploy_default Creating 
+ Network ttk-deploy_default Created 
+ Container ttk-cms Creating 
+ Container ttk-cms Created 
+ Container ttk-website Creating 
+ Container ttk-website Created 
+ Container ttk-cms Starting 
+ Container ttk-cms Started 
+ Container ttk-website Starting 
+ Container ttk-website Started 
+NAME          IMAGE                    COMMAND                  SERVICE       CREATED        STATUS                  PORTS
+ttk-cms       ttk-deploy-ttk-cms       "docker-entrypoint.s‚Ä¶"   ttk-cms       1 second ago   Up Less than a second   0.0.0.0:1337->1337/tcp, [::]:1337->1337/tcp
+ttk-website   ttk-deploy-ttk-website   "docker-entrypoint.s‚Ä¶"   ttk-website   1 second ago   Up Less than a second   0.0.0.0:4321->4321/tcp, [::]:4321->4321/tcp
+DEPLOY_DONE
+  deploy exit: 0 
+[2026/06/06 ÷‹¡˘ 17:00:17.64] Done 

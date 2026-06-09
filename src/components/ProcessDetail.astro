@@ -1,0 +1,364 @@
+﻿---
+import type { ProcessDetail, ProcessSlide, ProcessCapability, ProcessFaq } from '@/data/processes';
+import type { Locale } from '@/data/site';
+import { getProducts } from '@/lib/cms';
+
+interface Props {
+  locale: Locale;
+  process: ProcessDetail;
+}
+
+const { locale, process } = Astro.props;
+const isZh = locale === 'zh';
+const products = await getProducts();
+const relatedProducts = products.filter((p) => p.processes.includes(process.slug));
+
+const t = {
+  zh: {
+    applications: '适用场景',
+    intro: '工艺概述',
+    flow: '工艺流程',
+    capabilities: '工艺能力',
+    quality: '质量控制要点',
+    notesHead: '上车前请注意',
+    faqs: '常见问题',
+    relatedProducts: '关联产品',
+    viewProduct: '查看产品',
+    back: '← 返回工艺中心',
+    heroKicker: '工艺详情'
+  },
+  en: {
+    applications: 'Applications',
+    intro: 'Process Overview',
+    flow: 'Process Flow',
+    capabilities: 'Capabilities',
+    quality: 'Quality Control',
+    notesHead: 'Before You Proceed',
+    faqs: 'FAQ',
+    relatedProducts: 'Related Products',
+    viewProduct: 'View Product',
+    back: '← Back to Processes',
+    heroKicker: 'Process Detail'
+  }
+}[locale];
+---
+
+<main class="pptx">
+  <section class="pptx-hero">
+    <img class="pptx-hero-bg" src={process.heroImage} alt={isZh ? process.zh : process.en} loading="eager" />
+    <div class="pptx-hero-overlay" />
+    <div class="pptx-hero-body container">
+      <p class="pptx-hero-kicker">{t.heroKicker} · {process.en}</p>
+      <h1>{isZh ? process.zh : process.en}</h1>
+      <p class="pptx-hero-summary">{isZh ? process.summaryZh : process.summaryEn}</p>
+      <a class="pptx-back" href={`/${locale}/processes/`}>{t.back}</a>
+    </div>
+  </section>
+
+  <section class="pptx-slide">
+    <div class="container pptx-grid">
+      <div class="pptx-num">01</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.intro}</p>
+        <div class="pptx-major">
+          {(isZh ? process.introZh : process.introEn).map((p) => <p>{p}</p>)}
+        </div>
+        <div class="pptx-tag-list">
+          <span class="pptx-tag-label">{t.applications}</span>
+          {(isZh ? process.applicationsZh : process.applicationsEn).map((a) => (
+            <span class="pptx-tag">{a}</span>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {process.slides.map((slide, idx) => (
+    <section class="pptx-slide">
+      <div class="container pptx-grid">
+        <div class="pptx-num">{String(idx + 2).padStart(2, '0')}</div>
+        <div class="pptx-box">
+          <p class="pptx-kicker">{isZh ? slide.kickerZh : slide.kickerEn}</p>
+          <h2 class="pptx-slide-title">{isZh ? slide.titleZh : slide.titleEn}</h2>
+          <p class="pptx-slide-body">{isZh ? slide.bodyZh : slide.bodyEn}</p>
+          <ul class="pptx-points">
+            {(isZh ? slide.pointsZh : slide.pointsEn).map((pt) => <li>{pt}</li>)}
+          </ul>
+        </div>
+      </div>
+    </section>
+  ))}
+
+  <section class="pptx-slide pptx-slide--soft">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 2).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.flow}</p>
+        <div class="pptx-flow">
+          {(isZh ? process.flowZh : process.flowEn).map((step, i) => (
+            <div class="pptx-flow-step">
+              <span class="pptx-flow-num">{String(i + 1).padStart(2, '0')}</span>
+              <span class="pptx-flow-label">{step}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pptx-slide">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 3).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.capabilities}</p>
+        <div class="pptx-cap-grid">
+          {process.capabilities.map((cap) => (
+            <div class="pptx-cap">
+              <span class="pptx-cap-label">{isZh ? cap.labelZh : cap.labelEn}</span>
+              <p class="pptx-cap-value">{isZh ? cap.valueZh : cap.valueEn}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pptx-slide pptx-slide--soft">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 4).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.quality}</p>
+        <ul class="pptx-points pptx-points--qc">
+          {(isZh ? process.qualityZh : process.qualityEn).map((q) => <li>{q}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="pptx-slide">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 5).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.notesHead}</p>
+        <div class="pptx-notes">
+          {(isZh ? process.notesZh : process.notesEn).map((note) => (
+            <div class="pptx-note">{note}</div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pptx-slide pptx-slide--soft">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 6).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.faqs}</p>
+        <div class="pptx-faqs">
+          {process.faqs.map((faq) => (
+            <details class="pptx-faq">
+              <summary>{isZh ? faq.questionZh : faq.questionEn}</summary>
+              <p class="pptx-faq-answer">{isZh ? faq.answerZh : faq.answerEn}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pptx-slide">
+    <div class="container pptx-grid">
+      <div class="pptx-num">{String(process.slides.length + 7).padStart(2, '0')}</div>
+      <div class="pptx-box">
+        <p class="pptx-kicker">{t.relatedProducts}</p>
+        <div class="pptx-related-grid">
+          {relatedProducts.map((product) => (
+            <a class="pptx-product-card" href={`/${locale}/products/${product.slug}/`}>
+              <img src={product.image} alt={isZh ? product.nameZh : product.nameEn} loading="lazy" />
+              <div class="pptx-product-body">
+                <h3>{isZh ? product.nameZh : product.nameEn}</h3>
+                <p class="pptx-product-code">{product.code}</p>
+                <p class="pptx-product-summary">{isZh ? product.summaryZh : product.summaryEn}</p>
+                <span class="pptx-product-link">{t.viewProduct} →</span>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.pptx-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 620px;
+  overflow: hidden;
+}
+.pptx-hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: 0;
+}
+.pptx-hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0,31,97,0.92), rgba(0,31,97,0.54), rgba(0,31,97,0.22));
+  z-index: 1;
+}
+.pptx-hero-body {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 64px 0;
+}
+.pptx-hero-kicker {
+  margin: 0 0 10px;
+  color: #d9eadc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.pptx-hero-body h1 {
+  margin-bottom: 18px;
+  font-size: clamp(38px, 6vw, 64px);
+  line-height: 1.08;
+  color: #fff;
+}
+.pptx-hero-summary {
+  max-width: 640px;
+  margin: 0 0 28px;
+  color: #e2f0e5;
+  font-size: 19px;
+  line-height: 1.65;
+}
+.pptx-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #b8dcc2;
+  font-size: 14px;
+  font-weight: 600;
+}
+.pptx-back:hover { color: #fff; }
+
+.pptx-slide { padding: 80px 0; }
+.pptx-slide--soft { background: var(--soft); }
+
+.pptx-grid {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 32px;
+  align-items: start;
+}
+.pptx-num {
+  font-size: 58px;
+  font-weight: 800;
+  line-height: 1;
+  color: var(--green);
+  opacity: 0.32;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.pptx-box { min-width: 0; }
+.pptx-kicker {
+  margin: 0 0 8px;
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+.pptx-major { color: var(--muted); font-size: 16px; line-height: 1.72; }
+.pptx-major p { margin-bottom: 10px; }
+.pptx-slide-title { margin: 0 0 14px; font-size: 30px; line-height: 1.28; color: var(--ink); }
+.pptx-slide-body { margin: 0 0 18px; color: var(--muted); font-size: 16px; line-height: 1.7; max-width: 680px; }
+
+.pptx-points { margin: 0; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.72; display: grid; gap: 6px; }
+.pptx-points--qc li { color: var(--ink); }
+
+.pptx-tag-list { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 20px; }
+.pptx-tag-label { color: var(--muted); font-size: 13px; font-weight: 700; margin-right: 4px; }
+.pptx-tag { padding: 6px 14px; background: #e7f2e8; color: var(--green-dark); font-size: 13px; font-weight: 700; border-radius: 4px; }
+
+.pptx-flow { display: flex; flex-wrap: wrap; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.pptx-flow-step {
+  flex: 1 1 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 22px 14px;
+  background: #fff;
+  border-right: 1px solid var(--line);
+  text-align: center;
+}
+.pptx-flow-step:last-child { border-right: none; }
+.pptx-flow-num {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--green);
+  color: #fff;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+.pptx-flow-label { font-size: 13px; font-weight: 600; color: var(--ink); line-height: 1.35; }
+
+.pptx-cap-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); }
+.pptx-cap { padding: 22px; background: #fff; }
+.pptx-cap-label { display: block; color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 6px; }
+.pptx-cap-value { margin: 0; color: var(--ink); font-size: 15px; font-weight: 600; line-height: 1.5; }
+
+.pptx-notes { display: grid; gap: 12px; }
+.pptx-note { padding: 16px 20px; border-left: 4px solid var(--green); background: #f5faf6; border-radius: 0 6px 6px 0; color: var(--ink); font-size: 14px; line-height: 1.6; }
+
+.pptx-faqs { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); }
+.pptx-faq { background: #fff; }
+.pptx-faq summary { padding: 16px 20px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 15px; user-select: none; }
+.pptx-faq summary::marker { color: var(--green); }
+.pptx-faq[open] summary { color: var(--green); }
+.pptx-faq-answer { margin: 0; padding: 0 20px 16px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.pptx-related-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.pptx-product-card {
+  display: grid;
+  grid-template-rows: 180px auto;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: #fff;
+  text-decoration: none;
+  color: inherit;
+  transition: box-shadow 0.2s;
+}
+.pptx-product-card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.07); }
+.pptx-product-card img { width: 100%; height: 180px; object-fit: cover; background: var(--soft); }
+.pptx-product-body { padding: 18px; }
+.pptx-product-body h3 { margin: 0 0 4px; font-size: 16px; color: var(--ink); }
+.pptx-product-code { margin: 0 0 6px; color: var(--muted); font-size: 12px; font-family: ui-monospace, "Cascadia Code", "Consolas", monospace; }
+.pptx-product-summary { margin: 0 0 10px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+.pptx-product-link { color: var(--green); font-size: 13px; font-weight: 700; }
+
+@media (max-width: 900px) {
+  .pptx-hero { min-height: 480px; }
+  .pptx-hero-body h1 { font-size: 34px; }
+  .pptx-hero-summary { font-size: 16px; }
+  .pptx-grid { grid-template-columns: 1fr; gap: 14px; }
+  .pptx-num { font-size: 36px; }
+  .pptx-slide { padding: 48px 0; }
+  .pptx-slide-title { font-size: 24px; }
+  .pptx-flow-step { flex: 1 1 100%; border-right: none; border-bottom: 1px solid var(--line); }
+  .pptx-flow-step:last-child { border-bottom: none; }
+  .pptx-cap-grid, .pptx-related-grid { grid-template-columns: 1fr; }
+}
+</style>

@@ -1,0 +1,18 @@
+{
+  "kind": "collectionType",
+  "collectionName": "resource_categories",
+  "info": {
+    "singularName": "resource-category",
+    "pluralName": "resource-categories",
+    "displayName": "资源分类",
+    "description": "管理公司新闻、行业资讯、产品知识、产品手册等资源栏目"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "zh", "required": true },
+    "zh": { "type": "string", "required": true },
+    "en": { "type": "string" }
+  }
+}

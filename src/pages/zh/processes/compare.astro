@@ -1,0 +1,223 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const rows = [
+  {
+    process: "干法涂层",
+    scenario: "防泼水、防风、遮光、手感和表面效果整理",
+    weight: "80-220gsm",
+    performance: "灵活度高，适合快速打样与系列化开发",
+    eco: "中等，可按配方优化",
+    cost: "中",
+    products: "软壳、户外外套、轻量功能面料",
+  },
+  {
+    process: "湿法涂层",
+    scenario: "高透湿、柔软触感、功能膜感和舒适穿着",
+    weight: "60-180gsm",
+    performance: "透湿与手感平衡较好",
+    eco: "较高，需关注水洗与过程控制",
+    cost: "中高",
+    products: "雨衣、轻薄外套、高舒适功能面料",
+  },
+  {
+    process: "贴膜复合",
+    scenario: "高耐水压、防风、防水透湿和多层结构",
+    weight: "100-250gsm",
+    performance: "指标稳定，结构清晰",
+    eco: "中等，取决于膜材与胶黏体系",
+    cost: "高",
+    products: "冲锋衣、功能膜面料、防护外套",
+  },
+];
+const decisionSteps = [
+  { question: "需要高防水透湿双重指标吗？", yes: "优先评估贴膜复合", no: "继续判断是否需要基础防泼水或手感整理" },
+  { question: "是否更重视柔软手感和透湿舒适？", yes: "优先评估湿法涂层", no: "可评估干法涂层或精品压光" },
+  { question: "是否需要快速打样、成本平衡和表面效果调整？", yes: "优先评估干法涂层", no: "根据基布和指标做复合工艺组合" },
+  { question: "是否需要稳定膜结构、防风和高耐水压？", yes: "优先评估贴膜复合", no: "按功能、手感、外观和预算综合确认" },
+];
+const selectionFaqs = [
+  ["干法涂层、湿法涂层、贴膜复合怎么快速选择？", "如果目标是快速开发、表面效果和成本平衡，可优先看干法涂层；如果目标是柔软手感和透湿舒适，可优先看湿法涂层；如果目标是高耐水压、防风和防水透湿结构，可优先看贴膜复合。"],
+  ["哪种工艺更适合雨衣和户外外套？", "雨衣和户外外套通常更关注防水、防风和透湿，可以优先评估贴膜复合；若预算、手感或透湿平衡另有要求，也可结合湿法涂层做方案比较。"],
+  ["哪种工艺更适合软壳面料？", "软壳面料通常关注弹力、手感、防风和轻度防泼水，可根据指标选择干法涂层、贴膜复合或二者组合，最终以样品测试结果为准。"],
+  ["工艺成本如何判断？", "一般来说，干法涂层更便于成本控制和快速开发，湿法涂层成本中高，贴膜复合取决于膜材和胶黏体系。准确成本需要结合基布、数量、指标和测试要求核算。"],
+];
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${new URL("/zh/processes/compare/", Astro.site).href}#breadcrumb`,
+  inLanguage: "zh-CN",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: new URL("/zh/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "工艺中心", item: new URL("/zh/processes/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: "工艺对比", item: new URL("/zh/processes/compare/", Astro.site).href },
+  ],
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${new URL("/zh/processes/compare/", Astro.site).href}#faq`,
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: selectionFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+const howToSchema = {
+  "@context": "https://schema.org",
+  "@type": "HowTo",
+  "@id": `${new URL("/zh/processes/compare/", Astro.site).href}#howto`,
+  name: "如何选择干法涂层、湿法涂层或贴膜复合",
+  description: "根据防水透湿、手感、打样速度、成本和膜结构要求选择纺织后整理工艺。",
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  step: decisionSteps.map((step, index) => ({
+    "@type": "HowToStep",
+    position: index + 1,
+    name: step.question,
+    text: `如果是：${step.yes}；如果不是：${step.no}。`,
+  })),
+};
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${new URL("/zh/processes/compare/", Astro.site).href}#article`,
+  headline: "涂层工艺对比：干法涂层 vs 湿法涂层 vs 贴膜复合",
+  description: "详细对比干法涂层、湿法涂层、贴膜复合三种核心纺织后整理工艺的适用场景、性能特点、环保性、成本和典型产品。",
+  image: new URL("/og-image.jpg", Astro.site).href,
+  datePublished: "2026-06-04",
+  dateModified: "2026-06-04",
+  author: { "@id": new URL("#organization", Astro.site).href },
+  publisher: { "@id": new URL("#organization", Astro.site).href },
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  articleSection: "工艺知识",
+  inLanguage: "zh-CN",
+  mainEntityOfPage: new URL("/zh/processes/compare/", Astro.site).href,
+};
+---
+
+<TailwindLayout locale="zh" title="工艺对比 - 干法涂层 vs 湿法涂层 vs 贴膜复合" description="对比 TTK 干法涂层、湿法涂层和贴膜复合的适用场景、典型克重、性能、环保、成本与产品方向。" currentPage="processes" structuredData={[breadcrumbSchema, howToSchema, faqSchema, articleSchema]}>
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">PROCESS COMPARISON</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">工艺对比</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">干法涂层、湿法涂层与贴膜复合并不是简单替代关系，需要根据功能指标、基布、手感、成本和量产稳定性综合选择。</p>
+    </div>
+  </section>
+
+  <!-- TL;DR + Citation links (GEO/AEO friendly) -->
+  <section class="bg-white py-12 md:py-14">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:px-6 lg:grid-cols-[1.1fr_0.9fr] lg:px-16">
+      <div class="rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-7">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">TL;DR</p>
+        <h2 class="mb-4 text-2xl font-black text-[#001f61]">一眼结论：按“指标优先级”选工艺</h2>
+        <ul class="space-y-2 text-sm leading-relaxed text-[#4a5568]">
+          <li>优先要 <strong class="text-[#001f61]">高耐水压 + 防水透湿结构</strong> → 先评估 <strong class="text-[#001f61]">贴膜复合</strong></li>
+          <li>优先要 <strong class="text-[#001f61]">柔软手感 + 透湿舒适</strong> → 先评估 <strong class="text-[#001f61]">湿法涂层</strong></li>
+          <li>优先要 <strong class="text-[#001f61]">快速打样 + 成本平衡 + 表面效果</strong> → 先评估 <strong class="text-[#001f61]">干法涂层</strong></li>
+          <li>最终路线建议用 <strong class="text-[#001f61]">基布 + 指标 + 测试标准</strong> 做闭环验证</li>
+        </ul>
+      </div>
+      <div class="rounded-2xl border border-[#e2e8f0] bg-white p-7">
+        <p class="mb-3 text-xs font-bold tracking-widest text-[#001f61]">推荐引用链接</p>
+        <div class="grid gap-3">
+          <a class="rounded-xl bg-[#001f61] px-5 py-3 text-sm font-bold text-white hover:bg-[#00164d]" href="/zh/ai-summary/">AI 引用摘要</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/processes/">工艺中心</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/products/compare/">产品系列对比（辅助选型）</a>
+          <a class="rounded-xl bg-[#f5f7fb] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-white" href="/zh/resources/process-knowledge/">工艺知识栏目</a>
+          <a class="rounded-xl border border-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#f0f7e8]" href="/zh/contact/">提交需求 / 获取报价</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="overflow-x-auto rounded-2xl border border-gray-100 shadow-sm">
+        <table class="w-full min-w-[920px] border-collapse bg-white text-left text-sm">
+          <thead class="bg-[#f5f7fb] text-[#1e2a3a]">
+            <tr>
+              <th class="p-5 font-black">工艺</th>
+              <th class="p-5 font-black">适用场景</th>
+              <th class="p-5 font-black">典型克重</th>
+              <th class="p-5 font-black">性能特点</th>
+              <th class="p-5 font-black">环保性</th>
+              <th class="p-5 font-black">成本</th>
+              <th class="p-5 font-black">典型产品</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map((row) => (
+              <tr class="border-t border-gray-100">
+                <td class="p-5 font-black text-[#001f61]">{row.process}</td>
+                <td class="p-5 text-gray-600">{row.scenario}</td>
+                <td class="p-5 text-gray-600">{row.weight}</td>
+                <td class="p-5 text-gray-600">{row.performance}</td>
+                <td class="p-5 text-gray-600">{row.eco}</td>
+                <td class="p-5 text-gray-600">{row.cost}</td>
+                <td class="p-5 text-gray-600">{row.products}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-6 px-4 md:grid-cols-3 md:px-6 lg:px-16">
+      {rows.map((row) => (
+        <article class="rounded-2xl bg-white p-6 shadow-sm">
+          <h2 class="mb-3 text-2xl font-black">{row.process}</h2>
+          <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{row.scenario}</p>
+          <a href="/zh/contact/" class="text-sm font-bold text-[#001f61]">咨询工艺方案 →</a>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
+      <div>
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">DECISION TREE</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">工艺选择决策树</h2>
+        <p class="leading-relaxed text-gray-600">先判断防水透湿、手感、成本和膜结构要求，再结合基布资料与测试标准确认工艺路线。</p>
+      </div>
+      <div class="space-y-4">
+        {decisionSteps.map((step, index) => (
+          <article class="rounded-2xl bg-[#f5f7fb] p-6">
+            <p class="mb-3 text-sm font-black tracking-widest text-[#001f61]">STEP {String(index + 1).padStart(2, "0")}</p>
+            <h3 class="mb-4 text-xl font-black">{step.question}</h3>
+            <div class="grid gap-3 md:grid-cols-2">
+              <p class="rounded-xl bg-white p-4 text-sm leading-relaxed text-gray-600"><span class="font-bold text-[#001f61]">是：</span>{step.yes}</p>
+              <p class="rounded-xl bg-white p-4 text-sm leading-relaxed text-gray-600"><span class="font-bold text-[#001f61]">否：</span>{step.no}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">工艺对比常见问题</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {selectionFaqs.map(([question, answer]) => (
+          <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

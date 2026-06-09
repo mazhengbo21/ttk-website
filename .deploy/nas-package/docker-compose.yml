@@ -1,0 +1,36 @@
+services:
+  ttk-cms:
+    build:
+      context: ./cms
+      dockerfile: Dockerfile
+    container_name: ttk-cms
+    restart: unless-stopped
+    env_file:
+      - ./cms.env
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 1337
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+    ports:
+      - "1337:1337"
+    volumes:
+      - ./data/cms/tmp:/app/.tmp
+      - ./data/cms/uploads:/app/public/uploads
+
+  ttk-website:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: ttk-website
+    restart: unless-stopped
+    environment:
+      NODE_ENV: production
+      HOST: 0.0.0.0
+      PORT: 4321
+      CMS_API_URL: http://ttk-cms:1337
+    ports:
+      - "4321:4321"
+    depends_on:
+      - ttk-cms

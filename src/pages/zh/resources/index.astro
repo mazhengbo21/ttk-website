@@ -1,4 +1,52 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getZhArticles, getZhResourceCategories } from "@/lib/zh-page-data";
+
+const resourceCategories = await getZhResourceCategories();
+const articles = await getZhArticles();
+const categoryNameBySlug = new Map(resourceCategories.map((category) => [category.slug, category.name] as const));
 ---
-import InnerPage from '@/components/InnerPage.astro';
----
-<InnerPage locale="zh" kind="resources" />
+
+<TailwindLayout locale="zh" title="资源中心 - TTK 涂泰克" description="TTK 资源中心：公司新闻、行业资讯、工艺知识与产品手册。" currentPage="resources">
+  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">RESOURCE CENTER</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">资源中心</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">沉淀公司新闻、行业资讯、工艺知识与产品手册，帮助客户更快了解 TTK 的能力与解决方案。</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 grid gap-4 lg:grid-cols-[1fr_360px] lg:items-end">
+        <div>
+          <p class="ttk-eyebrow mb-2">KNOWLEDGE HUB</p>
+          <h2 class="text-3xl font-black md:text-4xl">技术资料与行业观察</h2>
+        </div>
+        <div class="ttk-card bg-[#f5f7fb] p-4">
+          <p class="ttk-spec-label mb-3">分类</p>
+          <div class="flex flex-wrap gap-2">
+            {resourceCategories.map((category) => (
+              <a href={`/zh/resources/${category.slug}/`} class="ttk-chip hover:border-[#001f61] hover:bg-white">{category.name}</a>
+            ))}
+          </div>
+        </div>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {articles.map((article) => (
+          <a href={`/zh/resources/${article.category}/${article.slug}/`} class="ttk-tech-card group overflow-hidden">
+            <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={article.image} alt={article.title} />
+            <div class="p-6">
+              <div class="mb-3 flex flex-wrap items-center gap-2">
+                <span class="ttk-chip">{categoryNameBySlug.get(article.category) ?? article.category}</span>
+                <span class="font-mono text-xs text-[#5a6874]">{article.date}</span>
+              </div>
+              <h2 class="mb-3 text-xl font-black">{article.title}</h2>
+              <p class="text-sm leading-relaxed text-[#4a5568]">{article.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
