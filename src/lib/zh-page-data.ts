@@ -96,7 +96,7 @@ function mapProcess(process: CmsProcess): ZhProcessCard {
     summary: process.summaryZh,
     flow: process.flowZh?.length ? [...process.flowZh] : fallbackProcesses.find((item) => item.slug === process.slug)?.flow || [],
     features: process.capabilities?.length
-      ? process.capabilities.map((item) => `${item.labelZh}锛?{item.valueZh}`)
+      ? process.capabilities.map((item) => `${item.labelZh}: ${item.valueZh}`)
       : fallbackProcesses.find((item) => item.slug === process.slug)?.features || [],
   };
 }
