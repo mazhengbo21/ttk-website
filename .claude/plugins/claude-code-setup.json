@@ -1,0 +1,7 @@
+{
+  "name": "claude-code-setup",
+  "description": "Analyze codebases and recommend tailored Claude Code automations - hooks, skills, MCP servers, and more.",
+  "source": "marketplace",
+  "marketplace": "anthropics/claude-plugins-official",
+  "version": "1.0.0"
+}

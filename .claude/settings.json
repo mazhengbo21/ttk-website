@@ -1,0 +1,47 @@
+{
+  "hooks": {
+    "pre-commit": "npx vitest run --reporter=basic",
+    "pre-push": "npm run build"
+  },
+  "skills": [
+    "claude-code-setup",
+    "code-review",
+    "verify"
+  ],
+  "slashCommands": [
+    {
+      "name": "deploy",
+      "description": "构建前端并部署到 wj.ttktex.com",
+      "command": "npm run build && tar -czf /tmp/ttk-dist.tar.gz -C dist . && scp -i $SSH_KEY_PATH /tmp/ttk-dist.tar.gz root@47.109.62.132:/tmp/ && ssh -i $SSH_KEY_PATH root@47.109.62.132 'cd /www/wwwroot/ttk-frontend && rm -rf client server && tar -xzf /tmp/ttk-dist.tar.gz && /usr/bin/pm2 restart ttk-frontend'"
+    },
+    {
+      "name": "ui-review",
+      "description": "扫描所有 .astro 组件，进行 UI 一致性审查",
+      "command": "grep -rn 'style=[\"]\\|style={[\"\"]' src/components/ src/pages/ --include='*.astro' | grep -E '#[0-9a-fA-F]{3,6}' | sort"
+    },
+    {
+      "name": "design-audit",
+      "description": "检查设计一致性：颜色、间距、层级",
+      "command": "echo '=== 硬编码颜色 ===' && grep -rn \"#\" src/components/ src/pages/ --include='*.astro' | grep -oP '#[0-9a-fA-F]{6}' | sort -u && echo '=== Section间距 ===' && grep -rn 'py-24\\|py-20\\|py-16\\|py-12' src/pages/ --include='*.astro' | head -20"
+    },
+    {
+      "name": "test",
+      "description": "运行全部测试并显示覆盖率",
+      "command": "npx vitest run && npx vitest run --coverage"
+    },
+    {
+      "name": "strapi",
+      "description": "查看 Strapi CMS API 状态",
+      "command": "echo 'Products:' && curl -s http://localhost:1337/api/products | head -50 && echo 'Processes:' && curl -s http://localhost:1337/api/processes | head -50"
+    }
+  ],
+  "plugins": {
+    "marketplaces": [
+      "anthropics/claude-plugins-official"
+    ],
+    "plugins": [
+      "claude-code-setup"
+    ]
+  },
+  "designTokens": ".claude/design-tokens.json"
+}

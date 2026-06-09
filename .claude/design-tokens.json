@@ -1,0 +1,53 @@
+{
+  "colors": {
+    "primary": "#001f61",
+    "primary-dark": "#001a4d",
+    "accent": "#a2d40a",
+    "accent-hover": "#8cb808",
+    "accent-light": "rgba(162,212,10,0.3)",
+    "text-primary": "#1e2a3a",
+    "text-secondary": "#5a6874",
+    "text-muted": "#8a96a3",
+    "bg-white": "#ffffff",
+    "bg-subtle": "#f5f7fb",
+    "bg-dark": "#001f61",
+    "border": "#e2e8f0",
+    "success": "#2e8b57",
+    "warning": "#f4a261",
+    "error": "#e63946",
+    "info": "#4a90e2"
+  },
+  "fonts": {
+    "display": "'Inter', system-ui, sans-serif",
+    "body": "'Inter', system-ui, sans-serif",
+    "mono": "'SF Mono', Monaco, Consolas, monospace"
+  },
+  "spacing": {
+    "page-max-width": "1280px",
+    "section-padding": "5rem",
+    "section-padding-mobile": "3rem",
+    "card-gap": "1.5rem",
+    "container-padding": "1.5rem",
+    "container-padding-mobile": "0.75rem"
+  },
+  "borderRadius": {
+    "card": "8px",
+    "button": "4px",
+    "pill": "999px",
+    "panel": "12px"
+  },
+  "animation": {
+    "reveal-duration": "0.7s",
+    "reveal-easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+    "hover-lift": "translateY(-2px)",
+    "hover-transition": "0.25s ease"
+  },
+  "layout": {
+    "hero-height-desktop": "792px",
+    "hero-height-mobile": "672px",
+    "hero-offset": "72px",
+    "grid-cols-xl": "4",
+    "grid-cols-lg": "3",
+    "grid-cols-md": "2"
+  }
+}
