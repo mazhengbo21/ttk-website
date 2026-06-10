@@ -162,7 +162,7 @@ button:focus-visible {
   box-shadow: 0 2px 8px rgba(162,212,10,0.2);
 }
 .ttk-btn-primary:hover {
-  background: hsl(from var(--color-brand-accent) h s calc(l - 8));
+  background: #8cb808;
   box-shadow: 0 4px 12px rgba(162,212,10,0.3);
 }
 .ttk-btn-dark {
