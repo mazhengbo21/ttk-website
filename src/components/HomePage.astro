@@ -1,4 +1,4 @@
----
+﻿---
 import BaseLayout from '@/layouts/BaseLayout.astro';
 import { processList, productSeries, resources, type Locale } from '@/data/site';
 
@@ -14,8 +14,9 @@ const copy = (() => {
   if (isZh) {
     return {
       about: '企业介绍',
-      aboutText1: '苏州涂泰克纺织科技集团有限公司深耕功能性科技面料26年，提供干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层以及压光及精品压光等全流程后整理服务。公司自有进出口经营许可权，提供专业服务。始终坚定「为功能而生」的信念不断进行技术创新，建立工业设计中心与功能性面料研究中心，持续完善公司知识产权体系，帮助品牌、加工工厂和面料商解决各类面料后整理的功能性需求和问题。',
-      aboutText2: 'TTK涂泰克为国家双白名单企业，深耕功能性面料26年，获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心、江苏省专精特新企业、江苏省企业技术中心，获得ISO9001/14001/OHSAS18001管理体系认证、Bluesign®、OEKO-TEX® STANDARD 100、RWS认证；同时具备美国FDA 510(k)和欧盟CE认证。',
+      aboutText1: 'TTK 涂泰克®是一家拥有自营进出口权，通过 ISO 9001 质量管理体系认证的企业，并经过蓝标 Bluesign®、RWS、OEKO-TEX STANDARD 100 等多项国内外公告机构的权威认证。',
+      aboutText1b: '公司主要从事纺织成品销售及各种面料后整理代加工。作为聚焦功能性面料的科研型生产企业，公司构建了从源头到终端的全链条服务能力。',
+      aboutText2: 'TTK 涂泰克®为国家双白名单企业，深耕功能性抗菌面料 26 年，获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心、江苏省专精特新企业、江苏省企业技术中心、苏州市绿色工厂等荣誉。',
       processesCls: 'bg-[#f5f7fb] py-24 md:py-32',
       products: '核心业务与产品系列',
       productsIntro: '四大系列覆盖户外运动、功能时装与环保再生场景',
@@ -55,8 +56,9 @@ const copy = (() => {
   } else {
     return {
       about: 'About TTK',
-      aboutText1: 'TTK Tutaike Textile Technology Group Co., Ltd. has been deeply engaged in functional technical textile finishing for 26 years. We provide a full range of finishing services.',
-      aboutText2: 'National high-tech enterprise, certified with ISO 9001, ISO 14001, Bluesign, OEKO-TEX STANDARD 100, RWS, FDA 510(k) and CE.',
+      aboutText1: 'TTK Tutaike® is an enterprise with independent import/export rights, certified under ISO 9001 quality management system, and accredited by Bluesign®, RWS, OEKO-TEX STANDARD 100 and other international authorities.',
+      aboutText1b: 'The company is engaged in textile product sales and various fabric finishing processing services. As a research-driven manufacturer focused on functional fabrics, TTK has built end-to-end service capabilities.',
+      aboutText2: 'TTK Tutaike® is a nationally recognized dual whitelist enterprise with 26 years of expertise in functional antimicrobial fabrics, recognized as a National High-Tech Enterprise, Jiangsu Provincial Engineering Research Center, Jiangsu SRDI Enterprise, Jiangsu Enterprise Technology Center, and Suzhou Green Factory.',
       processesCls: 'bg-[#f5f7fb] py-24 md:py-32',
       products: 'Products & Series',
       productsIntro: 'Four series covering outdoor, fashion and eco-recycled scenarios',
@@ -103,7 +105,7 @@ const allProcesses = [
 const internationalPartners = ["Archroma", "Huntsman", "NICCA", "DyStar", "Rudolf Group", "Hodon", "Matsumoto", "Zschimmer & Schwarz"];
 const clients = ["杜邦 DuPont", "3M", "优衣库 Uniqlo", "北面 The North Face", "斐乐 Fila", "波司登 Bosideng", "耐克 Nike", "安踏 Anta", "李宁 Li-Ning", "探路者 Toread"];
 const stats = [
-  { num: "26", label: "深耕功能性科技面料技术" }, { num: "10", label: "关键技术授权发明专利" }, { num: "16", label: "实用新型专利" }, { num: "20", label: "国际专利" }, { num: "7", label: "参与制定产品标准" }, { num: "9", label: "生产部门" }, { num: "200", label: "全球合作伙伴" }
+  { num: "26", label: "深耕功能性科技面料技术" }, { num: "10", label: "关键技术授权发明专利" }, { num: "16", label: "实用新型专利" }, { num: "20", label: "国际专利" }, { num: "7", label: "参与制定产品标准" }, { num: "9", label: "生产部门" }, { num: "200", label: "全球合作伙伴" }, { num: "9", label: "生产部门" }, { num: "200", label: "全球合作伙伴" }
 ];
 
 const faqSchema = copy.faqs.length ? {
@@ -115,6 +117,18 @@ const faqSchema = copy.faqs.length ? {
 <BaseLayout locale={locale} title={isZh ? '苏州涂泰克纺织科技集团 - 为功能而生' : 'TTK Tutaike | Born for Functional Fabric'} description={isZh ? 'TTK 涂泰克：功能性纺织后整理代加工专家，提供干法涂层、湿法涂层、贴膜复合等一站式解决方案。' : 'TTK Tutaike: professional functional textile finishing, dry coating, wet coating, lamination etc.'} path={path} structuredData={faqSchema}>
   <main>
 
+
+    <!-- Hero Carousel -->
+    <section id="hero-carousel" class="relative -mt-[72px] h-[672px] md:h-[792px] overflow-hidden pt-[72px]">
+      <div class="hero-slide active absolute inset-0"><img src="/banner/slide-01.jpg" alt={isZh ? '苏州涂泰克纺织科技集团' : 'TTK Tutaike'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.88) 0%, rgba(0,31,97,0.55) 40%, rgba(0,31,97,0.15) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">BORN FOR FUNCTIONAL FABRIC</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '涂泰克' : 'TTK Tutaike'}</h1><p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '為功能面料而生，我們執著於高標準。' : 'Born for functional fabric.'}</p><p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{isZh ? 'TTK 涂泰克是一家拥有自营进出口权的国家双白名单企业，深耕功能性抗菌面料 26 年。' : 'TTK is a nationally recognized enterprise with 26 years of expertise.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/about/company/' : '/en/about/company/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解涂泰克' : 'About TTK'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/contact/' : '/en/contact/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '获取报价' : 'Get a Quote'}</a></div></div></div></div>
+      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700"><img src="/banner/slide-02.jpg" alt={isZh ? '七大核心工艺' : 'Seven Core Processes'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">MULTI-PROCESS CAPABILITY</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '七大核心工艺' : 'Seven Core Processes'}</h1><p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光——一站式后整理服务能力。' : 'Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating, calendering.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/processes/' : '/en/processes/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解工艺中心' : 'Process Center'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/processes/compare/' : '/en/processes/compare/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '工艺对比' : 'Compare'}</a></div></div></div></div>
+      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700"><img src="/banner/slide-03.jpg" alt={isZh ? '涂睿特膜材' : 'TURIGHT Membrane'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">TOLRITE® MEMBRANE</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '涂睿特®膜材' : 'TOLRITE® Membrane'}</h1><p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '城市舒适科技膜材（Urban Comfort Tech-Membrane），面向防水透湿、防风、户外防护和耐久复合项目。' : 'Urban Comfort Tech-Membrane for waterproof, windproof and outdoor protection.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/membranes/turight/' : '/en/membranes/turight/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解涂睿特®' : 'About TOLRITE®'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/membranes/' : '/en/membranes/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '所有膜材' : 'All Membranes'}</a></div></div></div></div>
+      <div class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">
+        <button class="hero-dot h-2 w-8 rounded-full bg-[#a2d40a] transition-all" data-index="0" aria-label="Slide 1"></button>
+        <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="1" aria-label="Slide 2"></button>
+        <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="2" aria-label="Slide 3"></button>
+      </div>
+    </section>
     <!-- Stats Strip -->
     <section class="bg-[#f5f7fb] py-14">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
@@ -136,7 +150,8 @@ const faqSchema = copy.faqs.length ? {
           <div>
             <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">ABOUT TTK</p>
             <h2 class="mb-6 text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.about}</h2>
-            <p class="mb-6 text-base leading-relaxed text-[#5a6874]">{copy.aboutText1}</p>
+            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{copy.aboutText1}</p>
+            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{copy.aboutText1b}</p>
             <p class="mb-8 text-base leading-relaxed text-[#5a6874]">{copy.aboutText2}</p>
             <div class="flex flex-wrap gap-3">
               <a href={isZh ? '/zh/about/company/' : '/en/about/company/'} class="inline-flex items-center gap-2 rounded bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#001a4d]">{isZh ? '了解更多' : 'Learn More'} <span class="material-symbols-outlined text-base">arrow_forward</span></a>
@@ -333,4 +348,10 @@ const faqSchema = copy.faqs.length ? {
     </section>
 
   </main>
+
+  <script>
+    // Hero carousel
+    (function(){let c=0;const s=document.querySelectorAll('.hero-slide'),d=document.querySelectorAll('.hero-dot'),t=s.length;if(!t)return;function g(i){s[c].classList.remove('active');s[c].classList.add('opacity-0');d[c].classList.remove('bg-[#a2d40a]','w-8');d[c].classList.add('bg-white/40','w-2');c=i;s[c].classList.add('active');s[c].classList.remove('opacity-0');d[c].classList.add('bg-[#a2d40a]','w-8');d[c].classList.remove('bg-white/40','w-2');}d.forEach(function(dt){dt.addEventListener('click',function(){g(parseInt(dt.dataset.index))})});setInterval(function(){g((c+1)%t)},5000);})();
+    var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target)}})},{threshold:.1});document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+  </script>
 </BaseLayout>

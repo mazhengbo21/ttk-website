@@ -6,10 +6,7 @@
   "scripts": {
     "dev": "astro dev --host localhost",
     "build": "astro build",
-    "preview": "astro preview --host 0.0.0.0",
-    "test": "vitest run",
-    "test:watch": "vitest",
-    "test:coverage": "vitest run --coverage"
+    "preview": "astro preview --host 0.0.0.0"
   },
   "dependencies": {
     "@astrojs/node": "^8.3.4",
@@ -18,8 +15,6 @@
   },
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.0",
-    "@vitest/coverage-v8": "^2.1.9",
-    "tailwindcss": "^4.3.0",
-    "vitest": "^2.1.9"
+    "tailwindcss": "^4.3.0"
   }
 }
