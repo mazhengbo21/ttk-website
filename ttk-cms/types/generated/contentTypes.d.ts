@@ -667,6 +667,42 @@ export interface ApiNavigationNavigation extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiProcessFaqProcessFaq extends Struct.CollectionTypeSchema {
+  collectionName: 'process_faqs';
+  info: {
+    description: '\u7BA1\u7406\u5DE5\u827A\u8BE6\u60C5\u9875 FAQ \u5185\u5BB9\uFF0C\u7528\u4E8E\u9875\u9762\u5C55\u793A\u3001FAQPage \u7ED3\u6784\u5316\u6570\u636E\u548C AI \u5F15\u7528\u6458\u8981\u3002';
+    displayName: '\u5DE5\u827A\u8BE6\u60C5 FAQ';
+    pluralName: 'process-faqs';
+    singularName: 'process-faq';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    answer: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faqLocale: Schema.Attribute.Enumeration<['zh', 'en']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'zh'>;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::process-faq.process-faq'
+    > &
+      Schema.Attribute.Private;
+    processSlug: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProcessProcess extends Struct.CollectionTypeSchema {
   collectionName: 'processes';
   info: {
@@ -711,6 +747,42 @@ export interface ApiProcessProcess extends Struct.CollectionTypeSchema {
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     zh: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ApiProductFaqProductFaq extends Struct.CollectionTypeSchema {
+  collectionName: 'product_faqs';
+  info: {
+    description: '\u7BA1\u7406\u4EA7\u54C1\u8BE6\u60C5\u9875 FAQ \u5185\u5BB9\uFF0C\u7528\u4E8E\u9875\u9762\u5C55\u793A\u3001FAQPage \u7ED3\u6784\u5316\u6570\u636E\u548C AI \u5F15\u7528\u6458\u8981\u3002';
+    displayName: '\u4EA7\u54C1\u8BE6\u60C5 FAQ';
+    pluralName: 'product-faqs';
+    singularName: 'product-faq';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    answer: Schema.Attribute.Text & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    faqLocale: Schema.Attribute.Enumeration<['zh', 'en']> &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'zh'>;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-faq.product-faq'
+    > &
+      Schema.Attribute.Private;
+    productSlug: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    question: Schema.Attribute.String & Schema.Attribute.Required;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -811,6 +883,8 @@ export interface ApiQuickProductQuickProduct
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'A_\u98CE\u66B4\u5C71\u884C'>;
     slug: Schema.Attribute.UID<'name'> & Schema.Attribute.Required;
+    style3dFabricId: Schema.Attribute.String;
+    style3dUrl: Schema.Attribute.String;
     summary: Schema.Attribute.Text;
     summaryEn: Schema.Attribute.Text;
     updatedAt: Schema.Attribute.DateTime;
@@ -1374,7 +1448,9 @@ declare module '@strapi/strapi' {
       'api::homepage-faq.homepage-faq': ApiHomepageFaqHomepageFaq;
       'api::inquiry.inquiry': ApiInquiryInquiry;
       'api::navigation.navigation': ApiNavigationNavigation;
+      'api::process-faq.process-faq': ApiProcessFaqProcessFaq;
       'api::process.process': ApiProcessProcess;
+      'api::product-faq.product-faq': ApiProductFaqProductFaq;
       'api::product.product': ApiProductProduct;
       'api::quick-product.quick-product': ApiQuickProductQuickProduct;
       'api::resource-category.resource-category': ApiResourceCategoryResourceCategory;

@@ -1,0 +1,428 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import FabricPreview from "@/components/FabricPreview.astro";
+import Style3DPreview from "@/components/Style3DPreview.astro";
+import { getProductFaqs } from "@/lib/cms";
+import { getEnProducts } from "@/lib/en-page-data";
+
+const products = await getEnProducts();
+const product = products.find((item) => item.slug === Astro.params.slug);
+
+if (!product) {
+  return Astro.redirect("/en/products/", 302);
+}
+
+const iconSvgMap: Record<string, string> = {
+  waterproof: '<path d="M12 2C8.2 6.7 6 10.2 6 13.4A6 6 0 0 0 18 13.4C18 10.2 15.8 6.7 12 2Z"/><path d="M9.4 14.2A3 3 0 0 0 12 16.5"/>',
+  windproof: '<path d="M4 9h9.2a2.3 2.3 0 1 0-2.1-3.2"/><path d="M4 13h13.3a2.7 2.7 0 1 1-2.4 3.8"/><path d="M4 17h7"/>',
+  breathable: '<path d="M4 9h9.2a2.3 2.3 0 1 0-2.1-3.2"/><path d="M4 13h13.3a2.7 2.7 0 1 1-2.4 3.8"/><path d="M4 17h7"/>',
+  stretch: '<path d="M8 4H4v4"/><path d="M16 4h4v4"/><path d="M8 20H4v-4"/><path d="M16 20h4v-4"/><path d="M4.7 4.7 9 9"/><path d="m15 9 4.3-4.3"/><path d="m9 15-4.3 4.3"/><path d="m15 15 4.3 4.3"/>',
+  recycle: '<path d="m7.5 7 1.4-2.5a2 2 0 0 1 3.5 0l.7 1.2"/><path d="M6 10 7.5 7l3.2.5"/><path d="m16.5 7 1.6 2.8a2 2 0 0 1-1.7 3H15"/><path d="m14.8 5.8 1.7 1.2-.3 3"/><path d="m16.5 17-1.4 2.5a2 2 0 0 1-3.5 0l-.7-1.2"/><path d="M18 14l-1.5 3-3.2-.5"/>',
+  thermal: '<path d="M14 14.8V5a2 2 0 0 0-4 0v9.8a4 4 0 1 0 4 0Z"/><path d="M12 17v-6"/>',
+  comfort: '<path d="M12 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/><path d="M5 20c1.2-3.5 3.5-5.2 7-5.2s5.8 1.7 7 5.2"/>',
+  "uv-protection": '<circle cx="12" cy="12" r="3.5"/><path d="M12 2v3"/><path d="M12 19v3"/><path d="M2 12h3"/><path d="M19 12h3"/><path d="m4.9 4.9 2.1 2.1"/><path d="m17 17 2.1 2.1"/><path d="m19.1 4.9-2.1 2.1"/><path d="m7 17-2.1 2.1"/>',
+  antibacterial: '<circle cx="12" cy="12" r="4"/><path d="M12 2v4"/><path d="M12 18v4"/><path d="M2 12h4"/><path d="M18 12h4"/><path d="m4.2 4.2 2.9 2.9"/><path d="m16.9 16.9 2.9 2.9"/><path d="m19.8 4.2-2.9 2.9"/><path d="m7.1 16.9-2.9 2.9"/>',
+  outdoor: '<path d="M3 19 9.5 8l4.2 7 2-3L21 19H3Z"/><path d="M9.5 8 11 19"/><path d="M15.7 12 17 19"/>',
+  cycling: '<circle cx="6.5" cy="17" r="3"/><circle cx="17.5" cy="17" r="3"/><path d="M9.5 17h3l2-6H10l-3.5 6"/><path d="M12 11 9.8 8"/><path d="M14.5 8h2"/><path d="M10 8h2.2"/>',
+  running: '<path d="M13 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m10 8 3 2 3-1"/><path d="m13 10-2 4 4 2"/><path d="m10 14-3 5"/><path d="m15 16 2 4"/><path d="M7 8l3-1"/>',
+  hiking: '<path d="M13 5.5a2 2 0 1 0 0-4 2 2 0 0 0 0 4Z"/><path d="m10 9 3-2 2 4 3 1"/><path d="m13 11-2 4 3 5"/><path d="m11 15-4 5"/><path d="M18 8v12"/>',
+  softshell: '<path d="M8 4 5 6v14h14V6l-3-2-2 3h-4L8 4Z"/><path d="M10 7v13"/><path d="M14 7v13"/><path d="M5 10h4"/><path d="M15 10h4"/>',
+  rainwear: '<path d="M4 11a8 8 0 0 1 16 0H4Z"/><path d="M12 11v7a2 2 0 0 0 4 0"/><path d="M8 15h.1"/><path d="M7 19h.1"/><path d="M17 15h.1"/>',
+  "eco-apparel": '<path d="M5 19c7-1 11-5 13-14-8 1-13 5-13 14Z"/><path d="M5 19c2.7-4.5 6.5-7.8 11-10"/>',
+  urban: '<path d="M4 20V8l6-3v15"/><path d="M10 20V4l10 4v12"/><path d="M7 10h.1"/><path d="M7 14h.1"/><path d="M14 10h.1"/><path d="M17 12h.1"/><path d="M14 16h.1"/><path d="M17 18h.1"/>',
+  "thermal-wear": '<path d="M12 3v18"/><path d="m6 6 12 12"/><path d="m18 6-12 12"/><path d="M5 12h14"/><path d="m8 4 4 4 4-4"/><path d="m8 20 4-4 4 4"/>',
+  casual: '<path d="M6 11h12a3 3 0 0 1 3 3v5H3v-5a3 3 0 0 1 3-3Z"/><path d="M7 11V8a3 3 0 0 1 6 0v3"/><path d="M17 11V8a2 2 0 0 0-2-2"/>',
+};
+
+const iconAliasMap: Record<string, string> = {
+  "water-drop": "waterproof",
+  wind: "windproof",
+  air: "breathable",
+  open_in_full: "stretch",
+  recycling: "recycle",
+  heat: "thermal",
+  local_fire_department: "thermal",
+  self_improvement: "comfort",
+  landscape: "outdoor",
+  mountain: "outdoor",
+  directions_bike: "cycling",
+  directions_run: "running",
+  checkroom: "softshell",
+  jacket: "softshell",
+  umbrella: "rainwear",
+  eco: "eco-apparel",
+  leaf: "eco-apparel",
+  location_city: "urban",
+  city: "urban",
+  ac_unit: "thermal-wear",
+  weekend: "casual",
+};
+
+const normalizeIcon = (icon: string) => iconAliasMap[icon] || icon || "waterproof";
+const getIconSvg = (icon: string) => iconSvgMap[normalizeIcon(icon)] || iconSvgMap.waterproof;
+const productFunctionIcons = product.functionIcons.length
+  ? product.functionIcons
+  : product.features.map((feature) => ({ label: feature, en: feature, icon: "waterproof" }));
+const productUsageIcons = product.usageIcons;
+const fabricPreview = product.slug === "recycled-functional-fabric"
+  ? {
+      frontImage: "/fabric-previews/TTKAMCB210004-01/front-preview.jpg",
+      backImage: "/fabric-previews/TTKAMCB210004-01/back-preview.jpg",
+      fallbackImage: "/fabric-previews/TTKAMCB210004-01/hd-preview.png",
+    }
+  : null;
+
+const productUrl = new URL(`/en/products/${product.slug}/`, Astro.site).href;
+const fallbackProductFaqs = [
+  [
+    `What applications is ${product.name} suitable for?`,
+    `${product.name} is suitable for ${product.series} related development, commonly covering outdoor, sports, commuter, workwear or functional fashion scenarios. Final suitability should be evaluated by base fabric, target performance and testing standards.`,
+  ],
+  [
+    `Which finishing processes can be used with ${product.name}?`,
+    `${product.name} can be evaluated with ${product.processes.join(", ")}. TTK can recommend parameters according to waterproofness, breathability, wind resistance, stretch, warmth or sustainability targets.`,
+  ],
+  [
+    `How can I request quotation and sampling for ${product.name}?`,
+    `Please provide application, quantity, color, lead time, target functions and testing requirements. The TTK sales team will evaluate quotation, sampling lead time and bulk delivery.`,
+  ],
+];
+const productFaqs = await getProductFaqs(product.slug, "en", fallbackProductFaqs);
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "@id": `${productUrl}#product`,
+  name: product.name,
+  description: product.summary,
+  image: product.image,
+  brand: {
+    "@type": "Brand",
+    "@id": new URL("#organization", Astro.site).href,
+    name: "TTK Tutaike",
+  },
+  sku: product.code,
+  mpn: product.code,
+  material: product.specs[0],
+  category: `Functional Fabric > ${product.series}`,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  manufacturer: { "@id": new URL("#organization", Astro.site).href },
+  additionalProperty: [
+    ...product.specs.map((spec, index) => ({
+      "@type": "PropertyValue",
+      name: ["Material", "Weight", "Structure", "Width"][index] ?? "Specification",
+      value: spec,
+    })),
+    ...product.features.map((feature) => ({
+      "@type": "PropertyValue",
+      name: "Function",
+      value: feature,
+    })),
+    ...product.processes.map((process) => ({
+      "@type": "PropertyValue",
+      name: "Compatible Process",
+      value: process,
+    })),
+  ],
+};
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${productUrl}#faq`,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: productFaqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${productUrl}#breadcrumb`,
+  inLanguage: "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Products", item: new URL("/en/products/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
+  ],
+};
+---
+
+<TailwindLayout locale="en" title={`${product.name} - TTK Product Detail`} description={product.summary} currentPage="products" structuredData={[productSchema, faqSchema, breadcrumbSchema]}>
+  <section class="bg-white py-12 md:py-16">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-16">
+      {fabricPreview ? (
+        <FabricPreview
+          name={product.name}
+          frontImage={fabricPreview.frontImage}
+          backImage={fabricPreview.backImage}
+          fallbackImage={fabricPreview.fallbackImage}
+          locale="en"
+        />
+      ) : (
+        <div class="ttk-card overflow-hidden bg-[#f5f7fb]">
+          <img class="h-full min-h-[460px] w-full object-cover" src={product.image} alt={product.name} />
+        </div>
+      )}
+      <div class="flex flex-col justify-center">
+        <div class="mb-4 flex flex-wrap items-center gap-2">
+          <span class="ttk-chip">{product.series}</span>
+          <span class="ttk-chip">{product.code}</span>
+        </div>
+        <h1 class="mb-4 text-4xl font-black md:text-5xl">{product.name}</h1>
+        <p class="mb-6 text-lg leading-relaxed text-gray-600">{product.summary}</p>
+        <div class="ttk-spec-grid mb-6">
+          {product.specs.map((spec, index) => (
+            <div class="ttk-spec-cell">
+              <span class="ttk-spec-label">{["Material", "Weight", "Structure", "Width"][index] || "Spec"}</span>
+              <strong class="ttk-spec-value">{spec}</strong>
+            </div>
+          ))}
+        </div>
+        <div class="feature-icon-board hero-icons mb-8">
+          <div class="feature-icon-section">
+            <h3>Function Icons</h3>
+            <div class="feature-icon-list">
+              {productFunctionIcons.map((feature) => (
+                <article class="feature-icon-card">
+                  <div class="feature-icon-circle">
+                    <svg viewBox="0 0 24 24" aria-hidden="true" set:html={getIconSvg(feature.icon)}></svg>
+                  </div>
+                  <strong class="feature-icon-en">{feature.en || feature.label}</strong>
+                </article>
+              ))}
+            </div>
+          </div>
+
+          {productUsageIcons.length ? (
+            <div class="feature-icon-section">
+              <h3>Application Icons</h3>
+              <div class="feature-icon-list">
+                {productUsageIcons.map((usage) => (
+                  <article class="feature-icon-card scene">
+                    <div class="feature-icon-square">
+                      <svg viewBox="0 0 24 24" aria-hidden="true" set:html={getIconSvg(usage.icon)}></svg>
+                    </div>
+                    <strong class="feature-icon-en">{usage.en || usage.label}</strong>
+                  </article>
+                ))}
+              </div>
+            </div>
+          ) : null}
+        </div>
+        <div class="flex flex-wrap gap-3">
+          <a href="/en/contact/" class="rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">Ask About This Product</a>
+          <a href="/en/products/compare/" class="rounded-lg border border-[#e2e8f0] px-6 py-3 text-sm font-bold text-[#001f61] hover:border-[#001f61]">Compare Series</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+
+  {product.style3dUrl ? (
+    <Style3DPreview
+      title={`${product.name} 3D Preview`}
+      url={product.style3dUrl}
+      description="View fabric texture, drape and dynamic behavior from multiple angles."
+    />
+  ) : null}
+<section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">FEATURES</p>
+        <h2 class="text-3xl font-black md:text-4xl">Product Features</h2>
+      </div>
+      <div class="mb-8 grid gap-5 md:grid-cols-3">
+        <article class="ttk-card p-6">
+          <p class="ttk-eyebrow mb-2">FUNCTIONS</p>
+          <h3 class="mb-4 text-xl font-black">Function Highlights</h3>
+          <div class="flex flex-wrap gap-2">
+            {product.features.map((feature) => (
+              <span class="rounded-full bg-[#f0f7e8] px-3 py-1 text-sm font-bold text-[#001f61]">{feature}</span>
+            ))}
+          </div>
+        </article>
+        <article class="ttk-card p-6">
+          <p class="ttk-eyebrow mb-2">APPLICATIONS</p>
+          <h3 class="mb-4 text-xl font-black">Application Scenarios</h3>
+          <div class="flex flex-wrap gap-2">
+            {product.usageIcons.map((usage) => (
+              <span class="rounded-full bg-[#f0f7e8] px-3 py-1 text-sm font-bold text-[#001f61]">{usage.label}</span>
+            ))}
+          </div>
+        </article>
+        <article class="ttk-card p-6">
+          <p class="ttk-eyebrow mb-2">PROCESS</p>
+          <h3 class="mb-4 text-xl font-black">Compatible Processes</h3>
+          <div class="flex flex-wrap gap-2">
+            {product.processes.map((process) => (
+              <span class="rounded-full bg-[#f0f7e8] px-3 py-1 text-sm font-bold text-[#001f61]">{process}</span>
+            ))}
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="ttk-cta-band p-8 text-white md:p-12">
+        <div class="grid gap-8 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
+          <div>
+            <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PROCESS FIT</p>
+            <h2 class="mb-3 text-3xl font-black text-white">Compatible Processes</h2>
+            <p class="text-sm leading-relaxed text-white/70">Match finishing routes by target performance and move from sampling to bulk evaluation faster.</p>
+          </div>
+          <div class="grid gap-3 sm:grid-cols-3">
+            {product.processes.map((process, index) => (
+              <div class="border border-white/15 bg-white/5 p-4">
+                <span class="ttk-spec-label text-white/50">Route {String(index + 1).padStart(2, "0")}</span>
+                <strong class="block text-lg">{process}</strong>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">PRODUCT FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">Product Selection FAQ</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {productFaqs.map(([question, answer]) => (
+          <article class="ttk-card p-6">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
+
+<style>
+  .feature-icon-board {
+    border-top: 1px solid #e4e0d8;
+    border-bottom: 1px solid #e4e0d8;
+    background: #fff;
+    padding: 28px 32px;
+  }
+
+  .feature-icon-board.hero-icons {
+    border: 1px solid #e4e0d8;
+    border-radius: 18px;
+    padding: 20px 22px;
+  }
+
+  .feature-icon-section + .feature-icon-section {
+    margin-top: 28px;
+    border-top: 1px solid #ece8df;
+    padding-top: 28px;
+  }
+
+  .feature-icon-section h3 {
+    margin-bottom: 18px;
+    color: #1e2a3a;
+    font-size: 16px;
+    font-weight: 800;
+  }
+
+  .feature-icon-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 28px 36px;
+  }
+
+  .feature-icon-card {
+    width: 112px;
+    text-align: center;
+  }
+
+  .hero-icons .feature-icon-list {
+    gap: 20px 24px;
+  }
+
+  .hero-icons .feature-icon-card {
+    width: 82px;
+  }
+
+  .hero-icons .feature-icon-circle,
+  .hero-icons .feature-icon-square {
+    width: 52px;
+    height: 52px;
+  }
+
+  .hero-icons .feature-icon-circle svg,
+  .hero-icons .feature-icon-square svg {
+    width: 31px;
+    height: 31px;
+  }
+
+  .feature-icon-circle,
+  .feature-icon-square {
+    display: grid;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 8px;
+    place-items: center;
+    border: 3px solid #141414;
+    background: #fff;
+    color: #111;
+  }
+
+  .feature-icon-circle {
+    border-radius: 999px;
+  }
+
+  .feature-icon-square {
+    border-radius: 0;
+  }
+
+  .feature-icon-circle svg,
+  .feature-icon-square svg {
+    width: 36px;
+    height: 36px;
+    fill: none;
+    stroke: currentColor;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 1.8;
+  }
+
+  .feature-icon-en {
+    display: block;
+    color: #111;
+    font-size: 11px;
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 640px) {
+    .feature-icon-board {
+      padding: 22px 18px;
+    }
+
+    .feature-icon-list {
+      gap: 24px;
+    }
+  }
+</style>
+
+
+
+
+
+
+

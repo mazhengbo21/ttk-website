@@ -1,0 +1,77 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const advantages = [
+  { icon: "air", title: "Comfort Breathability", text: "For commuter, casual and light active fabrics where everyday comfort matters." },
+  { icon: "texture", title: "Soft Hand Feel", text: "Works with soft, stretch and lightweight base fabrics to reduce membrane stiffness." },
+  { icon: "checkroom", title: "Daily Applications", text: "Suitable for softshells, casual jackets, commuter protection and light outdoor products." },
+  { icon: "tune", title: "Flexible Customization", text: "Can be evaluated around thickness, color, hand feel, breathability, stretch matching and eco requirements." },
+];
+
+const scenarios = [
+  ["Urban Commuting", "Light protection and low-burden comfort for daily outerwear."],
+  ["Softshell Jackets", "Windproofness, stretch matching and a softer wearing experience."],
+  ["Light Activewear", "Breathability and lightness for cycling, trekking and light outdoor use."],
+  ["Comfort Series", "A more wearable functional story for brand product lines."],
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  name: "TURIS Membrane",
+  alternateName: "涂睿适膜材",
+  brand: { "@type": "Brand", name: "TTK Tutaike" },
+  category: "Comfort Functional Textile Membrane",
+  description: "TURIS is TTK's comfort-oriented membrane route for commuter, casual, softshell and light active fabrics.",
+  url: new URL("/en/membranes/turis/", Astro.site).href,
+};
+---
+
+<TailwindLayout locale="en" title="TURIS Membrane｜Comfort Functional Membrane - TTK" description="TURIS is TTK's comfort-oriented membrane route for commuter, casual, softshell and light active fabrics." currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 18% 18%, #a2d40a 0, transparent 26%), radial-gradient(circle at 78% 35%, #465b9e 0, transparent 32%);"></div>
+    <div class="relative mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:items-center lg:px-16">
+      <div>
+        <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TURIS COMFORT MEMBRANE</p>
+        <h1 class="mb-5 text-4xl font-black leading-tight md:text-6xl">TURIS Membrane</h1>
+        <p class="max-w-2xl text-lg leading-relaxed text-white/76">
+          A comfort-oriented membrane route for commuter, casual, softshell and light active fabrics, balancing lightness, softness, breathability and everyday wearability.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a href="/en/contact/" class="rounded-lg bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">Ask About TURIS</a>
+          <a href="/en/membranes/turight/" class="rounded-lg border border-white/30 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">Compare TURIGHT</a>
+        </div>
+      </div>
+      <div class="rounded-[28px] border border-white/10 bg-white/8 p-6 shadow-2xl backdrop-blur">
+        <div class="grid gap-4 sm:grid-cols-2">
+          {advantages.map((item) => (
+            <article class="rounded-2xl border border-white/12 bg-white/8 p-5">
+              <span class="material-symbols-outlined mb-4 text-3xl text-[#a2d40a]">{item.icon}</span>
+              <h2 class="mb-2 text-lg font-black">{item.title}</h2>
+              <p class="text-sm leading-relaxed text-white/68">{item.text}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">COMFORT APPLICATIONS</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">For comfort-first functional fabrics</h2>
+        <p class="leading-relaxed text-gray-600">TURIS is suitable when the product needs a functional story without a stiff or heavy wearing experience.</p>
+      </div>
+      <div class="grid gap-6 md:grid-cols-4">
+        {scenarios.map(([title, text]) => (
+          <article class="ttk-tech-card p-6">
+            <span class="material-symbols-outlined mb-4 text-3xl text-[#001f61]">check_circle</span>
+            <h3 class="mb-3 text-xl font-black">{title}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

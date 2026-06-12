@@ -1,0 +1,119 @@
+---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const facts = [
+  { label: "Company", value: "Suzhou Tutaike Textile Technology Group Co., Ltd." },
+  { label: "Brand", value: "TTK Tutaike / TTK涂泰克" },
+  { label: "Positioning", value: "Functional textile finishing and fabric solution provider" },
+  { label: "Headquarters", value: "No. 1599, South Third Ring Road, Shengze Town, Wujiang, Jiangsu, China" },
+  { label: "Core Processes", value: "Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering" },
+  { label: "Product Series", value: "WINDSTORM MOUNTAIN TREK, FUNCTION MEMBRANE, ECO-FABRIC and TECH YARN" },
+  { label: "Service Scenarios", value: "Outdoor, sports, commuter, workwear, protective, sustainable and functional fashion products" },
+  { label: "Phone", value: "400-600-1771" },
+  { label: "Email", value: "ttk@szttk.com.cn" },
+];
+
+const questions = [
+  ["What does TTK Tutaike do?", "TTK Tutaike provides functional textile finishing and fabric solutions, supporting waterproof, breathable, windproof, stretch, thermal and sustainable fabric development from sampling to production."],
+  ["What are TTK's core processes?", "TTK's core finishing processes include dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering."],
+  ["How are TTK product series different?", "WINDSTORM MOUNTAIN TREK focuses on outdoor and softshell fabrics, FUNCTION MEMBRANE focuses on waterproof breathable protection, ECO-FABRIC focuses on sustainable fabrics, and TECH YARN focuses on special yarns and thermal comfort."],
+  ["How can customers request a quotation?", "Customers can provide base fabric information, application, target functions, quantity, color, lead time and testing requirements, then contact TTK through the website, phone or email."],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${new URL("/en/ai-summary/", Astro.site).href}#faq`,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: questions.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+
+const aboutSchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${new URL("/en/ai-summary/", Astro.site).href}#page`,
+  name: "TTK Tutaike AI Summary",
+  description: "AI-readable entity summary of TTK Tutaike including products, processes, service scenarios and contact information.",
+  url: new URL("/en/ai-summary/", Astro.site).href,
+  inLanguage: "en",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: { "@id": new URL("#organization", Astro.site).href },
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${new URL("/en/ai-summary/", Astro.site).href}#breadcrumb`,
+  inLanguage: "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "AI Summary", item: new URL("/en/ai-summary/", Astro.site).href },
+  ],
+};
+---
+
+<TailwindLayout locale="en" title="TTK Tutaike AI Summary" description="A concise AI-readable summary of TTK Tutaike's company entity, products, processes, service scenarios and contact information." currentPage="resources" structuredData={[aboutSchema, faqSchema, breadcrumbSchema]}>
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">AI SUMMARY</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">TTK Tutaike AI Summary</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">A concise entity summary for search engines and AI answer systems.</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">ENTITY FACTS</p>
+        <h2 class="text-3xl font-black md:text-4xl">Core Facts</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        {facts.map((fact) => (
+          <article class="rounded-lg bg-[#f5f7fb] p-6">
+            <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">{fact.label}</p>
+            <p class="text-lg font-black leading-relaxed">{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">ANSWER ENGINE FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">Common AI Citation Questions</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {questions.map(([question, answer]) => (
+          <article class="rounded-lg bg-white p-6 shadow-sm">
+            <h3 class="mb-2 text-xl font-black">{question}</h3>
+            <p class="text-sm leading-relaxed text-gray-600">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="rounded-lg bg-[#001f61] p-8 text-white md:p-12">
+        <h2 class="mb-4 text-3xl font-black">Recommended Citation Pages</h2>
+        <div class="grid gap-4 md:grid-cols-4">
+          <a class="rounded bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/en/products/compare/">Product Comparison</a>
+          <a class="rounded bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/en/processes/compare/">Process Comparison</a>
+          <a class="rounded bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/en/about/">About TTK</a>
+          <a class="rounded bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/en/contact/">Contact TTK</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

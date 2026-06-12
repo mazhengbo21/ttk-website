@@ -2,6 +2,7 @@
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import FabricPreview from "@/components/FabricPreview.astro";
 import Style3DPreview from "@/components/Style3DPreview.astro";
+import { getProductFaqs } from "@/lib/cms";
 import { getZhProducts } from "@/lib/zh-page-data";
 
 const products = await getZhProducts();
@@ -71,21 +72,22 @@ const fabricPreview = product.slug === "recycled-functional-fabric"
     }
   : null;
 
-const productUrl = new URL(`/en/products/${product.slug}/`, Astro.site).href;
-const productFaqs = [
+const productUrl = new URL(`/zh/products/${product.slug}/`, Astro.site).href;
+const fallbackProductFaqs = [
   [
-    `What applications is ${product.name} suitable for?`,
-    `${product.name} is suitable for ${product.series} related development, commonly covering outdoor, sports, commuter, workwear or functional fashion scenarios. Final suitability should be evaluated by base fabric, target performance and testing standards.`,
+    `${product.name} 适合哪些应用场景？`,
+    `${product.name} 适合 ${product.series} 相关开发，常见于户外、运动、通勤、工装或功能性时装方向。最终适用性应以基布、目标指标和检测标准综合判定。`,
   ],
   [
-    `Which finishing processes can be used with ${product.name}?`,
-    `${product.name} can be evaluated with ${product.processes.join(", ")}. TTK can recommend parameters according to waterproofness, breathability, wind resistance, stretch, warmth or sustainability targets.`,
+    `${product.name} 可以搭配哪些后整理工艺？`,
+    `${product.name} 可结合 ${product.processes.join("、")} 等工艺路线进行后整理。TTK 会根据防水、透湿、防风、弹力、保暖或可持续目标推荐参数。`,
   ],
   [
-    `How can I request quotation and sampling for ${product.name}?`,
-    `Please provide application, quantity, color, lead time, target functions and testing requirements. The TTK sales team will evaluate quotation, sampling lead time and bulk delivery.`,
+    `如何索取 ${product.name} 的报价与样品？`,
+    `请提供应用方向、数量、颜色、交期、目标功能和检测要求，TTK 销售团队将评估报价、打样交期和量产交付。`,
   ],
 ];
+const productFaqs = await getProductFaqs(product.slug, "zh", fallbackProductFaqs);
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -101,24 +103,24 @@ const productSchema = {
   sku: product.code,
   mpn: product.code,
   material: product.specs[0],
-  category: `Functional Fabric > ${product.series}`,
-  inLanguage: "en",
+  category: `功能面料 > ${product.series}`,
+  inLanguage: "zh-CN",
   provider: { "@id": new URL("#organization", Astro.site).href },
   manufacturer: { "@id": new URL("#organization", Astro.site).href },
   additionalProperty: [
     ...product.specs.map((spec, index) => ({
       "@type": "PropertyValue",
-      name: ["材质", "克重", "纱支/结构", "门幅"][index] ?? "Specification",
+      name: ["材质", "克重", "纱支/结构", "门幅"][index] ?? "规格参数",
       value: spec,
     })),
     ...product.features.map((feature) => ({
       "@type": "PropertyValue",
-      name: "Function",
+      name: "功能特性",
       value: feature,
     })),
     ...product.processes.map((process) => ({
       "@type": "PropertyValue",
-      name: "Compatible Process",
+      name: "适配工艺",
       value: process,
     })),
   ],
@@ -127,7 +129,7 @@ const faqSchema = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
   "@id": `${productUrl}#faq`,
-  inLanguage: "en",
+  inLanguage: "zh-CN",
   provider: { "@id": new URL("#organization", Astro.site).href },
   mainEntity: productFaqs.map(([question, answer]) => ({
     "@type": "Question",
@@ -142,18 +144,18 @@ const breadcrumbSchema = {
   "@context": "https://schema.org",
   "@type": "BreadcrumbList",
   "@id": `${productUrl}#breadcrumb`,
-  inLanguage: "en",
+  inLanguage: "zh-CN",
   itemListElement: [
-    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
-    { "@type": "ListItem", position: 2, name: "Products", item: new URL("/en/products/", Astro.site).href },
+    { "@type": "ListItem", position: 1, name: "首页", item: new URL("/zh/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "产品中心", item: new URL("/zh/products/", Astro.site).href },
     { "@type": "ListItem", position: 3, name: product.name, item: productUrl },
   ],
 };
 ---
 
-<TailwindLayout locale="zh" title={`${product.name} - TTK Product Detail`} description={product.summary} currentPage="products" structuredData={[productSchema, faqSchema, breadcrumbSchema]}>
+<TailwindLayout locale="zh" title={`${product.name} - TTK 产品详情`} description={product.summary} currentPage="products" structuredData={[productSchema, faqSchema, breadcrumbSchema]}>
   <section class="bg-white py-12 md:py-16">
-    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-16">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:px-16">
       {fabricPreview ? (
         <FabricPreview
           name={product.name}
@@ -164,7 +166,7 @@ const breadcrumbSchema = {
         />
       ) : (
         <div class="ttk-card overflow-hidden bg-[#f5f7fb]">
-          <img class="h-full min-h-[460px] w-full object-cover" src={product.image} alt={product.name} />
+          <img class="h-full min-h-[200px] w-full object-cover md:min-h-[460px]" src={product.image} alt={product.name} />
         </div>
       )}
       <div class="flex flex-col justify-center">
@@ -177,14 +179,14 @@ const breadcrumbSchema = {
         <div class="ttk-spec-grid mb-6">
           {product.specs.map((spec, index) => (
             <div class="ttk-spec-cell">
-              <span class="ttk-spec-label">{["材质", "克重", "纱支/结构", "门幅"][index] || "Spec"}</span>
+              <span class="ttk-spec-label">{["材质", "克重", "纱支/结构", "门幅"][index] || "规格"}</span>
               <strong class="ttk-spec-value">{spec}</strong>
             </div>
           ))}
         </div>
         <div class="feature-icon-board hero-icons mb-8">
           <div class="feature-icon-section">
-            <h3>Function Icons</h3>
+            <h3>功能图标</h3>
             <div class="feature-icon-list">
               {productFunctionIcons.map((feature) => (
                 <article class="feature-icon-card">
@@ -199,7 +201,7 @@ const breadcrumbSchema = {
 
           {productUsageIcons.length ? (
             <div class="feature-icon-section">
-              <h3>Application Icons</h3>
+              <h3>应用场景</h3>
               <div class="feature-icon-list">
                 {productUsageIcons.map((usage) => (
                   <article class="feature-icon-card scene">
@@ -214,8 +216,8 @@ const breadcrumbSchema = {
           ) : null}
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="/zh/contact/" class="rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">咨询此产品</a>
-          <a href="/zh/products/compare/" class="rounded-lg border border-[#e2e8f0] px-6 py-3 text-sm font-bold text-[#001f61] hover:border-[#001f61]">对比系列</a>
+          <a href="/zh/contact/" class="rounded-full bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#00164d]">咨询此产品</a>
+          <a href="/zh/products/compare/" class="rounded-full border border-[#e2e8f0] px-6 py-3 text-sm font-semibold text-[#001f61] transition-all duration-150 hover:border-[#001f61]">对比系列</a>
         </div>
       </div>
     </div>
@@ -275,12 +277,12 @@ const breadcrumbSchema = {
           <div>
             <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PROCESS FIT</p>
             <h2 class="mb-3 text-3xl font-black text-white">适配工艺</h2>
-            <p class="text-sm leading-relaxed text-white/70">Match finishing routes by target performance and move from sampling to bulk evaluation faster.</p>
+            <p class="text-sm leading-relaxed text-white/70">根据目标性能匹配后整理工艺路线，帮助客户快速完成从打样到量产的评估。</p>
           </div>
           <div class="grid gap-3 sm:grid-cols-3">
             {product.processes.map((process, index) => (
               <div class="border border-white/15 bg-white/5 p-4">
-                <span class="ttk-spec-label text-white/50">Route {String(index + 1).padStart(2, "0")}</span>
+                <span class="ttk-spec-label text-white/50">路线 {String(index + 1).padStart(2, "0")}</span>
                 <strong class="block text-lg">{process}</strong>
               </div>
             ))}
@@ -417,8 +419,6 @@ const breadcrumbSchema = {
     }
   }
 </style>
-
-
 
 
 

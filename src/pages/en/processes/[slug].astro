@@ -1,5 +1,6 @@
 ﻿---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getProcessFaqs } from "@/lib/cms";
 import { getEnProcesses } from "@/lib/en-page-data";
 
 const processes = await getEnProcesses();
@@ -10,13 +11,14 @@ if (!process) {
 }
 
 const processUrl = new URL(`/en/processes/${process.slug}/`, Astro.site).href;
-const faqs = [
+const fallbackFaqs = [
   ["What projects is this process suitable for?", "It is suitable for fabric projects that need finishing design around target performance, hand feel, appearance or production stability."],
   ["Can TTK support sampling before bulk production?", "Yes. TTK can support sample or small-batch validation based on base fabric and target functions before production parameters are confirmed."],
   ["How should a process route be selected?", "The route should be evaluated by base fabric structure, weight, stretch, application scenario, target performance, testing standards, cost and lead time."],
   [`What indicators does ${process.name} usually focus on?`, `${process.name} is usually evaluated by weight, width, hand feel, fastness, waterproofness, breathability, environmental requirements and customer acceptance standards.`],
   [`How does ${process.name} match product series?`, "TTK first evaluates application scenario, then matches process parameters by base fabric and target functions."],
 ];
+const faqs = await getProcessFaqs(process.slug, "en", fallbackFaqs);
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",

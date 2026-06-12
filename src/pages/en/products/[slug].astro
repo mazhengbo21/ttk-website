@@ -2,6 +2,7 @@
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import FabricPreview from "@/components/FabricPreview.astro";
 import Style3DPreview from "@/components/Style3DPreview.astro";
+import { getProductFaqs } from "@/lib/cms";
 import { getEnProducts } from "@/lib/en-page-data";
 
 const products = await getEnProducts();
@@ -72,7 +73,7 @@ const fabricPreview = product.slug === "recycled-functional-fabric"
   : null;
 
 const productUrl = new URL(`/en/products/${product.slug}/`, Astro.site).href;
-const productFaqs = [
+const fallbackProductFaqs = [
   [
     `What applications is ${product.name} suitable for?`,
     `${product.name} is suitable for ${product.series} related development, commonly covering outdoor, sports, commuter, workwear or functional fashion scenarios. Final suitability should be evaluated by base fabric, target performance and testing standards.`,
@@ -86,6 +87,7 @@ const productFaqs = [
     `Please provide application, quantity, color, lead time, target functions and testing requirements. The TTK sales team will evaluate quotation, sampling lead time and bulk delivery.`,
   ],
 ];
+const productFaqs = await getProductFaqs(product.slug, "en", fallbackProductFaqs);
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -153,7 +155,7 @@ const breadcrumbSchema = {
 
 <TailwindLayout locale="en" title={`${product.name} - TTK Product Detail`} description={product.summary} currentPage="products" structuredData={[productSchema, faqSchema, breadcrumbSchema]}>
   <section class="bg-white py-12 md:py-16">
-    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1.05fr_0.95fr] lg:px-16">
+    <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[1fr_1fr] lg:gap-16 lg:px-16">
       {fabricPreview ? (
         <FabricPreview
           name={product.name}
@@ -164,7 +166,7 @@ const breadcrumbSchema = {
         />
       ) : (
         <div class="ttk-card overflow-hidden bg-[#f5f7fb]">
-          <img class="h-full min-h-[460px] w-full object-cover" src={product.image} alt={product.name} />
+          <img class="h-full min-h-[200px] w-full object-cover md:min-h-[460px]" src={product.image} alt={product.name} />
         </div>
       )}
       <div class="flex flex-col justify-center">
@@ -214,8 +216,8 @@ const breadcrumbSchema = {
           ) : null}
         </div>
         <div class="flex flex-wrap gap-3">
-          <a href="/en/contact/" class="rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">Ask About This Product</a>
-          <a href="/en/products/compare/" class="rounded-lg border border-[#e2e8f0] px-6 py-3 text-sm font-bold text-[#001f61] hover:border-[#001f61]">Compare Series</a>
+          <a href="/en/contact/" class="rounded-full bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#00164d]">Ask About This Product</a>
+          <a href="/en/products/compare/" class="rounded-full border border-[#e2e8f0] px-6 py-3 text-sm font-semibold text-[#001f61] transition-all duration-150 hover:border-[#001f61]">Compare Series</a>
         </div>
       </div>
     </div>

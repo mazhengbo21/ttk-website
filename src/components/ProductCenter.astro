@@ -1,15 +1,13 @@
 ---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import type { Locale } from '@/data/site';
+import TailwindLayout from '@/layouts/TailwindLayout.astro';
 import { getProducts, getProcesses, seriesLabels } from '@/lib/cms';
 
 interface Props {
-  locale: Locale;
+  locale: string;
 }
 
 const { locale } = Astro.props;
 const isZh = locale === 'zh';
-const path = `/${locale}/products/`;
 const products = await getProducts();
 const processes = await getProcesses();
 
@@ -63,92 +61,95 @@ const densities = unique(products.map((item) => item.density));
 const functions = unique(products.flatMap((item) => item.functions.map((entry) => isZh ? entry.zh : entry.en)));
 const usages = unique(products.flatMap((item) => item.usages.map((entry) => entry.en)));
 ---
-<BaseLayout locale={locale} title={labels.title} description={labels.description} path={path}>
-  <main>
-    <section class="section soft">
-      <div class="container">
-        <p class="eyebrow">Product Library</p>
-        <h1 style="color: var(--ink); font-size: 52px;">{labels.heading}</h1>
-        <p style="max-width: 820px; color: var(--muted); font-size: 19px;">{labels.intro}</p>
-      </div>
-    </section>
+<TailwindLayout locale={locale} title={labels.title} description={labels.description} currentPage="products">
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+      <p class="mb-2 text-xs font-semibold tracking-widest text-[#5a6874] uppercase">Product Library</p>
+      <h1 class="mb-4 text-4xl font-black text-[#001f61] md:text-5xl">{labels.heading}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-[#5a6874]">{labels.intro}</p>
+    </div>
+  </section>
 
-    <section class="section">
-      <div class="container">
-        <form class="filter-panel" id="productFilters">
-          <div class="filter-field">
-            <label for="q">{labels.search}</label>
-            <input id="q" name="q" type="search" />
-          </div>
-          <div class="filter-field">
-            <label for="series">{labels.series}</label>
-            <select id="series" name="series">
-              <option value="">{labels.all}</option>
-              {Object.entries(seriesLabels).map(([key, value]) => <option value={key}>{isZh ? value.zh : value.en}</option>)}
-            </select>
-          </div>
-          {[
-            ['composition', labels.composition, compositions],
-            ['weight', labels.weight, weights],
-            ['yarn', labels.yarn, yarns],
-            ['width', labels.width, widths],
-            ['density', labels.density, densities],
-            ['function', labels.function, functions],
-            ['usage', labels.usage, usages]
-          ].map(([name, label, options]) => (
-            <div class="filter-field">
-              <label for={name as string}>{label as string}</label>
-              <select id={name as string} name={name as string}>
-                <option value="">{labels.all}</option>
-                {(options as string[]).map((option) => <option value={option}>{option}</option>)}
-              </select>
-            </div>
-          ))}
-          <div class="filter-field">
-            <label for="process">{labels.process}</label>
-            <select id="process" name="process">
-              <option value="">{labels.all}</option>
-              {processes.map((item) => <option value={item.slug}>{isZh ? item.zh : item.en}</option>)}
-            </select>
-          </div>
-        </form>
-
-        <div class="grid three" id="productGrid">
-          {products.map((product) => (
-            <article
-              class="card product-card"
-              data-product
-              data-series={product.series}
-              data-composition={product.composition}
-              data-weight={product.weight}
-              data-yarn={product.yarn}
-              data-width={product.width}
-              data-density={product.density}
-              data-functions={product.functions.flatMap((item) => [item.zh, item.en]).join('|')}
-              data-usages={product.usages.flatMap((item) => [item.zh, item.en]).join('|')}
-              data-processes={product.processes.join('|')}
-              data-search={`${product.nameZh} ${product.nameEn} ${product.code}`.toLowerCase()}
-            >
-              <img src={product.image} alt={isZh ? product.nameZh : product.nameEn} loading="lazy" />
-              <div class="product-card-body">
-                <p class="eyebrow">{seriesLabels[product.series].en}</p>
-                <h3>{isZh ? product.nameZh : product.nameEn}</h3>
-                <p>{product.code}</p>
-                <div class="tag-list">
-                  <span class="tag">{product.composition}</span>
-                  <span class="tag">{product.weight}</span>
-                  <span class="tag">{product.width}</span>
-                </div>
-                <p>{isZh ? product.summaryZh : product.summaryEn}</p>
-                <a class="button primary" href={`/${locale}/products/${product.slug}/`}>{labels.detail}</a>
-              </div>
-            </article>
-          ))}
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+      <form class="mb-8 grid grid-cols-2 gap-4 rounded-lg border border-[#e2e8f0] bg-[#f5f7fb] p-6 md:grid-cols-4" id="productFilters">
+        <div class="grid gap-2">
+          <label class="text-xs font-bold text-[#5a6874]" for="q">{labels.search}</label>
+          <input class="w-full rounded border border-[#e2e8f0] bg-white px-3 py-2.5 text-sm" id="q" name="q" type="search" />
         </div>
-        <p id="emptyState" style="display:none; color: var(--muted); margin-top: 24px;">{labels.noResult}</p>
+        <div class="grid gap-2">
+          <label class="text-xs font-bold text-[#5a6874]" for="series">{labels.series}</label>
+          <select class="w-full rounded border border-[#e2e8f0] bg-white px-3 py-2.5 text-sm" id="series" name="series">
+            <option value="">{labels.all}</option>
+            {Object.entries(seriesLabels).map(([key, value]) => <option value={key}>{isZh ? value.zh : value.en}</option>)}
+          </select>
+        </div>
+        {[
+          ['composition', labels.composition, compositions],
+          ['weight', labels.weight, weights],
+          ['yarn', labels.yarn, yarns],
+          ['width', labels.width, widths],
+          ['density', labels.density, densities],
+          ['function', labels.function, functions],
+          ['usage', labels.usage, usages]
+        ].map(([name, label, options]) => (
+          <div class="grid gap-2">
+            <label class="text-xs font-bold text-[#5a6874]" for={name as string}>{label as string}</label>
+            <select class="w-full rounded border border-[#e2e8f0] bg-white px-3 py-2.5 text-sm" id={name as string} name={name as string}>
+              <option value="">{labels.all}</option>
+              {(options as string[]).map((option) => <option value={option}>{option}</option>)}
+            </select>
+          </div>
+        ))}
+        <div class="grid gap-2">
+          <label class="text-xs font-bold text-[#5a6874]" for="process">{labels.process}</label>
+          <select class="w-full rounded border border-[#e2e8f0] bg-white px-3 py-2.5 text-sm" id="process" name="process">
+            <option value="">{labels.all}</option>
+            {processes.map((item) => <option value={item.slug}>{isZh ? item.zh : item.en}</option>)}
+          </select>
+        </div>
+      </form>
+
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3" id="productGrid">
+        {products.map((product) => (
+          <article
+            class="group overflow-hidden rounded-lg border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5"
+            data-product
+            data-series={product.series}
+            data-composition={product.composition}
+            data-weight={product.weight}
+            data-yarn={product.yarn}
+            data-width={product.width}
+            data-density={product.density}
+            data-functions={product.functions.flatMap((item) => [item.zh, item.en]).join('|')}
+            data-usages={product.usages.flatMap((item) => [item.zh, item.en]).join('|')}
+            data-processes={product.processes.join('|')}
+            data-search={`${product.nameZh} ${product.nameEn} ${product.code}`.toLowerCase()}
+          >
+            <div class="overflow-hidden bg-[#f5f7fb]">
+              <img class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" src={product.image} alt={isZh ? product.nameZh : product.nameEn} loading="lazy" />
+            </div>
+            <div class="p-6">
+              <div class="mb-3 flex items-center justify-between gap-4">
+                <span class="rounded bg-[#f5f7fb] px-2 py-0.5 text-xs font-semibold text-[#001f61]">{seriesLabels[product.series].en}</span>
+                <span class="font-mono text-xs text-[#5a6874]">{product.code}</span>
+              </div>
+              <h3 class="mb-3 text-lg font-semibold text-[#1e2a3a]">{isZh ? product.nameZh : product.nameEn}</h3>
+              <div class="mb-3 flex flex-wrap gap-1.5">
+                <span class="rounded-full bg-[#f0f7e8] px-2.5 py-0.5 text-[11px] font-semibold text-[#001f61]">{product.composition}</span>
+                <span class="rounded-full bg-[#f0f7e8] px-2.5 py-0.5 text-[11px] font-semibold text-[#001f61]">{product.weight}</span>
+                <span class="rounded-full bg-[#f0f7e8] px-2.5 py-0.5 text-[11px] font-semibold text-[#001f61]">{product.width}</span>
+              </div>
+              <p class="mb-4 text-sm leading-relaxed text-[#5a6874]">{isZh ? product.summaryZh : product.summaryEn}</p>
+              <a class="inline-flex items-center gap-1 text-sm font-semibold text-[#001f61] transition-colors hover:text-[#a2d40a]" href={`/${locale}/products/${product.slug}/`}>{labels.detail} <span class="material-symbols-outlined text-base">arrow_forward</span></a>
+            </div>
+          </article>
+        ))}
       </div>
-    </section>
-  </main>
+      <p id="emptyState" class="hidden py-12 text-center text-lg font-semibold text-[#5a6874]">{labels.noResult}</p>
+    </div>
+  </section>
+
   <script>
     const form = document.querySelector('#productFilters');
     const cards = Array.from(document.querySelectorAll('[data-product]'));
@@ -177,4 +178,4 @@ const usages = unique(products.flatMap((item) => item.usages.map((entry) => entr
     form.addEventListener('input', applyFilters);
     form.addEventListener('change', applyFilters);
   </script>
-</BaseLayout>
+</TailwindLayout>

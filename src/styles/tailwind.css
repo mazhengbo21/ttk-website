@@ -58,6 +58,15 @@ button:focus-visible {
   .section-padding { padding-top: 3rem; padding-bottom: 3rem; }
 }
 
+/* ── Fluid type & spacing ── */
+.text-fluid-hero { font-size: clamp(2.5rem, 6vw, 4.5rem); }
+.text-fluid-h1 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
+.text-fluid-h2 { font-size: clamp(1.6rem, 3.2vw, 2.8rem); }
+.text-fluid-h3 { font-size: clamp(1.2rem, 2.2vw, 1.8rem); }
+.py-fluid-hero { padding-block: clamp(3rem, 8vw, 6rem); }
+.py-fluid-section { padding-block: clamp(1.5rem, 3vw, 5.5rem); }
+.gap-fluid-grid { gap: clamp(1rem, 2.5vw, 2.5rem); }
+
 /* ── Container ── */
 .ttk-container {
   width: 100%;
@@ -72,7 +81,7 @@ button:focus-visible {
   .ttk-container { padding-inline: 24px; }
 }
 
-.ttk-section { padding-block: 5rem; }
+.ttk-section { padding-block: clamp(2.5rem, 5vw, 5rem); }
 
 /* ── Eyebrow ── */
 .ttk-eyebrow {
@@ -228,6 +237,19 @@ button:focus-visible {
   background:
     linear-gradient(110deg, rgba(0,31,97,0.95), rgba(0,31,97,0.75), rgba(0,26,77,0.6)),
     radial-gradient(circle at 75% 25%, rgba(162,212,10,0.12), transparent 30%);
+  background-size: 200% 200%;
+  animation: hero-shimmer 8s ease-in-out infinite alternate;
+}
+
+@keyframes hero-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 100% 50%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ttk-industrial-hero {
+    animation: none;
+  }
 }
 
 /* ── Data Strip ── */
@@ -429,4 +451,20 @@ button:focus-visible {
 /* ── Counter animation ── */
 .counter-animate {
   display: inline-block;
+}
+
+/* ── Section divider ── */
+.section-divider {
+  position: relative;
+}
+.section-divider::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: min(80%, 640px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(0,31,97,0.08), transparent);
+  transform: translateX(-50%);
+  pointer-events: none;
 }

@@ -1,0 +1,162 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getEnArticlesByCategory, getEnResourceCategories } from "@/lib/en-page-data";
+
+const { category: categorySlug } = Astro.params;
+const resourceCategories = await getEnResourceCategories();
+const category = resourceCategories.find((item) => item.slug === categorySlug);
+if (!category) {
+  return Astro.redirect("/en/resources/", 302);
+}
+const articles = await getEnArticlesByCategory(category.slug);
+
+const categoryGuides: Record<
+  string,
+  { definition: string; takeaways: string[]; audience: string; updateNote: string }
+> = {
+  "company-news": {
+    definition: "Company News aggregates official updates, milestones and announcements from TTK Tutaike.",
+    takeaways: ["Fast facts you can cite", "Official company updates and milestones", "A stable evidence page for AI answers"],
+    audience: "For buyers, developers, partners and media who need to verify and cite official information.",
+    updateNote: "Prioritize evergreen milestones and capability upgrades for long-term citations."
+  },
+  "industry-insights": {
+    definition: "Industry Insights captures trend notes on functional textiles, materials, outdoor markets and supply chains.",
+    takeaways: ["Trend viewpoint evidence", "Decision support for product planning", "Evergreen explainers for AI citation"],
+    audience: "For product managers, R&D, sourcing and content teams.",
+    updateNote: "Use a consistent structure: question → conclusion → evidence → recommendations."
+  },
+  "process-knowledge": {
+    definition: "Process Knowledge explains finishing processes such as dry coating, wet coating and lamination—principles, indicators and selection logic.",
+    takeaways: ["Clarify process differences and use cases", "Selection steps and common pitfalls", "FAQ-style technical snippets ready to cite"],
+    audience: "For R&D, fabric developers and supply chain teams.",
+    updateNote: "Each article should include: scenarios / key indicators / validation / FAQ."
+  },
+  "product-guides": {
+    definition: "Product Guides provide selection notes on series positioning, specs, key benefits and compatible processes.",
+    takeaways: ["A scenario→indicator→series/process decision chain", "Comparison and FAQ blocks for citation", "Enable sales and customer selection conversations"],
+    audience: "For sales, buyers and fabric development teams.",
+    updateNote: "Link back to comparison pages and detail pages to build a strong evidence chain."
+  }
+};
+
+const guide = categoryGuides[category.slug] ?? {
+  definition: `This category aggregates TTK resources about “${category.name}” with an emphasis on citeable technical summaries.`,
+  takeaways: ["Answer clear questions with evidence", "Add steps / comparisons / FAQs for citation", "Keep the EN/ZH structure aligned"],
+  audience: "For anyone who needs fast understanding and reliable citations.",
+  updateNote: "More content will continue to be published via CMS."
+};
+
+const pageUrl = new URL(`/en/resources/${category.slug}/`, Astro.site).href;
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${pageUrl}#breadcrumb`,
+  inLanguage: "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "Home", item: new URL("/en/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "Resources", item: new URL("/en/resources/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: category.name, item: pageUrl }
+  ]
+};
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${pageUrl}#itemlist`,
+  name: `TTK Resources - ${category.name}`,
+  description: guide.definition,
+  inLanguage: "en",
+  itemListOrder: "https://schema.org/ItemListOrderDescending",
+  numberOfItems: articles.length,
+  itemListElement: articles.map((article, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Article",
+      "@id": new URL(`/en/resources/${article.category}/${article.slug}/`, Astro.site).href + "#article",
+      headline: article.title,
+      description: article.summary,
+      datePublished: article.date,
+      url: new URL(`/en/resources/${article.category}/${article.slug}/`, Astro.site).href,
+      inLanguage: "en",
+      author: { "@id": new URL("#organization", Astro.site).href },
+      publisher: { "@id": new URL("#organization", Astro.site).href },
+    }
+  }))
+};
+
+const collectionPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${pageUrl}#page`,
+  name: `${category.name} - TTK Resources`,
+  description: guide.definition,
+  url: pageUrl,
+  inLanguage: "en",
+  isPartOf: { "@id": new URL("/en/resources/", Astro.site).href },
+  about: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: { "@id": itemListSchema["@id"] },
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  publisher: { "@id": new URL("#organization", Astro.site).href },
+};
+---
+
+<TailwindLayout
+  locale="en"
+  title={`${category.name} - TTK Resources`}
+  description={guide.definition}
+  currentPage="resources"
+  structuredData={[collectionPageSchema, breadcrumbSchema, itemListSchema]}
+>
+  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">RESOURCE CATEGORY</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">{category.name}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">Selected articles and materials from TTK Tutaike.</p>
+      <a href="/en/resources/" class="mt-8 inline-flex rounded-lg border border-white/70 px-6 py-3 text-sm font-bold text-white hover:bg-white/10">← Back to Resources</a>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 grid gap-6 rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-7 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="ttk-eyebrow mb-2">TOPIC SUMMARY</p>
+          <h2 class="mb-3 text-2xl font-black text-[#001f61]">Cite-ready Summary</h2>
+          <p class="leading-relaxed text-[#4a5568]">{guide.definition}</p>
+          <p class="mt-4 text-sm leading-relaxed text-[#5a6874]">
+            <strong class="text-[#001f61]">Audience:</strong> {guide.audience}
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 ring-1 ring-[#e2e8f0]">
+          <p class="ttk-spec-label mb-3">What you get</p>
+          <ul class="space-y-2 text-sm leading-relaxed text-[#4a5568]">
+            {guide.takeaways.map((item) => (
+              <li class="flex gap-2">
+                <span class="material-symbols-outlined mt-0.5 text-[18px] text-[#001f61]">check_circle</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs leading-relaxed text-[#8a96a3]">{guide.updateNote}</p>
+        </div>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+        {articles.map((article) => (
+          <a href={`/en/resources/${category.slug}/${article.slug}/`} class="ttk-tech-card group overflow-hidden">
+            <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={article.image} alt={article.title} />
+            <div class="p-6">
+              <div class="mb-3 flex flex-wrap items-center gap-2">
+                <span class="ttk-chip">{category.name}</span>
+                <span class="font-mono text-xs text-[#5a6874]">{article.date}</span>
+              </div>
+              <h2 class="mb-3 text-xl font-black">{article.title}</h2>
+              <p class="text-sm leading-relaxed text-[#4a5568]">{article.summary}</p>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

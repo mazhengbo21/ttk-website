@@ -1,0 +1,331 @@
+﻿---
+import type { Locale } from "@/data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === "zh";
+
+const contacts = isZh
+  ? [
+      { dept: "公司总机", person: "",   mobile: "",         phone: "400-600-1771",              fax: "",                     email: "ttk@szttk.com.cn" },
+      { dept: "总经理", person: "张宏卫", mobile: "13901558866",      phone: "+86.0512-63522565",      fax: "+86.0512-63135433",    email: "zhw@szttk.com.cn" },
+      { dept: "成品部", person: "黄越",   mobile: "13862192555",      phone: "+86.0512-88884070",      fax: "+86.0512-63135433",    email: "percy@szttk.com.cn" },
+      { dept: "干法涂层部", person: "钱卫新", mobile: "13306250535",      phone: "+86.0512-63602555",      fax: "",                     email: "13306250535@szttk.com.cn" },
+      { dept: "复合部", person: "石磊",    mobile: "13306255899",      phone: "+86.0512-81872805",      fax: "",                     email: "13306255899@szttk.com.cn" },
+      { dept: "湿法涂层部", person: "戴杏英", mobile: "18962665288",      phone: "",                      fax: "+86.0512-63031018",    email: "SFdg@szttk.com.cn" },
+      { dept: "转移涂层部", person: "俞勇",   mobile: "13773177770",      phone: "",                      fax: "",                     email: "zhangyang@szttk.com.cn" },
+      { dept: "精品压光部", person: "王承",   mobile: "15962213555",      phone: "+86.0512-89578820",      fax: "+86.0512-63574759",    email: "" },
+      { dept: "客户服务", person: "张燕文", mobile: "15162512333",      phone: "",                      fax: "+86.0512-63135433",    email: "evonzhang@szttk.com.cn" }
+    ]
+  : [
+      { dept: "Head Office", person: "",   mobile: "",          phone: "+86.400-600-1771",          fax: "",                       email: "ttk@szttk.com.cn" },
+      { dept: "General Manager", person: "Hongwei Zhang", mobile: "13901558866",   phone: "+86.0512-63522565",      fax: "+86.0512-63135433",    email: "zhw@szttk.com.cn" },
+      { dept: "Finished Products", person: "Percy Huang", mobile: "13862192555",   phone: "+86.0512-88884070",      fax: "+86.0512-63135433",    email: "percy@szttk.com.cn" },
+      { dept: "Dry Coating", person: "Weixin Qian", mobile: "13306250535",   phone: "+86.0512-63602555",      fax: "",                      email: "13306250535@szttk.com.cn" },
+      { dept: "Lamination", person: "Lei Shi",     mobile: "13306255899",   phone: "+86.0512-81872805",      fax: "",                      email: "13306255899@szttk.com.cn" },
+      { dept: "Wet Coating", person: "Xingying Dai", mobile: "18962665288",   phone: "",                       fax: "+86.0512-63031018",    email: "SFdg@szttk.com.cn" },
+      { dept: "Transfer Coating", person: "Yong Yu",   mobile: "13773177770",   phone: "",                       fax: "",                      email: "zhangyang@szttk.com.cn" },
+      { dept: "Calendering", person: "Cheng Wang",  mobile: "15962213555",   phone: "+86.0512-89578820",      fax: "+86.0512-63574759",    email: "" },
+      { dept: "Customer Service", person: "Yanwen Zhang", mobile: "15162512333",   phone: "",                       fax: "+86.0512-63135433",    email: "evonzhang@szttk.com.cn" }
+    ];
+
+const heroTitle = isZh ? "联系我们" : "Contact Us";
+const heroSub = isZh ? "期待与您合作，共同推动功能性面料的创新与发展。" : "Looking forward to partnering with you to advance functional textile innovation.";
+const infoTitle = isZh ? "公司信息" : "Company Information";
+const deptTitle = isZh ? "部门联系方式" : "Department Contacts";
+const formTitle = isZh ? "提交需求" : "Send Inquiry";
+const formSub = isZh ? "填写以下信息，我们将尽快与您联系。" : "Fill in the form below and we will get back to you shortly.";
+const nameLabel = isZh ? "姓名 / 公司" : "Name / Company";
+const emailLabel = isZh ? "邮箱" : "Email";
+const phoneLabel = isZh ? "电话" : "Phone";
+const inquiryLabel = isZh ? "需求描述" : "Inquiry Details";
+const submitText = isZh ? "提交" : "Submit";
+const addressText = isZh ? "中国江苏吴江市盛泽镇南三环1599号" : "No.1599, Nansanhuan Road, Shengze Town, Wujiang, Jiangsu, China";
+const websiteLabel = isZh ? "官网" : "Website";
+const addressLabel = isZh ? "地址" : "Address";
+const deptLabel = isZh ? "部门" : "Department";
+const personLabel = isZh ? "联系人" : "Contact";
+const phoneLabel2 = isZh ? "电话" : "Phone";
+const faxLabel = isZh ? "传真" : "Fax";
+const emailLabel2 = isZh ? "邮箱" : "Email";
+const inquiryPlaceholder = isZh ? "请描述您的需求：面料类型、目标功能、预计数量、应用场景等" : "Describe your needs: fabric type, target functions, estimated quantity, application scenario, etc.";
+const submitMsg = isZh ? "我们会尽快与您取得联系。" : "We will get back to you shortly.";
+
+---
+
+<main class="contact-page">
+  <section class="contact-hero">
+    <div class="contact-hero-bg" />
+    <div class="container contact-hero-body">
+      <p class="contact-hero-kicker">CONTACT TTK</p>
+      <h1>{heroTitle}</h1>
+      <p class="contact-hero-summary">{heroSub}</p>
+    </div>
+  </section>
+
+  <section class="contact-section">
+    <div class="container contact-grid">
+      <div class="contact-info-side">
+        <p class="contact-kicker">{infoTitle}</p>
+        <div class="contact-info-card">
+          <div class="contact-info-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <div>
+              <strong>{addressLabel}</strong>
+              <span>{addressText}</span>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <div>
+              <strong>{phoneLabel}</strong>
+              <span>400-600-1771</span>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <div>
+              <strong>{emailLabel2}</strong>
+              <span>ttk@szttk.com.cn</span>
+            </div>
+          </div>
+          <div class="contact-info-row">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <div>
+              <strong>{websiteLabel}</strong>
+              <a href="https://www.szttk.com.cn" target="_blank" rel="noopener">www.szttk.com.cn</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-form-side">
+        <p class="contact-kicker">{formTitle}</p>
+        <form class="contact-form" data-contact-form data-locale={locale}>
+          <div class="contact-form-row">
+            <div class="contact-field">
+              <label for="name">{nameLabel}</label>
+              <input id="name" name="name" type="text" required />
+            </div>
+            <div class="contact-field">
+              <label for="email">{emailLabel}</label>
+              <input id="email" name="email" type="email" required />
+            </div>
+          </div>
+          <div class="contact-field">
+            <label for="phone">{phoneLabel}</label>
+            <input id="phone" name="phone" type="tel" />
+          </div>
+          <div class="contact-field">
+            <label for="inquiry">{inquiryLabel}</label>
+            <textarea id="inquiry" name="inquiry" rows="5" placeholder={inquiryPlaceholder} required></textarea>
+          </div>
+          <button class="contact-submit" type="submit" data-contact-submit>{submitText}</button>
+          <p class="contact-form-note" data-contact-status>{submitMsg}</p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <section class="contact-section contact-section--soft">
+    <div class="container">
+      <p class="contact-kicker">{deptTitle}</p>
+      <div class="contact-dept-grid">
+        <div class="contact-dept-table">
+          <div class="contact-dept-header">
+            <span>{deptLabel}</span>
+            <span>{personLabel}</span>
+            <span>{phoneLabel2}</span>
+            <span>{isZh ? "手机" : "Mobile"}</span>
+            <span>{emailLabel2}</span>
+          </div>
+          {contacts.map((c) => (
+            <div class="contact-dept-row">
+              <span class="contact-dept-name">{c.dept}</span>
+              <span>{c.person}</span>
+              <span>{c.phone}</span>
+              <span>{c.mobile}</span>
+              <span>{c.email}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="contact-dept-note">{isZh ? "如需了解更详细的报价或技术咨询，欢迎致电总机 400-600-1771。" : "For detailed inquiries or technical consultation, please call our hotline 400-600-1771."}</p>
+    </div>
+  </section>
+
+  <section class="contact-section contact-section--cta">
+    <div class="container" style="text-align: center;">
+      <p class="contact-kicker" style="color: #b8dcc2; justify-content: center;">TTK</p>
+      <h2 style="color: #fff; font-size: 32px; margin-bottom: 12px;">{isZh ? "苏州涂泰克纺织科技集团有限公司" : "TTK Tutaike Textile Technology Group"}</h2>
+      <p style="color: #e2f0e5; max-width: 600px; margin: 0 auto 24px;">{isZh ? "为功能而生，提供纺织面料一站式解决方案。" : "Born for Functions, providing one-stop textile solutions."}</p>
+      <a class="contact-cta-btn" href="tel:400-600-1771">{isZh ? "拨打总机 400-600-1771" : "Call 400-600-1771"}</a>
+    </div>
+  </section>
+</main>
+
+<script>
+  const CMS_API_URL = /** @type {string} */ (import.meta.env.CMS_API_URL || "");
+  const INQUIRY_ENDPOINT = CMS_API_URL
+    ? CMS_API_URL.replace(/\/+$/, "") + "/api/inquiries"
+    : "";
+
+  document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
+    const status = form.querySelector<HTMLElement>("[data-contact-status]");
+    const submitBtn = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
+    const locale = form.dataset.locale || "en";
+
+    function setStatus(msg: string, isError = false) {
+      if (status) {
+        status.textContent = msg;
+        status.style.color = isError ? "#dc2626" : "";
+      }
+    }
+
+    async function submitToCms(data: { name: string; email: string; phone: string; inquiry: string; locale: string }) {
+      const response = await fetch(INQUIRY_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ data }),
+      });
+      if (!response.ok) throw new Error(`HTTP ${response.status}`);
+      return response.json();
+    }
+
+    async function submitHandler(event: Event) {
+      event.preventDefault();
+      const data = new FormData(form);
+      const name = String(data.get("name") || "").trim();
+      const email = String(data.get("email") || "").trim();
+      const phone = String(data.get("phone") || "").trim();
+      const inquiry = String(data.get("inquiry") || "").trim();
+
+      if (!name || !email || !inquiry) {
+        setStatus(
+          locale === "zh" ? "请填写姓名/公司、邮箱和需求描述。" : "Please fill in name/company, email and inquiry details.",
+          true
+        );
+        return;
+      }
+
+      // Try Strapi API
+      if (INQUIRY_ENDPOINT) {
+        if (submitBtn) {
+          submitBtn.disabled = true;
+          submitBtn.textContent = locale === "zh" ? "提交中..." : "Submitting...";
+        }
+        setStatus(locale === "zh" ? "正在提交..." : "Submitting...");
+
+        try {
+          await submitToCms({ name, email, phone, inquiry, locale });
+          form.reset();
+          setStatus(locale === "zh" ? "提交成功！我们会尽快与您联系。" : "Submitted successfully! We'll get back to you shortly.");
+          if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.textContent = locale === "zh" ? "提交" : "Submit";
+          }
+          return;
+        } catch (err) {
+          console.warn("[contact] CMS submit failed, falling back to mailto:", err);
+          // Fall through to mailto
+        }
+      }
+
+      // Fallback: mailto
+      const subject = locale === "zh" ? `官网需求咨询 - ${name}` : `Website inquiry - ${name}`;
+      const body = [
+        locale === "zh" ? `姓名/公司：${name}` : `Name / Company: ${name}`,
+        locale === "zh" ? `邮箱：${email}` : `Email: ${email}`,
+        locale === "zh" ? `电话：${phone || "未填写"}` : `Phone: ${phone || "Not provided"}`,
+        "",
+        locale === "zh" ? "需求描述：" : "Inquiry Details:",
+        inquiry,
+        "",
+        locale === "zh" ? "来源：TTK 官网联系表单" : "Source: TTK website contact form",
+      ].join("\n");
+
+      setStatus(locale === "zh" ? "正在打开邮件客户端，请确认发送邮件。" : "Opening your email client. Please confirm and send the email.");
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = locale === "zh" ? "提交" : "Submit";
+      }
+      window.location.href = `mailto:ttk@szttk.com.cn?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    }
+
+    form.addEventListener("submit", submitHandler);
+  });
+</script>
+
+<style>
+.contact-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 420px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(0,31,97,0.92), rgba(0,31,97,0.54), rgba(0,31,97,0.22)), url("https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80") center/cover;
+}
+.contact-hero-body { position: relative; z-index: 2; color: #fff; padding: 64px 0; }
+.contact-hero-kicker { margin: 0 0 10px; color: #d9eadc; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; }
+.contact-hero-body h1 { margin-bottom: 18px; font-size: clamp(38px,6vw,64px); line-height: 1.08; color: #fff; }
+.contact-hero-summary { max-width: 640px; color: #e2f0e5; font-size: 19px; line-height: 1.65; }
+
+.contact-section { padding: 72px 0; }
+.contact-section--soft { background: var(--soft); }
+.contact-section--cta { background: var(--green-dark); }
+
+.contact-kicker { margin: 0 0 24px; color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; display: flex; }
+
+.contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; }
+
+/* Info side */
+.contact-info-card { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.contact-info-row { display: flex; align-items: flex-start; gap: 14px; padding: 20px; background: #fff; border-bottom: 1px solid var(--line); }
+.contact-info-row:last-child { border-bottom: none; }
+.contact-info-row svg { flex-shrink: 0; color: var(--green); margin-top: 2px; }
+.contact-info-row div { display: grid; gap: 2px; }
+.contact-info-row strong { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+.contact-info-row span { font-size: 14px; color: var(--ink); line-height: 1.5; }
+.contact-info-row a { font-size: 14px; color: var(--green); font-weight: 600; }
+.contact-info-row a:hover { text-decoration: underline; }
+
+/* Form side */
+.contact-form { display: grid; gap: 18px; }
+.contact-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.contact-field { display: grid; gap: 6px; }
+.contact-field label { font-size: 13px; font-weight: 700; color: var(--muted); }
+.contact-field input,
+.contact-field textarea { padding: 10px 14px; border: 1px solid var(--line); border-radius: 6px; font-size: 14px; font-family: inherit; color: var(--ink); background: #fff; transition: border-color 0.2s; }
+.contact-field input:focus,
+.contact-field textarea:focus { outline: none; border-color: var(--green); }
+.contact-field textarea { resize: vertical; }
+.contact-submit { padding: 12px 28px; background: var(--green); color: #fff; border: none; border-radius: 6px; font-weight: 700; font-size: 15px; cursor: pointer; transition: background 0.2s; justify-self: start; }
+.contact-submit:hover { background: #1b8a3f; }
+.contact-form-note { margin: 0; color: var(--muted); font-size: 12px; font-style: italic; }
+
+/* Dept table */
+.contact-dept-grid { overflow-x: auto; }
+.contact-dept-table { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); min-width: 600px; }
+.contact-dept-header { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1.5fr; gap: 0; padding: 12px 16px; background: var(--soft); font-size: 12px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.contact-dept-row { display: grid; grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1.5fr; gap: 0; padding: 12px 16px; background: #fff; font-size: 13px; color: var(--ink); align-items: center; }
+.contact-dept-name { font-weight: 700; }
+.contact-dept-note { margin: 20px 0 0; color: var(--muted); font-size: 14px; }
+
+.contact-cta-btn { display: inline-flex; align-items: center; padding: 14px 32px; color: #fff; background: var(--green); border-radius: 6px; font-weight: 700; font-size: 16px; transition: background 0.2s; text-decoration: none; }
+.contact-cta-btn:hover { background: #1b8a3f; }
+
+@media (max-width: 900px) {
+  .contact-hero { min-height: 360px; }
+  .contact-hero-body h1 { font-size: 34px; }
+  .contact-hero-summary { font-size: 16px; }
+  .contact-section { padding: 48px 0; }
+  .contact-grid { grid-template-columns: 1fr; gap: 32px; }
+  .contact-form-row { grid-template-columns: 1fr; }
+  .contact-dept-table { min-width: auto; }
+  .contact-dept-header { grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1.5fr; }
+  .contact-dept-row { grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr 1.5fr; }
+}
+</style>

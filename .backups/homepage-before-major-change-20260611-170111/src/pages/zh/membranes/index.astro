@@ -1,0 +1,127 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const membranes = [
+  {
+    name: "涂睿特膜材",
+    en: "TURIGHT Functional Membrane",
+    href: "/zh/membranes/turight/",
+    tag: "高性能防护",
+    icon: "shield",
+    summary:
+      "面向户外、防护、雨衣、冲锋衣等高功能需求，强调防水透湿、防风、耐久复合与批量稳定性。",
+    features: ["防水透湿", "防风防护", "耐久复合", "户外功能"],
+  },
+  {
+    name: "涂睿适膜材",
+    en: "TURIS Comfort Membrane",
+    href: "/zh/membranes/turis/",
+    tag: "舒适穿着",
+    icon: "air",
+    summary:
+      "面向通勤、休闲、软壳、轻运动等舒适型功能面料，强调轻量、柔软、透气与日常穿着体验。",
+    features: ["轻量柔软", "透气舒适", "城市通勤", "休闲运动"],
+  },
+];
+
+const compareRows = [
+  ["产品定位", "专业功能防护膜材", "舒适穿着功能膜材"],
+  ["典型应用", "雨衣、冲锋衣、户外外套、工装防护", "通勤外套、软壳、休闲夹克、轻运动服装"],
+  ["开发重点", "耐水压、透湿率、防风、耐水洗、复合牢度", "手感、轻量、透气、弹性适配、穿着舒适"],
+  ["配套工艺", "贴膜复合、湿法涂层、功能后整理", "贴膜复合、干法涂层、手感整理"],
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "TTK 涂泰克膜材中心",
+  description: "TTK 涂泰克膜材中心包含涂睿特膜材与涂睿适膜材两款功能性纺织膜材解决方案。",
+  url: new URL("/zh/membranes/", Astro.site).href,
+  itemListElement: membranes.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Product",
+      name: item.name,
+      alternateName: item.en,
+      brand: { "@type": "Brand", name: "TTK 涂泰克" },
+      category: "功能性纺织膜材",
+      description: item.summary,
+      url: new URL(item.href, Astro.site).href,
+    },
+  })),
+};
+---
+
+<TailwindLayout locale="zh" title="膜材中心｜涂睿特与涂睿适 - TTK 涂泰克" description="TTK 涂泰克膜材中心，介绍涂睿特膜材与涂睿适膜材两款功能性纺织膜材解决方案。" currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 18% 18%, #a2d40a 0, transparent 28%), radial-gradient(circle at 82% 35%, #001a4d 0, transparent 34%);"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TTK MEMBRANE CENTER</p>
+      <h1 class="mb-5 max-w-4xl text-4xl font-black leading-tight md:text-6xl">膜材中心：涂睿特 × 涂睿适</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-white/76">
+        围绕功能防护与舒适穿着两条路线，TTK 将膜材选型、贴膜复合、后整理打样和成品测试连成完整开发路径，帮助品牌更快确认适合的膜材方案。
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">TWO MEMBRANE LINES</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">两款膜材，各自对应不同开发方向</h2>
+        <p class="leading-relaxed text-gray-600">如果项目偏高指标防护，优先看涂睿特；如果项目偏柔软、轻量和日常穿着体验，优先看涂睿适。</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {membranes.map((item) => (
+          <article class="group rounded-[28px] border border-[#e2e8f0] bg-[#f5f7fb] p-7 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="mb-6 flex items-start justify-between gap-4">
+              <div>
+                <span class="ttk-spec-label">{item.tag}</span>
+                <h3 class="mt-2 text-3xl font-black text-[#001f61]">{item.name}</h3>
+                <p class="mt-1 text-sm font-bold uppercase tracking-[0.18em] text-[#001f61]">{item.en}</p>
+              </div>
+              <span class="material-symbols-outlined rounded-2xl bg-[#001f61] p-4 text-4xl text-white">{item.icon}</span>
+            </div>
+            <p class="mb-6 leading-relaxed text-gray-600">{item.summary}</p>
+            <div class="mb-7 flex flex-wrap gap-2">
+              {item.features.map((feature) => (
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#001f61] ring-1 ring-[#e2e8f0]">{feature}</span>
+              ))}
+            </div>
+            <a href={item.href} class="inline-flex items-center gap-2 rounded-lg bg-[#001f61] px-5 py-3 text-sm font-bold text-white hover:bg-[#00164d]">
+              查看产品介绍
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="ttk-eyebrow mb-2">QUICK SELECTION</p>
+          <h2 class="text-3xl font-black md:text-4xl">快速选型对比</h2>
+        </div>
+        <a href="/zh/contact/" class="rounded-lg bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">让业务帮我选型</a>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white">
+        <div class="grid bg-[#001f61] text-sm font-black text-white md:grid-cols-3">
+          <div class="p-4">对比项</div>
+          <div class="border-t border-white/15 p-4 md:border-l md:border-t-0">涂睿特膜材</div>
+          <div class="border-t border-white/15 p-4 md:border-l md:border-t-0">涂睿适膜材</div>
+        </div>
+        {compareRows.map(([label, turight, turis]) => (
+          <div class="grid border-t border-[#e2e8f0] md:grid-cols-3">
+            <div class="bg-[#f5f7fb] p-4 text-sm font-black text-[#001f61]">{label}</div>
+            <div class="border-t border-[#e2e8f0] p-4 text-sm leading-relaxed text-gray-600 md:border-l md:border-t-0">{turight}</div>
+            <div class="border-t border-[#e2e8f0] p-4 text-sm leading-relaxed text-gray-600 md:border-l md:border-t-0">{turis}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

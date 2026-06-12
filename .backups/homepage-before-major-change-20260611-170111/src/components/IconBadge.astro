@@ -1,0 +1,38 @@
+---
+interface Props {
+  icon: string;
+  title: string;
+  subtitle?: string;
+}
+
+const { icon, title, subtitle } = Astro.props;
+
+const icons: Record<string, string> = {
+  'water-drop': '<path d="M50 8C37 25 27 39 27 53a23 23 0 0 0 46 0C73 39 63 25 50 8Z"/><path d="M42 56c2 7 8 11 16 10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  wind: '<path d="M18 38h44c9 0 13-11 6-17-5-4-13-2-15 5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M16 52h58c9 0 13 11 6 17-5 4-13 2-15-5" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  stretch: '<path d="M24 50h52" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M32 34 16 50l16 16M68 34l16 16-16 16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  breathable: '<path d="M26 70c18-8 30-21 30-42" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/><path d="M44 28h24v24" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M34 80c16-3 29-10 39-22" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  recycle: '<path d="M34 26 44 12l10 14M44 13v28" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M74 44l16 4-7 15M89 49 64 64" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M38 76 22 72l7-15M23 71l27-15" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>',
+  heat: '<path d="M35 72c-9-16 8-22 5-36 13 9 13 19 11 29 8-6 10-14 7-24 19 18 18 39 4 49-10 7-21 5-27-18Z"/>',
+  thermal: '<path d="M43 15a7 7 0 0 1 14 0v40a18 18 0 1 1-14 0V15Z" fill="none" stroke="currentColor" stroke-width="6"/><path d="M50 58v20" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  comfort: '<path d="M23 61c15-22 38-31 60-20-6 26-34 39-60 20Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M36 56c11 2 24-1 36-10" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  cycling: '<circle cx="28" cy="68" r="14" fill="none" stroke="currentColor" stroke-width="6"/><circle cx="72" cy="68" r="14" fill="none" stroke="currentColor" stroke-width="6"/><path d="M42 68 53 44l12 24H42l-9-18h16" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="56" cy="25" r="6"/>',
+  hiking: '<circle cx="54" cy="19" r="7"/><path d="M48 31 36 51l14 9-8 25M57 37l10 18 15 5M52 59l14 25M78 38v48" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  mountain: '<path d="M14 82 42 28l18 31 10-17 18 40H14Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M42 28 50 48l10 11" fill="none" stroke="currentColor" stroke-width="5" stroke-linejoin="round"/>',
+  jacket: '<path d="M35 20h30l18 17-12 16-8-8v40H37V45l-8 8-12-16 18-17Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 21v64" fill="none" stroke="currentColor" stroke-width="4"/>',
+  rainwear: '<path d="M25 37c6-15 18-23 34-22 15 1 27 10 33 25-13-5-24-5-34 1-10-5-21-6-33-4Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M58 41v21c0 10-7 16-16 13" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/>',
+  leaf: '<path d="M20 62c10-30 37-44 65-40-1 31-23 56-57 54 13-17 28-29 45-37" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>',
+  city: '<path d="M20 82V34h18v48M44 82V20h22v62M72 82V46h16v36" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M28 46h2M28 60h2M52 34h2M52 48h2M52 62h2M80 58h2" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/>',
+  'thermal-wear': '<path d="M34 18h32l16 16-10 13-8-6v43H36V41l-8 6-10-13 16-16Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><path d="M50 34c-6 10 7 13 0 24M62 34c-6 10 7 13 0 24" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/>',
+  casual: '<path d="M24 78c7-22 17-36 30-43 11 6 19 20 22 43H24Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/><circle cx="54" cy="22" r="10" fill="none" stroke="currentColor" stroke-width="6"/>'
+};
+---
+<figure class="icon-badge">
+  <div class="icon-frame">
+    <svg viewBox="0 0 100 100" aria-hidden="true" set:html={icons[icon] ?? icons['water-drop']}></svg>
+  </div>
+  <figcaption>
+    {subtitle && <small>{subtitle}</small>}
+    <strong>{title}</strong>
+  </figcaption>
+</figure>

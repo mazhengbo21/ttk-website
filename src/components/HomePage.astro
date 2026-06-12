@@ -1,357 +1,687 @@
-﻿---
-import BaseLayout from '@/layouts/BaseLayout.astro';
-import { processList, productSeries, resources, type Locale } from '@/data/site';
+---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import type { Locale } from "@/data/site";
 
 interface Props {
   locale: Locale;
 }
 
 const { locale } = Astro.props;
-const isZh = locale === 'zh';
-const path = `/${locale}/`;
+const isZh = locale === "zh";
 
-const copy = (() => {
-  if (isZh) {
-    return {
-      about: '企业介绍',
-      aboutText1: 'TTK 涂泰克®是一家拥有自营进出口权，通过 ISO 9001 质量管理体系认证的企业，并经过蓝标 Bluesign®、RWS、OEKO-TEX STANDARD 100 等多项国内外公告机构的权威认证。',
-      aboutText1b: '公司主要从事纺织成品销售及各种面料后整理代加工。作为聚焦功能性面料的科研型生产企业，公司构建了从源头到终端的全链条服务能力。',
-      aboutText2: 'TTK 涂泰克®为国家双白名单企业，深耕功能性抗菌面料 26 年，获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心、江苏省专精特新企业、江苏省企业技术中心、苏州市绿色工厂等荣誉。',
-      processesCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      products: '核心业务与产品系列',
-      productsIntro: '四大系列覆盖户外运动、功能时装与环保再生场景',
-      partnersCls: 'bg-white py-24 md:py-32',
-      clientsCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      certifications: '资质认证',
-      certs: ['ISO 9001', 'ISO 14001', 'OHSAS 18001', 'Bluesign®', 'OEKO-TEX® 100', 'RWS', 'FDA 510(k)', 'CE'],
-      history: '发展历程',
-      historyCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      whyTtk: '为什么选择涂泰克',
-      whyTtkCls: 'bg-white py-24 md:py-32',
-      whyItems: [
-        { icon: 'biotech', title: '研发驱动', text: '国家高新技术企业，江苏省功能性抗菌防护服面料工程技术研究中心；建有功能性面料研究中心与工业设计中心。' },
-        { icon: 'verified', title: '国际认证', text: 'ISO 9001、ISO 14001、OHSAS 18001、Bluesign®、OEKO-TEX® STANDARD 100、RWS 等权威认证。' },
-        { icon: 'groups', title: '九大部门', text: '干法涂层、湿法涂层、小湿法涂层、贴膜复合、转移涂层、滚涂印花、精品压光；检测中心与贸易部。' },
-        { icon: 'public', title: '全球服务', text: '26年深耕功能性科技面料，服务户外、运动、通勤与功能时装品牌。自有进出口经营许可权。' },
-      ],
-      featuredCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      featured: '重点产品',
-      featuredItems: [
-        { name: '50D 消光双经双纬', desc: '超高弹软壳面料' },
-        { name: '涂睿适功能膜面料', desc: '环保再生涤纶面料' },
-        { name: '蓄热特纱面料', desc: '蓄热特纱面料' },
-      ],
-      faqCls: 'bg-white py-24 md:py-32',
-      faqs: [
-        ['TTK 提供哪些核心服务？', 'TTK 涂泰克提供纺织后整理全流程服务，覆盖干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等核心工艺，形成「研发-生产-检测-供应」一站式服务体系。'],
-        ['是否支持定制开发和打样？', '支持。客户可提供基布、目标功能和应用场景，TTK 会评估产品方向、工艺路线、打样周期和量产可行性。公司拥有专业的采样中心和研发小组。'],
-        ['TTK 有哪些认证资质？', 'TTK 涂泰克为国家双白名单企业，拥有 ISO 9001、ISO 14001、OHSAS 18001、Bluesign®、OEKO-TEX STANDARD 100、RWS 等认证，同时具备美国FDA 510(k)和欧盟CE认证。'],
-        ['如何选择合适的面料工艺？', '建议先明确防水、透湿、防风、抗菌、手感、克重和成本目标，再结合基布材质选择干法涂层、湿法涂层、贴膜复合或压光等方案。'],
-        ['干法涂层和湿法涂层有什么区别？', '干法涂层更适合外观、手感和快速开发的综合调整；湿法涂层更关注柔软触感、透湿平衡和舒适穿着表现。'],
-        ['如何获取报价？', '可以通过网站联系表单、电话 400-600-1771 或邮箱 ttk@szttk.com.cn 提供需求信息，业务团队会根据产品、工艺、数量和交期评估报价。'],
-      ],
-      cta: '需要功能性面料解决方案？',
-      ctaText: '告诉我们你的基布、应用场景和目标功能，TTK 团队可以协助评估产品方向与工艺路径。',
-    };
-  } else {
-    return {
-      about: 'About TTK',
-      aboutText1: 'TTK Tutaike® is an enterprise with independent import/export rights, certified under ISO 9001 quality management system, and accredited by Bluesign®, RWS, OEKO-TEX STANDARD 100 and other international authorities.',
-      aboutText1b: 'The company is engaged in textile product sales and various fabric finishing processing services. As a research-driven manufacturer focused on functional fabrics, TTK has built end-to-end service capabilities.',
-      aboutText2: 'TTK Tutaike® is a nationally recognized dual whitelist enterprise with 26 years of expertise in functional antimicrobial fabrics, recognized as a National High-Tech Enterprise, Jiangsu Provincial Engineering Research Center, Jiangsu SRDI Enterprise, Jiangsu Enterprise Technology Center, and Suzhou Green Factory.',
-      processesCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      products: 'Products & Series',
-      productsIntro: 'Four series covering outdoor, fashion and eco-recycled scenarios',
-      partnersCls: 'bg-white py-24 md:py-32',
-      clientsCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      certifications: 'Certifications',
-      certs: ['ISO 9001', 'ISO 14001', 'OHSAS 18001', 'Bluesign', 'OEKO-TEX 100', 'RWS', 'FDA 510(k)', 'CE'],
-      history: 'History',
-      historyCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      whyTtk: 'Why TTK',
-      whyTtkCls: 'bg-white py-24 md:py-32',
-      whyItems: [
-        { icon: 'biotech', title: 'R&D Driven', text: 'National high-tech enterprise with provincial engineering research center.' },
-        { icon: 'verified', title: 'Certifications', text: 'ISO 9001, ISO 14001, Bluesign, OEKO-TEX STANDARD 100, RWS.' },
-        { icon: 'groups', title: 'Nine Departments', text: 'Seven process departments plus testing center and trading dept.' },
-        { icon: 'public', title: 'Global Service', text: '26 years serving outdoor, sportswear, urban and functional fashion brands.' },
-      ],
-      featuredCls: 'bg-[#f5f7fb] py-24 md:py-32',
-      featured: 'Featured Products',
-      featuredItems: [
-        { name: '50D Dull Double Warp', desc: 'Ultra-stretch softshell' },
-        { name: 'Turis Membrane Fabric', desc: 'Eco-recycled polyester' },
-        { name: 'Thermal Special Yarn', desc: 'Heat-retention fabric' },
-      ],
-      faqCls: 'bg-white py-24 md:py-32',
-      faqs: [
-        ['What core services does TTK offer?', 'TTK provides full textile finishing services covering dry coating, wet coating, lamination, etc.'],
-        ['Does TTK support sampling?', 'Yes, customers can submit fabric and application scenarios for evaluation.'],
-        ['What certifications does TTK have?', 'ISO 9001, ISO 14001, OHSAS 18001, Bluesign, OEKO-TEX STANDARD 100, RWS, FDA 510(k), CE.'],
-        ['How to get a quote?', 'Contact us via the website form, phone 400-600-1771 or email ttk@szttk.com.cn.'],
-      ],
-      cta: 'Need functional textile finishing solutions?',
-      ctaText: 'Tell us about your fabric, application scenario and target functions.',
-    };
-  }
-})();
+const t = {
+  title: isZh ? "苏州涂泰克纺织科技集团 - 为功能而生" : "TTK Tutaike | Born for Functional Fabric",
+  description: isZh
+    ? "TTK 涂泰克：功能性纺织后整理代加工专家，提供干法涂层、湿法涂层、贴膜复合等一站式解决方案。"
+    : "TTK Tutaike: professional functional textile finishing, dry coating, wet coating, lamination and functional fabric solutions.",
+  heroTitle: isZh ? "涂泰克" : "TTK Tutaike",
+  heroLead: isZh ? "為功能面料而生，我們執著於高標準。" : "Born for functional fabric.",
+  heroText: isZh
+    ? "TTK 涂泰克是一家拥有自营进出口权的国家双白名单企业，深耕功能性抗菌面料 26 年，构建从源头到终端的全链条服务能力。"
+    : "TTK is a nationally recognized enterprise with 26 years of expertise in functional antimicrobial fabrics and end-to-end textile finishing.",
+  about: isZh ? "企业介绍" : "About TTK",
+  aboutText1: isZh
+    ? "TTK 涂泰克®是一家拥有自营进出口权，通过 ISO 9001 质量管理体系认证的企业，并经过蓝标 Bluesign®、RWS、OEKO-TEX STANDARD 100 等多项国内外公告机构的权威认证。"
+    : "TTK Tutaike® is an enterprise with independent import/export rights, ISO 9001 certification, and accreditations including Bluesign®, RWS and OEKO-TEX STANDARD 100.",
+  aboutText2: isZh
+    ? "公司主要从事纺织成品销售及各种面料后整理代加工。作为聚焦功能性面料的科研型生产企业，公司构建了从源头到终端的全链条服务能力。"
+    : "The company focuses on textile finished goods, fabric finishing and functional textile development, with integrated service from source material to finished delivery.",
+  aboutText3: isZh
+    ? "TTK 涂泰克®为国家双白名单企业，深耕功能性抗菌面料 26 年，获评国家高新技术企业、江苏省功能性抗菌防护服面料工程技术研究中心等荣誉。"
+    : "TTK has 26 years of functional fabric experience and has been recognized as a National High-Tech Enterprise and Jiangsu engineering research center.",
+  ctaTitle: isZh ? "需要功能性面料解决方案？" : "Need Functional Textile Solutions?",
+  ctaText: isZh
+    ? "告诉我们你的基布、应用场景和目标功能，TTK 团队可以协助评估产品方向与工艺路径。全国热线：400-600-1771"
+    : "Tell us about your base fabric, application and target performance. The TTK team can help evaluate product direction and processing routes.",
+};
 
-const allProcesses = [
-  ...processList.map(p => ({ zh: p.zh + (isZh ? '部' : ''), en: p.en, slug: p.slug })),
-  { zh: isZh ? '检测中心' : 'Test Centre', en: 'Test Centre', slug: 'test-centre' },
-  { zh: isZh ? '贸易部' : 'Trading Dept.', en: 'Trading Dept.', slug: 'trading' },
-];
-
-const internationalPartners = ["Archroma", "Huntsman", "NICCA", "DyStar", "Rudolf Group", "Hodon", "Matsumoto", "Zschimmer & Schwarz"];
-const clients = ["杜邦 DuPont", "3M", "优衣库 Uniqlo", "北面 The North Face", "斐乐 Fila", "波司登 Bosideng", "耐克 Nike", "安踏 Anta", "李宁 Li-Ning", "探路者 Toread"];
 const stats = [
-  { num: "26", label: "深耕功能性科技面料技术" }, { num: "10", label: "关键技术授权发明专利" }, { num: "16", label: "实用新型专利" }, { num: "20", label: "国际专利" }, { num: "7", label: "参与制定产品标准" }, { num: "9", label: "生产部门" }, { num: "200", label: "全球合作伙伴" }, { num: "9", label: "生产部门" }, { num: "200", label: "全球合作伙伴" }
+  { num: "26", unit: isZh ? "年" : " yrs", label: isZh ? "深耕功能性科技面料技术" : "Functional textile expertise", mobileLabel: isZh ? "技术" : "Tech" },
+  { num: "46", unit: "", label: isZh ? "项专利" : "Patents", mobileLabel: isZh ? "专利" : "Patents" },
+  { num: "7", label: isZh ? "项产品标准参与制定" : "Product standards contributed", mobileLabel: isZh ? "标准" : "Std." },
+  { num: "9", label: isZh ? "生产部门" : "Production departments", mobileLabel: isZh ? "部门" : "Dept." },
+  { num: "200", label: isZh ? "全球合作伙伴" : "Global partners", mobileLabel: isZh ? "伙伴" : "Partners" },
 ];
 
-const faqSchema = copy.faqs.length ? {
-  "@context": "https://schema.org", "@type": "FAQPage",
-  mainEntity: copy.faqs.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
-} : null;
+const processes = [
+  { icon: "water_drop", zh: "干法涂层部", en: "Hydrophilic Coating Dept.", slug: "dry-coating" },
+  { icon: "opacity", zh: "湿法涂层部", en: "Microporous Coating Dept.", slug: "wet-coating" },
+  { icon: "water", zh: "小湿法涂层部", en: "Small Microporous Coating Dept.", slug: "mini-wet-coating" },
+  { icon: "layers", zh: "贴膜复合部", en: "Lamination and Bonding Dept.", slug: "lamination" },
+  { icon: "swap_horiz", zh: "转移涂层部", en: "Transfer Coating Dept.", slug: "transfer-coating" },
+  { icon: "palette", zh: "滚涂印花部", en: "Roller Printing Dept.", slug: "roller-printing" },
+  { icon: "auto_awesome", zh: "精品压光部", en: "Premium Calendering Dept.", slug: "calendering" },
+  { icon: "biotech", zh: "检测中心", en: "Test Centre", slug: "test-centre" },
+  { icon: "local_shipping", zh: "贸易部", en: "Trading Dept.", slug: "trading" },
+];
+
+const series = [
+  {
+    code: "WINDSTORM MOUNTAIN TREK",
+    zh: "风暴山行",
+    en: "Windstorm Mountain Trek",
+    textZh: "面向户外冲锋衣、软壳、骑行与徒步场景，强调防水、透湿、防风与弹力舒适。",
+    textEn: "For outdoor shells, softshell, cycling and trekking applications with waterproof, breathable, windproof and stretch comfort.",
+  },
+  {
+    code: "FUNCTION MEMBRANE",
+    zh: "野行防透",
+    en: "Function Membrane",
+    textZh: "以功能膜材和复合结构为核心，适合雨衣、户外外套和高指标防护面料。",
+    textEn: "Membrane and laminated structures for rainwear, outdoor jackets and high-performance protective fabrics.",
+  },
+  {
+    code: "ECO-FABRIC",
+    zh: "源起自然",
+    en: "Eco-Fabric",
+    textZh: "围绕再生纤维、环保整理与可持续供应链，服务品牌绿色产品线。",
+    textEn: "Recycled fibers, responsible finishing and sustainable supply chain support for eco product lines.",
+  },
+  {
+    code: "TECH YARN",
+    zh: "特纱匠造",
+    en: "Tech Yarn",
+    textZh: "以特殊纱线、蓄热、羊毛混纺与质感开发为重点，提升穿着体验。",
+    textEn: "Special yarn, heat-retention, wool blend and texture development for improved wearing experience.",
+  },
+];
+
+const partners = ["DUPONT 杜邦", "CLARIANT 科莱恩", "TANREX", "HUNTSMAN 亨斯迈", "nano-tex", "TEXCOTE"];
+const clients = [
+  { name: isZh ? "杜邦" : "DuPont", image: "/brand/clients/dupont.png" },
+  { name: "3M", image: "/brand/clients/3m.png" },
+  { name: isZh ? "优衣库" : "Uniqlo", image: "/brand/clients/uniqlo.png" },
+  { name: isZh ? "北面" : "The North Face", image: "/brand/clients/northface.png" },
+  { name: isZh ? "斐乐" : "Fila", image: "/brand/clients/fila.png" },
+  { name: isZh ? "波司登" : "Bosideng", image: "/brand/clients/bosideng.png" },
+  { name: isZh ? "耐克" : "Nike", image: "/brand/clients/nike.png" },
+  { name: isZh ? "阿迪达斯" : "Adidas", image: "/brand/clients/adidas.png" },
+];
+const certifications = ["ISO 9001", "ISO 14001", "OHSAS 18001", "Bluesign®", "OEKO-TEX® 100", "RWS", "FDA 510(k)", "CE"];
+
+const milestones = [
+  { year: "2001", text: isZh ? "公司成立，扎根盛泽纺织产业带，建立面料后整理生产基地。" : "Founded in Shengze textile cluster and established fabric finishing production base." },
+  { year: "2004", text: isZh ? "引进先进涂层设备，拓展干法涂层与湿法涂层能力。" : "Introduced advanced coating equipment and expanded dry and wet coating capability." },
+  { year: "2009", text: isZh ? "建立贴膜复合产线，形成多工艺协同服务能力。" : "Built lamination lines and formed multi-process finishing capability." },
+  { year: "2012", text: isZh ? "获评国家高新技术企业，成立研发检测中心。" : "Recognized as a National High-Tech Enterprise and established R&D testing center." },
+  { year: "2015", text: isZh ? "通过 Bluesign、OEKO-TEX 认证，获得自营进出口权。" : "Certified by Bluesign and OEKO-TEX, with independent import/export rights." },
+  { year: "2017", text: isZh ? "成立医疗防护用品部门，获药监局备案与 FDA、CE 认证。" : "Set up medical protective products division with NMPA filing, FDA and CE certification." },
+  { year: "2020", text: isZh ? "新冠疫情期间为抗疫提供医用防护面料与成品。" : "Provided medical protective fabrics and finished goods during the pandemic." },
+  { year: "2024", text: isZh ? "推出涂睿特®与涂睿适®自有品牌膜材，布局全球销售网络。" : "Launched TURIGHT® and TURIS® membranes and expanded global sales network." },
+];
+
+const whyItems = [
+  {
+    icon: "science",
+    title: isZh ? "研发驱动" : "R&D Driven",
+    text: isZh
+      ? "国家高新技术企业，江苏省功能性抗菌防护服面料工程技术研究中心，AI 智能检测三重视觉闭环。"
+      : "National high-tech enterprise with engineering research center and AI-enabled inspection loop.",
+  },
+  {
+    icon: "verified",
+    title: isZh ? "国际认证" : "International Certifications",
+    text: isZh
+      ? "ISO 9001、ISO 14001、OHSAS 18001、Bluesign、OEKO-TEX STANDARD 100、RWS 等多重认证。"
+      : "Certified under ISO 9001, ISO 14001, OHSAS 18001, Bluesign, OEKO-TEX STANDARD 100 and RWS.",
+  },
+  {
+    icon: "precision_manufacturing",
+    title: isZh ? "九大部门" : "Nine Departments",
+    text: isZh
+      ? "干法涂层、湿法涂层、小湿法涂层、贴膜复合、转移涂层、滚涂印花、精品压光、检测中心、贸易部。"
+      : "Dry coating, wet coating, mini wet coating, lamination, transfer coating, roller printing, calendering, test center and trading.",
+  },
+  {
+    icon: "public",
+    title: isZh ? "全球服务" : "Global Service",
+    text: isZh
+      ? "深耕功能性抗菌面料 26 年，服务户外、运动、通勤、防护与功能时装等全球品牌客户。"
+      : "26 years serving outdoor, sportswear, commuting, protection and functional fashion brands.",
+  },
+];
+
+const featuredProducts = [
+  {
+    slug: "50d-dull-double-warp-weft",
+    series: isZh ? "风暴山行" : "Windstorm",
+    name: isZh ? "50D 消光双经双纬" : "50D Dull Double Warp & Weft",
+    text: isZh ? "适用于骑行、徒步等户外场景的轻量功能面料，可根据目标功能进行防水、压光等后整理。" : "Lightweight outdoor fabric for cycling and trekking, with finishing options for waterproofing and calendering.",
+    image: "https://file.style3d.com/website/Company/30045374-36f2-4384-84fc-b6f2eb4cbd16/resource/fabric/models/20260114133348_3963_TTK2403489BF-08%E6%AD%A3/hdPreview.png",
+  },
+  {
+    slug: "ultra-elastic-softshell",
+    series: isZh ? "风暴山行" : "Windstorm",
+    name: isZh ? "超高弹软壳面料" : "Ultra Elastic Softshell",
+    text: isZh ? "面向软壳服装和户外运动开发，强调弹力、舒适性与防风防泼水表现。" : "Softshell fabric for outdoor sportswear with stretch, comfort, windproof and water-repellent performance.",
+    image: "https://images.unsplash.com/photo-1506629905607-d9c297dffc66?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    slug: "techskin-membrane-fabric",
+    series: isZh ? "野行防透" : "Function Membrane",
+    name: isZh ? "涂睿适功能膜面料" : "TURIS Membrane Fabric",
+    text: isZh ? "适合雨衣、户外外套等产品方向，可结合贴膜复合与湿法涂层形成防水透湿表现。" : "For rainwear and outdoor jackets, combining lamination and wet coating for waterproof breathable performance.",
+    image: "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1200&q=80",
+  },
+  {
+    slug: "heat-storage-tech-yarn",
+    series: isZh ? "特纱匠造" : "Tech Yarn",
+    name: isZh ? "蓄热特纱面料" : "Heat-Storage Tech Yarn",
+    text: isZh ? "围绕秋冬保暖与舒适穿着开发，可结合压光、转移涂层等工艺优化手感与外观。" : "For autumn/winter warmth and comfort, enhanced with calendering and transfer coating.",
+    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
+  },
+];
+
+const faqs = [
+  [isZh ? "TTK 提供哪些核心服务？" : "What core services does TTK offer?", isZh ? "TTK 涂泰克提供纺织后整理全流程服务，覆盖干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等核心工艺。" : "TTK provides full textile finishing services including dry coating, wet coating, lamination, transfer coating, roller printing and calendering."],
+  [isZh ? "是否支持定制开发和打样？" : "Does TTK support sampling?", isZh ? "支持。客户可提供基布、目标功能和应用场景，TTK 会评估产品方向、工艺路线、打样周期和量产可行性。" : "Yes. Customers can provide base fabric, target functions and application scenarios for feasibility evaluation and sampling."],
+  [isZh ? "TTK 有哪些认证资质？" : "What certifications does TTK have?", isZh ? "TTK 拥有 ISO 9001、ISO 14001、OHSAS 18001、Bluesign®、OEKO-TEX STANDARD 100、RWS 等认证，同时具备 FDA 510(k) 和 CE 认证。" : "TTK holds ISO 9001, ISO 14001, OHSAS 18001, Bluesign®, OEKO-TEX STANDARD 100, RWS, FDA 510(k) and CE certifications."],
+  [isZh ? "如何选择合适的面料工艺？" : "How do I choose a finishing process?", isZh ? "建议先明确防水、透湿、防风、抗菌、手感、克重和成本目标，再结合基布材质选择干法涂层、湿法涂层、贴膜复合或压光等方案。" : "Start with waterproof, breathable, windproof, antimicrobial, handfeel, weight and cost targets, then match the base fabric with coating, lamination or calendering routes."],
+  [isZh ? "干法涂层和湿法涂层有什么区别？" : "What is the difference between dry and wet coating?", isZh ? "干法涂层更适合外观、手感和快速开发的综合调整；湿法涂层更关注柔软触感、透湿平衡和舒适穿着表现。" : "Dry coating is strong for surface appearance and fast development; wet coating focuses on soft handfeel, moisture balance and wearing comfort."],
+  [isZh ? "如何获取报价？" : "How can I get a quote?", isZh ? "可以通过网站联系表单、电话 400-600-1771 或邮箱 ttk@szttk.com.cn 提供需求信息，业务团队会根据产品、工艺、数量和交期评估报价。" : "Submit requirements through the contact form, phone 400-600-1771 or email ttk@szttk.com.cn. The sales team will evaluate product, process, quantity and lead time."],
+] satisfies [string, string][];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 ---
 
-<BaseLayout locale={locale} title={isZh ? '苏州涂泰克纺织科技集团 - 为功能而生' : 'TTK Tutaike | Born for Functional Fabric'} description={isZh ? 'TTK 涂泰克：功能性纺织后整理代加工专家，提供干法涂层、湿法涂层、贴膜复合等一站式解决方案。' : 'TTK Tutaike: professional functional textile finishing, dry coating, wet coating, lamination etc.'} path={path} structuredData={faqSchema}>
-  <main>
-
-
-    <!-- Hero Carousel -->
-    <section id="hero-carousel" class="relative -mt-[72px] h-[672px] md:h-[792px] overflow-hidden pt-[72px]">
-      <div class="hero-slide active absolute inset-0"><img src="/banner/slide-01.jpg" alt={isZh ? '苏州涂泰克纺织科技集团' : 'TTK Tutaike'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.88) 0%, rgba(0,31,97,0.55) 40%, rgba(0,31,97,0.15) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">BORN FOR FUNCTIONAL FABRIC</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '涂泰克' : 'TTK Tutaike'}</h1><p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '為功能面料而生，我們執著於高標準。' : 'Born for functional fabric.'}</p><p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{isZh ? 'TTK 涂泰克是一家拥有自营进出口权的国家双白名单企业，深耕功能性抗菌面料 26 年。' : 'TTK is a nationally recognized enterprise with 26 years of expertise.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/about/company/' : '/en/about/company/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解涂泰克' : 'About TTK'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/contact/' : '/en/contact/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '获取报价' : 'Get a Quote'}</a></div></div></div></div>
-      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700"><img src="/banner/slide-02.jpg" alt={isZh ? '七大核心工艺' : 'Seven Core Processes'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">MULTI-PROCESS CAPABILITY</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '七大核心工艺' : 'Seven Core Processes'}</h1><p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光——一站式后整理服务能力。' : 'Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating, calendering.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/processes/' : '/en/processes/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解工艺中心' : 'Process Center'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/processes/compare/' : '/en/processes/compare/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '工艺对比' : 'Compare'}</a></div></div></div></div>
-      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700"><img src="/banner/slide-03.jpg" alt={isZh ? '涂睿特膜材' : 'TURIGHT Membrane'} class="absolute inset-0 h-full w-full object-cover" /><div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div><div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16"><div class="max-w-3xl"><p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">TOLRITE® MEMBRANE</p><h1 class="mb-6 text-5xl font-semibold leading-[1.1] text-white md:text-7xl">{isZh ? '涂睿特®膜材' : 'TOLRITE® Membrane'}</h1><p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? '城市舒适科技膜材（Urban Comfort Tech-Membrane），面向防水透湿、防风、户外防护和耐久复合项目。' : 'Urban Comfort Tech-Membrane for waterproof, windproof and outdoor protection.'}</p><div class="flex flex-wrap gap-4"><a href={isZh ? '/zh/membranes/turight/' : '/en/membranes/turight/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">{isZh ? '了解涂睿特®' : 'About TOLRITE®'} <span class="material-symbols-outlined text-base">arrow_forward</span></a><a href={isZh ? '/zh/membranes/' : '/en/membranes/'} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">{isZh ? '所有膜材' : 'All Membranes'}</a></div></div></div></div>
+<TailwindLayout locale={locale} title={t.title} description={t.description} structuredData={faqSchema}>
+  <main class="overflow-x-hidden">
+    <section id="hero-carousel" class="relative min-h-[480px] overflow-hidden md:min-h-[792px]">
+      <div class="hero-slide active absolute inset-0">
+        <img src="/banner/slide-01.jpg" alt={isZh ? "苏州涂泰克纺织科技集团" : "TTK Tutaike"} class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.88) 0%, rgba(0,31,97,0.55) 40%, rgba(0,31,97,0.15) 65%, transparent 100%);"></div>
+        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
+          <div class="max-w-3xl">
+            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">BORN FOR FUNCTIONAL FABRIC</p>
+            <h1 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{t.heroTitle}</h1>
+            <p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{t.heroLead}</p>
+            <p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{t.heroText}</p>
+            <div class="flex flex-wrap gap-4">
+              <a href={`/${locale}/about/company/`} class="inline-flex items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
+                {isZh ? "了解涂泰克" : "About TTK"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href={`/${locale}/contact/`} class="hero-secondary-link inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-bold transition-all duration-150">
+                {isZh ? "获取报价" : "Get a Quote"}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+        <img src="/banner/slide-02.jpg" alt={isZh ? "七大核心工艺" : "Seven Core Processes"} class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div>
+        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
+          <div class="max-w-3xl">
+            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">MULTI-PROCESS CAPABILITY</p>
+            <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "七大核心工艺" : "Seven Core Processes"}</h2>
+            <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光——一站式后整理服务能力。" : "Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering."}</p>
+            <div class="flex flex-wrap gap-4">
+              <a href={`/${locale}/processes/`} class="inline-flex items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808]">
+                {isZh ? "了解工艺中心" : "Process Center"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href={`/${locale}/processes/compare/`} class="hero-secondary-link inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-bold transition-all duration-150">
+                {isZh ? "工艺对比" : "Compare"}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
+        <img src="/banner/slide-03.jpg" alt={isZh ? "涂睿特膜材" : "TURIGHT Membrane"} class="absolute inset-0 h-full w-full object-cover" />
+        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div>
+        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
+          <div class="max-w-3xl">
+            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">TURIGHT® MEMBRANE</p>
+            <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "涂睿特®膜材" : "TURIGHT® Membrane"}</h2>
+            <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "城市舒适科技膜材，面向防水透湿、防风、户外防护和耐久复合项目。" : "Urban comfort tech membrane for waterproof breathable, windproof and durable lamination projects."}</p>
+            <div class="flex flex-wrap gap-4">
+              <a href={`/${locale}/membranes/turight/`} class="inline-flex items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808]">
+                {isZh ? "了解涂睿特®" : "About TURIGHT®"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href={`/${locale}/membranes/`} class="hero-secondary-link inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-bold transition-all duration-150">
+                {isZh ? "所有膜材" : "All Membranes"}
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
       <div class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">
         <button class="hero-dot h-2 w-8 rounded-full bg-[#a2d40a] transition-all" data-index="0" aria-label="Slide 1"></button>
         <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="1" aria-label="Slide 2"></button>
         <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="2" aria-label="Slide 3"></button>
       </div>
     </section>
-    <!-- Stats Strip -->
-    <section class="bg-[#f5f7fb] py-14">
+
+    <section class="stats-strip section-divider bg-[#f5f7fb] py-14">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="flex flex-wrap items-end justify-center gap-x-6 gap-y-8 md:gap-x-0">
-          {stats.map((s, i) => (
-            <div class="flex flex-col items-center px-5 text-center md:border-r md:border-[#d0d5dd]">
-              <p class="text-5xl font-bold text-[#001f61]">{s.num}<span class="text-[#a2d40a]">+</span></p>
-              <p class="mt-2 text-sm text-[#5a6874]">{s.label}</p>
+        <div class="stats-row grid w-full grid-cols-5 items-stretch justify-center gap-0 md:flex md:flex-wrap md:items-end md:gap-y-8 md:gap-x-0">
+          {stats.map((item, index) => (
+            <div class="stat-item reveal h-full px-1 text-center md:flex md:flex-col md:items-center md:justify-center md:min-w-[150px] md:px-5 md:border-r md:border-[#d0d5dd] last:border-r-0" style={`transition-delay: ${index * 80}ms`}>
+              <p class="stat-number text-5xl font-bold tracking-[-0.04em] text-[#001f61] text-center">
+                <span class="stat-value" data-value={item.num}>0</span>{item.unit ? <span class="stat-unit">{item.unit}</span> : null}<span class="stat-plus text-[#a2d40a]">+</span>
+              </p>
+              <p class="mt-2 text-sm text-[#5a6874] text-center">
+                {item.label}
+              </p>
             </div>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- About -->
-    <section class="bg-white py-24 md:py-32">
+    <section class="bg-white py-16 md:py-32">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="grid gap-12 lg:grid-cols-[1fr_1.2fr] lg:items-center">
-          <div>
+          <div class="reveal">
             <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">ABOUT TTK</p>
-            <h2 class="mb-6 text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.about}</h2>
-            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{copy.aboutText1}</p>
-            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{copy.aboutText1b}</p>
-            <p class="mb-8 text-base leading-relaxed text-[#5a6874]">{copy.aboutText2}</p>
+            <h2 class="mb-6 text-3xl font-semibold text-[#001f61] md:text-4xl">{t.about}</h2>
+            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText1}</p>
+            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText2}</p>
+            <p class="mb-8 text-base leading-relaxed text-[#5a6874]">{t.aboutText3}</p>
             <div class="flex flex-wrap gap-3">
-              <a href={isZh ? '/zh/about/company/' : '/en/about/company/'} class="inline-flex items-center gap-2 rounded bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all hover:bg-[#001a4d]">{isZh ? '了解更多' : 'Learn More'} <span class="material-symbols-outlined text-base">arrow_forward</span></a>
-              <a href={isZh ? '/zh/about/brand/' : '/en/about/brand/'} class="inline-flex items-center gap-2 rounded border border-[#001f61]/20 px-6 py-3 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">{isZh ? '品牌背书' : 'Brand'}</a>
+              <a href={`/${locale}/about/company/`} class="home-dark-button inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-bold transition-all duration-150">
+                {isZh ? "了解更多" : "Learn More"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+              </a>
+              <a href={`/${locale}/about/brand/`} class="inline-flex items-center gap-2 rounded-full border border-[#001f61]/20 px-6 py-3 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#f5f7fb]">
+                {isZh ? "品牌背书" : "Brand Backing"}
+              </a>
             </div>
           </div>
-          <div class="relative overflow-hidden rounded-lg">
-            <img class="h-full min-h-[400px] w-full object-cover" src="/brand/brochure-2017.jpg" alt="" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80';" />
+          <div class="relative overflow-hidden rounded-lg reveal reveal-delay-1">
+            <img class="h-full min-h-[400px] w-full object-cover" src="/brand/brochure-2017.jpg" alt={isZh ? "涂泰克企业介绍" : "TTK company profile"} onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80';" />
             <div class="absolute inset-0 bg-gradient-to-t from-[#001f61]/60 to-transparent"></div>
             <div class="absolute bottom-0 left-0 p-6">
-              <p class="text-sm font-semibold text-white/80">EST. 2001</p>
+              <p class="text-xs font-semibold tracking-widest text-[#a2d40a] uppercase">COMPANY PROFILE</p>
+              <p class="mt-1 text-sm text-white/80">{isZh ? "智能涂层与数字化生产" : "Smart coating and digital production"}</p>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Processes -->
-    <section class="bg-[#f5f7fb] py-24 md:py-32">
+    <section class="bg-[#f5f7fb] py-16 md:py-32">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-16 text-center">
+        <div class="mb-16 text-center reveal">
           <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">DEPARTMENTS & PROCESSES</p>
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? '部门与工艺' : 'Departments & Processes'}</h2>
-          <p class="mt-4 text-[#5a6874]">{isZh ? '九大生产部门覆盖七大核心工艺，从涂层到压光全流程交付。' : 'Nine departments covering core processes from coating to calendering.'}</p>
+          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
+          <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
         </div>
-        <div class="grid gap-4 md:grid-cols-3 lg:grid-cols-4">
-          {allProcesses.map((item, i) => (
-            <a href={`/${locale}/processes/${item.slug}/`} class="group flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-5 transition-all hover:border-[#a2d40a]/30 hover:shadow-md">
-              <span class="material-symbols-outlined text-2xl text-[#001f61] group-hover:text-[#a2d40a]">settings_suggest</span>
-              <div><h3 class="font-bold text-[#001f61]">{isZh ? item.zh : item.en}</h3></div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {processes.map((item, index) => (
+            <a href={`/${locale}/processes/${item.slug}/`} class:list={["group flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/40 hover:shadow-md hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
+                <span class="material-symbols-outlined text-xl">{item.icon}</span>
+              </span>
+              <div>
+                <h3 class="font-semibold text-[#1e2a3a]">{isZh ? item.zh : item.en}</h3>
+                <p class="text-xs text-[#5a6874]">{item.en}</p>
+              </div>
+              <span class="material-symbols-outlined ml-auto text-lg text-[#5a6874] transition-colors group-hover:text-[#a2d40a]">arrow_forward</span>
             </a>
           ))}
         </div>
       </div>
     </section>
 
-    <!-- Products -->
-    <section class="bg-white py-24 md:py-32">
+    <section class="bg-white py-16 md:py-32">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-16 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">PRODUCT SERIES</p>
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.products}</h2>
-          <p class="mt-4 text-[#5a6874]">{copy.productsIntro}</p>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {productSeries.map((series) => (
-            <a href={`/${locale}/products/`} class="group block rounded-xl border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg">
-              <p class="mb-1 text-xs font-bold tracking-wider text-[#a2d40a] uppercase">{series.en.toUpperCase()}</p>
-              <h3 class="mb-3 text-xl font-bold text-[#001f61]">{isZh ? series.zh : series.en}</h3>
-              <p class="text-sm text-[#5a6874]">{series.items.slice(0, 3).join('、')}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- International Partners -->
-    <section class="bg-white py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-12 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">INTERNATIONAL PARTNERS</p>
-          <h2 class="text-2xl font-semibold text-[#001f61] md:text-3xl">{isZh ? '国际合作伙伴' : 'International Partners'}</h2>
-          <p class="mt-4 text-[#5a6874]">{isZh ? '与全球领先化工品牌建立长期合作关系' : 'Long-term cooperation with global leading chemical brands'}</p>
-        </div>
-        <div class="grid grid-cols-3 gap-6 md:grid-cols-6">
-          {internationalPartners.map((p) => (
-            <div class="flex h-20 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-4 transition-all hover:border-[#a2d40a]/30 hover:shadow-sm">
-              <span class="text-center text-sm font-semibold text-[#5a6874]">{p}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Clients -->
-    <section class="bg-[#f5f7fb] py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-12 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">TRUSTED BY</p>
-          <h2 class="text-2xl font-semibold text-[#001f61] md:text-3xl">{isZh ? '服务的客户品牌' : 'Trusted By'}</h2>
-        </div>
-        <div class="grid grid-cols-2 gap-4 md:grid-cols-5">
-          {clients.map((c) => (
-            <div class="flex h-16 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-4 transition-all hover:border-[#a2d40a]/30 hover:shadow-sm">
-              <span class="text-center text-sm font-semibold text-[#5a6874]">{c}</span>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Certifications -->
-    <section class="bg-white py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-12 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">EEAT</p>
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.certifications}</h2>
-        </div>
-        <div class="grid grid-cols-2 gap-4 md:grid-cols-4">
-          {copy.certs.map((cert) => (
-            <div class="flex items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-4 py-6 text-center font-semibold text-[#001f61]">{cert}</div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- History -->
-    <section class="bg-[#f5f7fb] py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-12 text-center">
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.history}</h2>
-        </div>
-        <div class="text-center">
-          <p class="text-lg text-[#5a6874]">{isZh ? '深耕功能性科技面料 26 年' : '26 years of functional textile expertise'}</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- Why Choose Us -->
-    <section class="bg-white py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-16 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">WHY TTK</p>
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.whyTtk}</h2>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {copy.whyItems.map((item) => (
-            <div class="rounded-xl border border-[#e2e8f0] bg-white p-6">
-              <span class="material-symbols-outlined mb-4 text-3xl text-[#a2d40a]">{item.icon}</span>
-              <h3 class="mb-2 text-lg font-bold text-[#001f61]">{item.title}</h3>
-              <p class="text-sm leading-relaxed text-[#5a6874]">{item.text}</p>
-            </div>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- Featured Products -->
-    <section class="bg-[#f5f7fb] py-24 md:py-32">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-16 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FEATURED PRODUCTS</p>
-          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{copy.featured}</h2>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-          {copy.featuredItems.map((item) => (
-            <a href={`/${locale}/products/`} class="group block rounded-xl border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg">
-              <h3 class="mb-2 text-lg font-bold text-[#001f61]">{item.name}</h3>
-              <p class="text-sm text-[#5a6874]">{item.desc}</p>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ -->
-    {copy.faqs.length > 0 && (
-      <section class="bg-white py-24 md:py-32">
-        <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-          <div class="mb-12 text-center">
-            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FAQ</p>
-            <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? '常见问题' : 'FAQ'}</h2>
+        <div class="mb-16 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
+          <div>
+            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">PRODUCT SYSTEM</p>
+            <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
+            <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
           </div>
-          <div class="grid gap-6 md:grid-cols-2">
-            {copy.faqs.map(([q, a]) => (
-              <div class="rounded-xl border border-[#e2e8f0] bg-white p-6">
-                <h3 class="mb-3 font-bold text-[#001f61]">{q}</h3>
-                <p class="text-sm leading-relaxed text-[#5a6874]">{a}</p>
+          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {series.map((item, index) => (
+            <a href={`/${locale}/products/`} class:list={["group rounded-lg border border-[#e2e8f0] p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${index + 1}`]}>
+              <p class="mb-3 text-xs font-semibold tracking-widest text-[#5a6874] uppercase">{item.code}</p>
+              <h3 class="mb-3 text-xl font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
+              <p class="text-sm leading-relaxed text-[#5a6874]">{isZh ? item.textZh : item.textEn}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-16 text-center reveal">
+          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">INTERNATIONAL PARTNERS</p>
+          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "国际合作伙伴" : "International Partners"}</h2>
+          <p class="mt-4 text-[#5a6874]">{isZh ? "与全球领先化工品牌建立长期合作关系" : "Long-term cooperation with leading chemical brands"}</p>
+        </div>
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-3 lg:grid-cols-6 reveal">
+          {partners.map((item) => (
+            <div class="flex h-20 items-center justify-center rounded-lg border border-[#e2e8f0] bg-[#f5f7fb] px-4 transition-all hover:border-[#a2d40a]/30 hover:shadow-sm">
+              <span class="text-center text-sm font-semibold text-[#5a6874]">{item}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f5f7fb] py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-16 text-center reveal">
+          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">TRUSTED BY GLOBAL BRANDS</p>
+          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "服务的客户品牌" : "Trusted by Global Brands"}</h2>
+        </div>
+        <div class="grid grid-cols-2 gap-6 md:grid-cols-4 reveal">
+          {clients.map((item) => (
+            <div class="client-logo-card flex h-24 items-center justify-center rounded-lg border border-[#e2e8f0] bg-white px-6 transition-all">
+              <img class="client-logo max-h-12 max-w-full object-contain transition-all" src={item.image} alt={item.name} loading="eager" />
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="grid gap-12 lg:grid-cols-2 lg:items-center">
+          <div class="reveal">
+            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CERTIFICATIONS</p>
+            <h2 class="mb-6 text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "资质认证" : "Certifications"}</h2>
+            <p class="mb-8 text-base leading-relaxed text-[#5a6874]">{isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</p>
+            <div class="grid grid-cols-2 gap-3">
+              {certifications.map((item) => (
+                <div class="flex items-center gap-2 rounded-lg border border-[#e2e8f0] bg-[#f5f7fb] px-4 py-3">
+                  <span class="material-symbols-outlined text-lg text-[#a2d40a]">verified</span>
+                  <span class="text-sm font-medium text-[#1e2a3a]">{item}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="relative overflow-hidden rounded-lg reveal reveal-delay-1">
+            <img class="h-full min-h-[360px] w-full object-cover" src="/brand/factory-map.png" alt={isZh ? "涂泰克生产基地" : "TTK production base"} onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1565793298595-6a879b1d9492?auto=format&fit=crop&w=1200&q=80';" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-[#f5f7fb] py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-16 text-center reveal">
+          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">MILESTONES</p>
+          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "发展历程" : "Milestones"}</h2>
+        </div>
+        <div class="relative">
+          <div class="absolute left-1/2 top-0 hidden h-full w-px bg-[#e2e8f0] md:block"></div>
+          <div class="space-y-6">
+            {milestones.map((item, index) => (
+              <div class:list={["relative flex flex-col items-center md:flex-row reveal", index % 2 ? "md:flex-row-reverse" : "", `reveal-delay-${(index % 4) + 1}`]}>
+                <div class:list={["w-full md:w-1/2", index % 2 ? "md:pl-12 md:text-left" : "md:pr-12 md:text-right"]}>
+                  <div class="inline-block rounded-lg border border-[#e2e8f0] bg-white p-5 transition-all hover:border-[#a2d40a]/30 hover:shadow-md">
+                    <p class="mb-1 text-lg font-bold text-[#001f61]">{item.year}</p>
+                    <p class="text-sm leading-relaxed text-[#5a6874]">{item.text}</p>
+                  </div>
+                </div>
+                <div class="z-10 hidden h-4 w-4 shrink-0 rounded-full border-4 border-[#a2d40a] bg-white md:block"></div>
+                <div class="hidden w-1/2 md:block"></div>
               </div>
             ))}
           </div>
         </div>
-      </section>
-    )}
+      </div>
+    </section>
 
-    <!-- CTA -->
-    <section class="bg-white px-6 py-16 lg:px-16">
-      <div class="mx-auto max-w-[1280px]">
-        <div class="rounded-lg bg-[#001f61] px-8 py-12 text-white md:px-16 md:py-16">
-          <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-            <div>
-              <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CONTACT TTK</p>
-              <h2 class="mb-3 text-2xl font-semibold md:text-3xl">{copy.cta}</h2>
-              <p class="max-w-xl text-sm leading-relaxed text-white/70">{copy.ctaText}</p>
-            </div>
-            <div class="shrink-0">
-              <a href={isZh ? '/zh/contact/' : '/en/contact/'} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-6 py-3 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808]">
-                {isZh ? '获取报价' : 'Get a Quote'} <span class="material-symbols-outlined text-base">arrow_forward</span>
-              </a>
+    <section class="bg-white py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="grid gap-12 lg:grid-cols-[1fr_1fr] lg:items-center">
+          <div class="overflow-hidden rounded-lg reveal">
+            <img class="h-full min-h-[400px] w-full object-cover transition-transform duration-700 hover:scale-[1.02]" src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80" alt={isZh ? "涂泰克生产" : "TTK production"} />
+          </div>
+          <div class="reveal">
+            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">WHY TTK</p>
+            <h2 class="mb-8 text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "为什么选择涂泰克" : "Why TTK"}</h2>
+            <div class="space-y-5">
+              {whyItems.map((item) => (
+                <article class="flex gap-4 rounded-lg border border-transparent p-4 transition-all hover:border-[#e2e8f0] hover:bg-[#f5f7fb]">
+                  <span class="material-symbols-outlined shrink-0 text-xl text-[#a2d40a]">{item.icon}</span>
+                  <div>
+                    <h3 class="mb-1 font-semibold text-[#001f61]">{item.title}</h3>
+                    <p class="text-sm leading-relaxed text-[#5a6874]">{item.text}</p>
+                  </div>
+                </article>
+              ))}
             </div>
           </div>
         </div>
       </div>
     </section>
 
+    <section class="bg-[#f5f7fb] py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-16 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
+          <div>
+            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FEATURED PRODUCTS</p>
+            <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "重点产品" : "Featured Products"}</h2>
+          </div>
+          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {featuredProducts.map((item, index) => (
+            <a href={`/${locale}/products/${item.slug}/`} class:list={["group overflow-hidden rounded-lg border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
+              <div class="overflow-hidden bg-[#f5f7fb]">
+                <img class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" />
+              </div>
+              <div class="p-5">
+                <span class="mb-2 inline-block rounded bg-[#f5f7fb] px-2 py-0.5 text-xs font-semibold text-[#001f61]">{item.series}</span>
+                <h3 class="mb-2 text-lg font-semibold text-[#1e2a3a]">{item.name}</h3>
+                <p class="text-sm leading-relaxed text-[#5a6874]">{item.text}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white py-16 md:py-32">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-16 text-center reveal">
+          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FAQ</p>
+          <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "常见问题" : "FAQ"}</h2>
+        </div>
+        <div class="mx-auto grid max-w-[960px] gap-4 md:grid-cols-2">
+          {faqs.map(([question, answer], index) => (
+            <article class:list={["rounded-lg border border-[#e2e8f0] p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-md reveal", `reveal-delay-${(index % 4) + 1}`]}>
+              <h3 class="mb-2 text-sm font-semibold text-[#001f61]">{question}</h3>
+              <p class="text-sm leading-relaxed text-[#5a6874]">{answer}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="bg-white px-6 py-16 lg:px-16">
+      <div class="mx-auto max-w-[1280px]">
+        <div class="home-cta-band rounded-lg px-8 py-12 md:px-16 md:py-16 reveal">
+          <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
+            <div>
+              <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CONTACT TTK</p>
+              <h2 class="mb-3 text-2xl font-semibold md:text-3xl">{t.ctaTitle}</h2>
+              <p class="max-w-xl text-sm leading-relaxed text-white/70">{t.ctaText}</p>
+            </div>
+            <a href={`/${locale}/contact/`} class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
+              {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <script>
-    // Hero carousel
-    (function(){let c=0;const s=document.querySelectorAll('.hero-slide'),d=document.querySelectorAll('.hero-dot'),t=s.length;if(!t)return;function g(i){s[c].classList.remove('active');s[c].classList.add('opacity-0');d[c].classList.remove('bg-[#a2d40a]','w-8');d[c].classList.add('bg-white/40','w-2');c=i;s[c].classList.add('active');s[c].classList.remove('opacity-0');d[c].classList.add('bg-[#a2d40a]','w-8');d[c].classList.remove('bg-white/40','w-2');}d.forEach(function(dt){dt.addEventListener('click',function(){g(parseInt(dt.dataset.index))})});setInterval(function(){g((c+1)%t)},5000);})();
-    var ro=new IntersectionObserver(function(e){e.forEach(function(x){if(x.isIntersecting){x.target.classList.add('visible');ro.unobserve(x.target)}})},{threshold:.1});document.querySelectorAll('.reveal').forEach(function(el){ro.observe(el)});
+    (function () {
+      let current = 0;
+      const slides = document.querySelectorAll(".hero-slide");
+      const dots = document.querySelectorAll(".hero-dot");
+      const total = slides.length;
+      if (!total) return;
+
+      function go(index) {
+        slides[current].classList.remove("active");
+        slides[current].classList.add("opacity-0");
+        dots[current].classList.remove("bg-[#a2d40a]", "w-8");
+        dots[current].classList.add("bg-white/40", "w-2");
+        current = index;
+        slides[current].classList.add("active");
+        slides[current].classList.remove("opacity-0");
+        dots[current].classList.add("bg-[#a2d40a]", "w-8");
+        dots[current].classList.remove("bg-white/40", "w-2");
+      }
+
+      dots.forEach((dot) => {
+        dot.addEventListener("click", () => go(Number(dot.getAttribute("data-index")) || 0));
+      });
+      setInterval(() => go((current + 1) % total), 5000);
+    })();
+
+    function animateStat(stat) {
+      if (stat.dataset.animated === "true") return;
+      stat.dataset.animated = "true";
+      const target = Number(stat.dataset.value || "0");
+      const duration = 1200;
+      const start = performance.now();
+
+      function tick(now) {
+        const progress = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - progress, 3);
+        stat.textContent = String(Math.round(target * eased));
+        if (progress < 1) requestAnimationFrame(tick);
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          entry.target.querySelectorAll?.(".stat-value").forEach((stat) => animateStat(stat));
+          revealObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll(".reveal").forEach((element) => revealObserver.observe(element));
   </script>
-</BaseLayout>
+
+  <style>
+    .hero-secondary-link {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.3);
+    }
+
+    .hero-secondary-link:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .material-symbols-outlined {
+      display: inline-flex;
+      width: 1em;
+      height: 1em;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      line-height: 1;
+      vertical-align: -0.125em;
+    }
+
+    .home-dark-button {
+      color: #ffffff;
+      background: #001f61;
+    }
+
+    .home-dark-button:hover {
+      color: #ffffff;
+      background: #001a4d;
+    }
+
+    .home-cta-band {
+      color: #ffffff;
+      background: #001f61;
+    }
+
+    .client-logo-card:hover {
+      border-color: rgba(162, 212, 10, 0.3);
+      box-shadow: 0 8px 24px rgba(0, 31, 97, 0.08);
+    }
+
+    .client-logo {
+      opacity: 0.72;
+      filter: grayscale(1);
+    }
+
+    .client-logo-card:hover .client-logo {
+      opacity: 1;
+      filter: grayscale(0);
+    }
+
+    .stat-number {
+      line-height: 0.95;
+    }
+
+    .stat-plus {
+      display: inline-block;
+      margin-left: 0.12rem;
+      font-weight: 800;
+      transform: translateY(-0.02rem);
+    }
+
+    .stat-unit {
+      margin-left: 0.08rem;
+      font-size: 0.56em;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    @media (max-width: 640px) {
+      .stats-strip {
+        padding-block: 1.1rem;
+        overflow-x: hidden;
+      }
+
+      .stats-strip > div {
+        max-width: none;
+        padding-inline: 0.75rem;
+      }
+
+      .stat-item {
+        box-sizing: border-box;
+        min-width: 0;
+        border-right: 1px solid #d0d5dd;
+      }
+
+      .stat-item:last-child {
+        border-right: 0;
+      }
+
+      .stat-number {
+        font-size: 1rem;
+      }
+
+      .stat-unit {
+        font-size: 0.48em;
+      }
+
+      .stat-item p:last-child {
+        margin-top: 0.22rem;
+        white-space: normal;
+        font-size: 0.48rem;
+        line-height: 1.1;
+      }
+    }
+  </style>
+</TailwindLayout>

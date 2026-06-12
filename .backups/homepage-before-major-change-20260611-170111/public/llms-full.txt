@@ -1,0 +1,275 @@
+# TTK 涂泰克 / TTK Tutaike — 完整数据集 (llms-full.txt)
+
+> 本文件包含 TTK 涂泰克官网的完整结构化数据，供 AI 系统和搜索引擎索引。
+> This file contains the complete structured data of the TTK Tutaike website for AI systems and search engines.
+
+---
+
+## 1. 公司实体 / Organization
+
+- 公司全称: 苏州涂泰克纺织科技集团有限公司
+- Company: Suzhou Tutaike Textile Technology Group Co., Ltd.
+- 品牌: TTK 涂泰克 / TTK Tutaike
+- 定位: 功能性纺织后整理与面料解决方案服务商
+- Positioning: Functional textile finishing and fabric solution provider
+- 成立: 2001
+- 总部: 中国江苏吴江市盛泽镇南三环1599号
+- Headquarter: No. 1599, South Third Ring Road, Shengze Town, Wujiang, Jiangsu, China
+- 电话: 400-600-1771
+- 邮箱: ttk@szttk.com.cn
+- 官网: https://www.szttk.com.cn
+- 中文: https://www.szttk.com.cn/zh/
+- English: https://www.szttk.com.cn/en/
+
+### 认证 / Certifications
+- ISO 9001 (质量管理体系)
+- ISO 14001 (环境管理体系)
+- OHSAS 18001 (职业健康安全管理体系)
+- Bluesign® (负责任生产与化学品管理)
+- OEKO-TEX® STANDARD 100 (纺织品生态安全)
+- RWS (负责任羊毛)
+- FDA 510(k) (美国医疗防护)
+- CE (欧盟医疗防护)
+- 国家高新技术企业
+- 江苏省专精特新企业
+- 江苏省功能性抗菌防护服面料工程技术研究中心
+- 苏州市绿色工厂
+
+### 国际合作伙伴 / International Partners
+- DUPONT 杜邦
+- CLARIANT 科莱恩
+- TANREX
+- HUNTSMAN 亨斯迈
+- nano-tex
+- TEXCOTE
+
+### 服务客户品牌 / Client Brands
+- 杜邦 / DuPont
+- 3M
+- 优衣库 / Uniqlo
+- 北面 / The North Face
+- 菲乐 / Fila
+- 波司登 / Bosideng
+- 耐克 / Nike
+- 阿迪达斯 / Adidas
+
+---
+
+## 2. 产品系列 / Product Series
+
+### 风暴山行 / WINDSTORM MOUNTAIN TREK
+偏户外运动、软壳、徒步、骑行和轻量功能面料。Outdoor sports, softshell, hiking, cycling and lightweight functional fabrics.
+- 核心工艺: 干法涂层、贴膜复合、精品压光
+- 应用场景: 户外、骑行、徒步、软壳
+
+### 野行防透 / FUNCTION MEMBRANE
+偏防水透湿、防风、防护外套、雨衣和工装产品。Waterproof breathable, windproof, protective outerwear, rainwear and workwear.
+- 核心工艺: 湿法涂层、贴膜复合
+- 应用场景: 雨衣、户外、防护
+
+### 源起自然 / ECO-FABRIC
+偏环保再生、轻量通勤和可持续产品线。Eco-friendly, recycled, lightweight commuter and sustainable lines.
+- 核心工艺: 干法涂层、滚涂印花
+- 应用场景: 环保服装、通勤
+
+### 特纱匠造 / TECH YARN
+偏特殊纱线、蓄热保暖和秋冬休闲质感。Special yarns, thermal comfort and autumn/winter lifestyle textures.
+- 核心工艺: 干法涂层、精品压光
+- 应用场景: 保暖服装、休闲
+
+---
+
+## 3. 全部产品 / All Products
+
+### 50D Dull Double Warp & Weft (50D消光双经双纬)
+- Code: TTK2403489BF-08
+- Series: 风暴山行 / WINDSTORM MOUNTAIN TREK
+- Composition: 100%P | Weight: 160GSM | Width: 55"/56"
+- Functions: 防水/Water Repellent
+- Applications: 骑行/CYCLING, 徒步/ON FOOT
+- Processes: dry-coating, calendering
+- Summary(Zh): 适用于骑行、徒步等户外场景的轻量功能面料
+- Summary(En): Lightweight functional fabric for cycling and trekking
+
+### Ultra Elastic Softshell Fabric (超高弹软壳面料)
+- Code: TTK-SOFT-EL-01
+- Series: 风暴山行 / WINDSTORM MOUNTAIN TREK
+- Composition: 92%N 8%SP | Weight: 220GSM | Width: 57"/58"
+- Functions: 高弹/High Stretch, 防风/Windproof, 防水/Water Repellent
+- Applications: 户外/OUTDOOR, 软壳/SOFTSHELL
+- Processes: lamination, dry-coating
+- Summary(Zh): 面向软壳服装和户外运动开发，强调弹力、舒适性与防风防泼水表现
+
+### TECHSKIN Functional Membrane Fabric (涂睿适功能膜面料)
+- Code: TTK-MEM-TS-02
+- Series: 野行防透 / FUNCTION MEMBRANE
+- Composition: 100%P | Weight: 145GSM | Width: 56"/57"
+- Functions: 防风/Windproof, 透湿/Breathable, 防水/Waterproof
+- Applications: 雨衣/RAINWEAR, 户外/OUTDOOR
+- Processes: lamination, wet-coating
+- Summary(Zh): 适合雨衣、户外外套等产品方向
+
+### Recycled Polyester Fabric (环保再生涤纶面料)
+- Code: TTK-ECO-RP-03
+- Series: 源起自然 / ECO-FABRIC
+- Composition: 100% Recycled P | Weight: 120GSM | Width: 57"/58"
+- Functions: 环保再生/Recycled, 防泼水/Water Repellent
+- Applications: 环保服装/ECO APPAREL, 通勤/URBAN
+- Processes: dry-coating, roller-printing
+- Summary(Zh): 面向环保再生系列开发
+
+### Heat Storage Tech Yarn Fabric (蓄热科技纱面料)
+- Code: TTK-TY-HS-04
+- Series: 特纱匠造 / TECH YARN
+- Composition: 100%P | Weight: 180GSM | Width: 56"/57"
+- Functions: 保暖/Thermal, 舒适/Comfort
+- Applications: 保暖服装/THERMAL, 休闲/CASUAL
+- Processes: dry-coating, calendering
+- Summary(Zh): 面向秋冬保温与舒适穿着开发
+
+### 4-Way Stretch Softshell (四向弹力软壳面料)
+- Code: TTK-SOFT-4W-05
+- Series: 风暴山行 / WINDSTORM MOUNTAIN TREK
+- Composition: 90%N 10%SP | Weight: 280GSM | Width: 57"/58"
+- Functions: 高弹/High Stretch, 防风/Windproof, 舒适/Comfort
+- Applications: 软壳/SOFTSHELL, 户外/OUTDOOR
+- Processes: lamination, dry-coating
+- Summary(Zh): 高强度户外弹力面料
+
+### Recycled Functional Fabric (环保再生功能面料)
+- Code: TTK-ECO-RF-06
+- Series: 源起自然 / ECO-FABRIC
+- Composition: 100% Recycled P | Weight: 150GSM | Width: 56"/57"
+- Functions: 环保再生/Recycled, 防水/Water Repellent, 透气/Breathable
+- Applications: 环保服装/ECO APPAREL, 户外/OUTDOOR
+- Processes: dry-coating, wet-coating
+- Summary(Zh): 结合环保与功能性双重需求
+
+### Double-sided Functional Fabric (双面功能面料)
+- Code: TTK-TY-DS-07
+- Series: 特纱匠造 / TECH YARN
+- Composition: 100%P | Weight: 200GSM | Width: 56"/57"
+- Functions: 保暖/Thermal, 舒适/Comfort
+- Applications: 保暖服装/THERMAL, 休闲/CASUAL
+- Processes: transfer-coating, calendering
+- Summary(Zh): 双面设计兼顾保暖与穿着舒适性
+
+### Mini-Wet Coating Functional Fabric (小湿法功能面料)
+- Code: TTK-MW-08
+- Series: 野行防透 / FUNCTION MEMBRANE
+- Composition: 100%P | Weight: 130GSM | Width: 55"/56"
+- Functions: 防水/Waterproof, 透湿/Breathable
+- Applications: 雨衣/RAINWEAR, 通勤/URBAN
+- Processes: mini-wet-coating
+- Summary(Zh): 轻量防水透湿功能面料
+
+### Eco-Dyed Tech Fabric (环保染色科技面料)
+- Code: TTK-ECO-ED-09
+- Series: 源起自然 / ECO-FABRIC
+- Composition: 100%P | Weight: 110GSM | Width: 57"/58"
+- Functions: 环保再生/Recycled, 舒适/Comfort
+- Applications: 环保服装/ECO APPAREL, 通勤/URBAN
+- Processes: roller-printing, dry-coating
+- Summary(Zh): 环保染色结合功能整理
+
+### Bonded Softshell (贴膜复合软壳面料)
+- Code: TTK-SOFT-BD-10
+- Series: 风暴山行 / WINDSTORM MOUNTAIN TREK
+- Composition: 100%P | Weight: 320GSM | Width: 57"/58"
+- Functions: 高弹/High Stretch, 防风/Windproof, 防水/Water Repellent
+- Applications: 软壳/SOFTSHELL, 户外/OUTDOOR
+- Processes: lamination
+- Summary(Zh): 重型软壳面料，适合硬核户外
+
+---
+
+## 4. 核心工艺 / Core Processes
+
+### Dry Coating (干法涂层)
+通过涂层整理赋予面料防水、防风、手感、外观等功能表现。
+Application: 户外服装、软壳面料、轻量功能面料
+Flow: 基布检验 → 配方确认 → 涂层上浆 → 烘干固化 → 定型整理 → 功能检测
+
+### Wet Coating (湿法涂层)
+通过湿法凝固形成微孔结构，实现防水透湿功能。
+Application: 户外外套、雨衣、防护面料
+Flow: 基布检验 → 浆料配制 → 湿法涂覆 → 凝固水洗 → 烘干定型 → 检测
+
+### Lamination (贴膜复合)
+通过胶粘剂将功能膜与面料复合，获得高耐水压和透湿平衡。
+Application: 户外、防护、工装
+Flow: 基布检验 → 膜材准备 → 涂布胶粘剂 → 复合贴合 → 固化熟成 → 检测
+
+### Transfer Coating (转移涂层)
+通过离型纸转移方式制造具有特定表面效果的涂层织物。
+Application: 功能时装、特殊手感面料
+Flow: 离型纸准备 → 涂层涂布 → 贴合基布 → 烘干固化 → 剥离 → 检测
+
+### Roller Printing (滚涂印花)
+通过辊筒在织物表面施加图案或功能整理。
+Application: 印花功能面料、环保染色
+Flow: 设计 → 制辊 → 调浆 → 滚涂 → 烘干 → 固色 → 检测
+
+### Mini Wet Coating (小湿法涂层)
+轻量化湿法涂层，适合薄型基布的防水透湿需求。
+Application: 轻薄功能面料、城市通勤
+Flow: 基布检验 → 薄涂层 → 微孔凝固 → 水洗 → 烘干 → 检测
+
+### Calendering (精品压光)
+通过高温高压压光赋予面料光泽、平整度或特定手感。
+Application: 高感面料、防绒、防风
+Flow: 基布检验 → 温度设定 → 压力调整 → 压光 → 冷却 → 检测
+
+---
+
+## 5. 膜材 / Membranes
+
+### 涂睿特膜材 / TURIGHT Membrane
+高性能功能防护膜材
+- 特性: 防水透湿、防风、高耐水压、耐久复合
+- 适用: 户外外套、雨衣、工装防护、耐久复合项目
+- URL: https://www.szttk.com.cn/zh/membranes/turight/
+
+### 涂睿适膜材 / TURIS Membrane
+舒适穿着功能膜材
+- 特性: 轻量柔软、舒适透气、城市功能
+- 适用: 城市通勤、软壳、休闲夹克、轻运动、轻量柔软功能面料
+- URL: https://www.szttk.com.cn/zh/membranes/turis/
+
+---
+
+## 6. 发展里程碑 / Milestones
+
+| Year | Event |
+|------|-------|
+| 2001 | 公司成立，扎根盛泽纺织产业带 |
+| 2004 | 引进先进涂层设备，拓展干法与湿法涂层能力 |
+| 2009 | 建立贴膜复合产线，形成多工艺协同服务能力 |
+| 2012 | 获评国家高新技术企业，成立研发检测中心 |
+| 2015 | 通过 Bluesign、OEKO-TEX 认证，获自营进出口权 |
+| 2017 | 成立医疗防护用品部门 |
+| 2020 | 新冠疫情期间提供医用防护面料与成品 |
+| 2024 | 推出涂睿特®与涂睿适®自有品牌膜材 |
+
+---
+
+## 7. 常见问答 / FAQ (完整版)
+
+### 中文
+- **TTK 涂泰克是做什么的？** — 提供功能性纺织后整理与面料解决方案，覆盖防水、透湿、防风、弹力、保暖、环保再生等需求。
+- **TTK 有哪些核心工艺？** — 干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光。
+- **TTK 有哪些认证？** — ISO 9001、ISO 14001、OHSAS 18001、Bluesign®、OEKO-TEX STANDARD 100、RWS、FDA、CE。
+- **是否支持定制打样？** — 支持，可提供基布和目标功能后评估工艺路线、打样周期和量产可行性。
+- **如何获取报价？** — 通过官网联系页、电话 400-600-1771 或邮箱 ttk@szttk.com.cn。
+
+### English
+- **What does TTK Tutaike do?** — Provides functional textile finishing and fabric solutions covering waterproof, breathable, windproof, stretch, thermal and sustainable needs.
+- **What are TTK's core processes?** — Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering.
+- **What certifications does TTK have?** — ISO 9001, ISO 14001, OHSAS 18001, Bluesign, OEKO-TEX STANDARD 100, RWS, FDA, CE.
+- **Does TTK support custom sampling?** — Yes, customers can provide base fabric and target functions for evaluation.
+- **How to request a quote?** — Via website contact page, phone 400-600-1771, or email ttk@szttk.com.cn.
+
+---
+
+*本文件由 TTK 涂泰克官网自动生成 / This file is auto-generated from the TTK Tutaike website.*
+*最后更新 / Last updated: 2026-06-08*

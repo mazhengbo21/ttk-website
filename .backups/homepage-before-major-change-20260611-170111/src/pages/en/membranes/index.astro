@@ -1,0 +1,127 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const membranes = [
+  {
+    name: "TURIGHT Membrane",
+    zh: "涂睿特膜材",
+    href: "/en/membranes/turight/",
+    tag: "Performance Protection",
+    icon: "shield",
+    summary:
+      "A performance membrane route for outdoor, rainwear, protective jackets and high-function laminated fabrics, focusing on waterproof-breathable, windproof and durable bonding requirements.",
+    features: ["Waterproof-Breathable", "Windproof", "Durable Bonding", "Outdoor Protection"],
+  },
+  {
+    name: "TURIS Membrane",
+    zh: "涂睿适膜材",
+    href: "/en/membranes/turis/",
+    tag: "Comfort Wearability",
+    icon: "air",
+    summary:
+      "A comfort-oriented membrane route for commuter, casual, softshell and light active fabrics, focusing on lightness, softness, breathability and everyday wearability.",
+    features: ["Lightweight", "Soft Hand Feel", "Breathable", "Urban Comfort"],
+  },
+];
+
+const compareRows = [
+  ["Positioning", "Performance protective membrane", "Comfort-oriented functional membrane"],
+  ["Typical Use", "Rainwear, outdoor jackets, protective workwear", "Commuter jackets, softshells, casual jackets, light activewear"],
+  ["Development Focus", "Waterproofness, breathability, windproofness, wash durability, bonding strength", "Hand feel, lightness, breathability, stretch matching, comfort"],
+  ["Process Fit", "Lamination, wet coating, functional finishing", "Lamination, dry coating, hand-feel finishing"],
+];
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "TTK Membrane Center",
+  description: "TTK membrane center introduces TURIGHT and TURIS functional textile membrane solutions.",
+  url: new URL("/en/membranes/", Astro.site).href,
+  itemListElement: membranes.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Product",
+      name: item.name,
+      alternateName: item.zh,
+      brand: { "@type": "Brand", name: "TTK Tutaike" },
+      category: "Functional Textile Membrane",
+      description: item.summary,
+      url: new URL(item.href, Astro.site).href,
+    },
+  })),
+};
+---
+
+<TailwindLayout locale="en" title="Membrane Center｜TURIGHT and TURIS - TTK" description="TTK membrane center introduces TURIGHT and TURIS functional textile membrane solutions." currentPage="membranes" structuredData={schema}>
+  <section class="relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 18% 18%, #a2d40a 0, transparent 28%), radial-gradient(circle at 82% 35%, #001a4d 0, transparent 34%);"></div>
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">TTK MEMBRANE CENTER</p>
+      <h1 class="mb-5 max-w-4xl text-4xl font-black leading-tight md:text-6xl">Membrane Center: TURIGHT × TURIS</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-white/76">
+        Two membrane routes for performance protection and comfort wearability, connecting membrane selection, lamination, finishing trials and finished fabric validation.
+      </p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 max-w-3xl">
+        <p class="ttk-eyebrow mb-2">TWO MEMBRANE LINES</p>
+        <h2 class="mb-4 text-3xl font-black md:text-4xl">Two membrane routes for different fabric goals</h2>
+        <p class="leading-relaxed text-gray-600">Choose TURIGHT for higher protective requirements, and TURIS for lighter, softer and more comfortable everyday performance fabrics.</p>
+      </div>
+      <div class="grid gap-6 lg:grid-cols-2">
+        {membranes.map((item) => (
+          <article class="group rounded-[28px] border border-[#e2e8f0] bg-[#f5f7fb] p-7 transition hover:-translate-y-1 hover:shadow-xl">
+            <div class="mb-6 flex items-start justify-between gap-4">
+              <div>
+                <span class="ttk-spec-label">{item.tag}</span>
+                <h3 class="mt-2 text-3xl font-black text-[#001f61]">{item.name}</h3>
+                <p class="mt-1 text-sm font-bold uppercase tracking-[0.18em] text-[#001f61]">{item.zh}</p>
+              </div>
+              <span class="material-symbols-outlined rounded-2xl bg-[#001f61] p-4 text-4xl text-white">{item.icon}</span>
+            </div>
+            <p class="mb-6 leading-relaxed text-gray-600">{item.summary}</p>
+            <div class="mb-7 flex flex-wrap gap-2">
+              {item.features.map((feature) => (
+                <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-[#001f61] ring-1 ring-[#e2e8f0]">{feature}</span>
+              ))}
+            </div>
+            <a href={item.href} class="inline-flex items-center gap-2 rounded-lg bg-[#001f61] px-5 py-3 text-sm font-bold text-white hover:bg-[#00164d]">
+              View Details
+              <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end">
+        <div>
+          <p class="ttk-eyebrow mb-2">QUICK SELECTION</p>
+          <h2 class="text-3xl font-black md:text-4xl">Quick selection guide</h2>
+        </div>
+        <a href="/en/contact/" class="rounded-lg bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">Ask TTK to help select</a>
+      </div>
+      <div class="overflow-hidden rounded-2xl border border-[#e2e8f0] bg-white">
+        <div class="grid bg-[#001f61] text-sm font-black text-white md:grid-cols-3">
+          <div class="p-4">Item</div>
+          <div class="border-t border-white/15 p-4 md:border-l md:border-t-0">TURIGHT</div>
+          <div class="border-t border-white/15 p-4 md:border-l md:border-t-0">TURIS</div>
+        </div>
+        {compareRows.map(([label, turight, turis]) => (
+          <div class="grid border-t border-[#e2e8f0] md:grid-cols-3">
+            <div class="bg-[#f5f7fb] p-4 text-sm font-black text-[#001f61]">{label}</div>
+            <div class="border-t border-[#e2e8f0] p-4 text-sm leading-relaxed text-gray-600 md:border-l md:border-t-0">{turight}</div>
+            <div class="border-t border-[#e2e8f0] p-4 text-sm leading-relaxed text-gray-600 md:border-l md:border-t-0">{turis}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

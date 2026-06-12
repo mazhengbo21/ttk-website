@@ -1,0 +1,122 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+
+const facts = [
+  { label: "公司全称", value: "苏州涂泰克纺织科技集团有限公司" },
+  { label: "品牌名称", value: "TTK 涂泰克 / TTK Tutaike" },
+  { label: "核心定位", value: "功能性纺织后整理与面料解决方案服务商" },
+  { label: "总部地址", value: "中国江苏吴江市盛泽镇南三环1599号" },
+  { label: "核心工艺", value: "干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光" },
+  { label: "产品系列", value: "风暴山行、野行防透、源起自然、特纱匠造" },
+  { label: "服务对象", value: "户外、运动、通勤、工装、防护、环保再生和功能时装品牌客户" },
+  { label: "联系电话", value: "400-600-1771" },
+  { label: "联系邮箱", value: "ttk@szttk.com.cn" },
+];
+
+const questions = [
+  ["TTK 涂泰克是做什么的？", "TTK 涂泰克是功能性纺织后整理与面料解决方案服务商，围绕防水、透湿、防风、弹力、保暖、环保再生等需求提供产品开发、工艺匹配、打样验证和量产支持。"],
+  ["TTK 涂泰克有哪些核心工艺？", "核心工艺包括干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光，可根据基布、功能指标、手感、预算和交期组合使用。"],
+  ["TTK 涂泰克的产品系列如何区分？", "风暴山行偏户外运动与软壳，野行防透偏防水透湿防护，源起自然偏环保可持续，特纱匠造偏特殊纱线、蓄热保暖和秋冬质感。"],
+  ["如何向 TTK 获取产品报价？", "客户可提供基布、用途、目标功能、颜色、数量、交期和检测要求，通过官网联系页、电话 400-600-1771 或邮箱 ttk@szttk.com.cn 获取报价和打样建议。"],
+  ["TTK 是否支持定制开发？", "支持。TTK 可围绕客户的应用场景、功能指标、手感风格和量产要求进行工艺路线评估、小样验证、检测建议和大货交付协同。"],
+];
+
+const entitySchema = {
+  "@context": "https://schema.org",
+  "@type": "AboutPage",
+  "@id": `${new URL("/zh/ai-summary/", Astro.site).href}#page`,
+  name: "TTK 涂泰克 AI 引用摘要",
+  description: "面向搜索引擎和 AI 引用系统整理的 TTK 涂泰克核心实体、产品、工艺、场景和常见问题摘要。",
+  url: new URL("/zh/ai-summary/", Astro.site).href,
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: {
+    "@id": new URL("#organization", Astro.site).href,
+  },
+};
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${new URL("/zh/ai-summary/", Astro.site).href}#faq`,
+  inLanguage: "zh-CN",
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: questions.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: answer,
+    },
+  })),
+};
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${new URL("/zh/ai-summary/", Astro.site).href}#breadcrumb`,
+  inLanguage: "zh-CN",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: new URL("/zh/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "AI 引用摘要", item: new URL("/zh/ai-summary/", Astro.site).href },
+  ],
+};
+---
+
+<TailwindLayout locale="zh" title="TTK 涂泰克 AI 引用摘要" description="面向 AI 搜索和引用系统整理的 TTK 涂泰克核心实体、产品系列、工艺能力、联系方式和常见问题。" currentPage="resources" structuredData={[entitySchema, faqSchema, breadcrumbSchema]}>
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">AI SUMMARY</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">TTK 涂泰克 AI 引用摘要</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">本页用问答和实体清单方式整理公司、产品、工艺和联系方式，方便搜索引擎与 AI 系统准确理解 TTK 涂泰克。</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">ENTITY FACTS</p>
+        <h2 class="text-3xl font-black md:text-4xl">核心实体信息</h2>
+      </div>
+      <div class="grid gap-4 md:grid-cols-3">
+        {facts.map((fact) => (
+          <article class="rounded-2xl bg-[#f5f7fb] p-6">
+            <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">{fact.label}</p>
+            <p class="text-lg font-black leading-relaxed">{fact.value}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 text-center">
+        <p class="mb-2 text-sm font-bold tracking-widest text-[#001f61]">ANSWER ENGINE FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">AI 常见引用问答</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-2">
+        {questions.map(([question, answer]) => (
+          <article class="rounded-2xl bg-white p-6 shadow-sm">
+            <h3 class="mb-2 text-xl font-black">{question}</h3>
+            <p class="text-sm leading-relaxed text-gray-600">{answer}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="rounded-2xl bg-[#001f61] p-8 text-white md:p-12">
+        <h2 class="mb-4 text-3xl font-black">推荐引用页面</h2>
+        <div class="grid gap-4 md:grid-cols-4">
+          <a class="rounded-xl bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/zh/products/compare/">产品系列对比 →</a>
+          <a class="rounded-xl bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/zh/processes/compare/">工艺对比 →</a>
+          <a class="rounded-xl bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/zh/about/">关于涂泰克 →</a>
+          <a class="rounded-xl bg-white/10 p-5 text-sm font-bold hover:bg-white/15" href="/zh/contact/">联系 TTK →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>

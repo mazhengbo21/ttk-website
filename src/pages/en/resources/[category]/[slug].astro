@@ -54,7 +54,7 @@ const breadcrumbSchema = {
   <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
     <img class="absolute inset-0 h-full w-full object-cover opacity-30" src={article.image} alt={article.title} />
     <div class="relative mx-auto max-w-[980px] px-4 md:px-6 lg:px-16">
-      <a href={`/en/resources/${article.category}/`} class="mb-8 inline-flex rounded-lg border border-white/60 px-4 py-2 text-sm font-bold text-white hover:bg-white/10">← Back to {categoryName}</a>
+      <a href={`/en/resources/${article.category}/`} class="mb-8 inline-flex rounded-full border border-white/60 px-4 py-2 text-sm font-semibold text-white transition-all duration-150 hover:bg-white/10">← Back to {categoryName}</a>
       <p class="ttk-eyebrow mb-3 text-[#a2d40a]">{categoryName} · {article.date}</p>
       <h1 class="mb-5 text-4xl font-black leading-tight md:text-6xl">{article.title}</h1>
       <p class="max-w-3xl text-lg leading-relaxed text-gray-200">{article.summary}</p>
@@ -73,7 +73,7 @@ const breadcrumbSchema = {
         ))}
       </div>
       <div class="mt-12 border-t border-[#e2e8f0] pt-8">
-        <a href="/en/resources/" class="rounded-lg bg-[#001f61] px-6 py-3 text-sm font-bold text-white hover:bg-[#00164d]">← Back to Resources</a>
+        <a href="/en/resources/" class="rounded-full bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#00164d]">← Back to Resources</a>
       </div>
     </div>
   </article>

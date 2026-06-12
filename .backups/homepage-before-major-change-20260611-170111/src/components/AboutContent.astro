@@ -1,0 +1,343 @@
+﻿---
+import type { Locale } from "@/data/site";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const isZh = locale === "zh";
+const defaultCertSubZh = "质量管理体系";
+
+const zhContent = {
+  hero: { kicker: "ABOUT TTK", title: "为功能而生", sub: "二十余年纺织后整理经验，从坯布到成品一站式服务。" },
+  overview: {
+    heading: "公司简介",
+    body1: "吴江市涂泰克纺织后整理有限公司地处素有\u201C日出万匹，衣被天下\u201D之称的纺织名镇\u2014\u2014苏州盛泽，东临上海，北距苏州，南接杭州，交通便利快捷。",
+    body2: "公司是一家拥有自营进出口权，并通过SGS认证的ISO 9001:2015质量管理体系企业，主要从事纺织品成品销售及各种后整理代工的纺织生产型企业。",
+    body3: "公司下属有坯布织造工厂、后整理涂层工厂、贴膜复合工厂、转移涂层工厂、铁牛滚涂印花工厂、精品烫金与小湿法工厂，同时拥有自己的贸易部门、采样中心、研发小组和检测中心，形成纺织产品一站式服务。"
+  },
+  history: { heading: "发展沿革" },
+  capabilities: {
+    heading: "核心能力",
+    sub: "一站式服务：从坯布织造到成品出货，全流程覆盖。",
+    items: [
+      { label: "生产设备", value: "干法涂层机8台、湿法涂层机6台、复合机13台、转移涂层机3台、小湿法涂层机7台、精品烫膜机3台" },
+      { label: "织造能力", value: "占地8801平方米，倍捻机43台、喷水织机200台、分条整经机5套" },
+      { label: "检测能力", value: "强力测试仪、静水压测试仪、透湿测试仪、泼水测试仪、织物分析仪器等全套检测设备" },
+      { label: "研发创新", value: "20余项专利，高新技术企业，苏州市健康环保户外运动功能性面料工程技术研究中心" },
+      { label: "合作伙伴", value: "杜邦(DUPONT)、科莱恩(CLARIANT)、3M、拓纳(TANREX)、亨斯迈(HUNTSMAN)、NANO-TEX等国际领先助剂企业" },
+      { label: "质量体系", value: "ISO 9001、ISO 14001、ISO 45001、OEKO-TEX、bluesign、GRS、GJB国军标" }
+    ]
+  },
+  depts: {
+    heading: "部门架构",
+    sub: "九大部门协同运作，覆盖纺织后整理全产业链。",
+    deptList: [
+      { nameZh: "干法涂层部", nameEn: "Dry Coating Dept.", descZh: "透明、白色、彩色皮膜等外观，抗静水压1000-30000MM，透湿1000-8000g/m\u00B2\u00B724h，专业加工特氟龙三防、各类易去污、吸湿排汗、抗菌防霉、抗紫外线等功能。", descEn: "Transparent, white and colored film finishes with hydrostatic pressure 1000-30000mm and moisture permeability 1000-8000g/m\u00B2\u00B724h. Specializes in Teflon three-proofing, soil release, moisture absorption, anti-bacteria, anti-UV treatments." },
+      { nameZh: "湿法涂层部", nameEn: "Wet Coating Dept.", descZh: "专业加工微多孔防水透湿面料（会呼吸的面料），轻便牢固、透湿透气、无异味、易保管，适用于各类功能性服装。", descEn: "Specializes in microporous waterproof breathable fabrics (breathing fabrics) \u2014 lightweight, firm, breathable, odor-free and easy to maintain for all kinds of functional clothing." },
+      { nameZh: "贴膜复合部", nameEn: "Lamination Dept.", descZh: "从台湾引进五条专业复合生产线，复合TPU、PVC高亮膜、PVA、PTFE膜等，用于户外冲锋衣、滑雪服、登山服。", descEn: "Five professional lamination lines from Taiwan for TPU, PVC high-gloss film, PVA, PTFE film bonding for outdoor jackets, ski wear and mountaineering clothing." },
+      { nameZh: "转移涂层与滚涂印花部", nameEn: "Transfer Coating & Roller Printing", descZh: "最新上线项目，国内领先水平，设备均由台湾进口，主要生产转移涂层面料、铁牛滚涂印花面料、感温涂层面料等。", descEn: "Our newest production project at domestic leading level, all machinery from Taiwan. Specializes in transfer coating fabrics, roller printing fabrics and temperature-sensing coating fabrics." },
+      { nameZh: "小湿法层部", nameEn: "Small Microporous Coating", descZh: "适合样品开发、小批量验证和特定工艺测试，帮助客户缩短开发周期。", descEn: "Supports sampling, small-batch validation and process-specific testing to shorten development cycles." },
+      { nameZh: "精品烫金部", nameEn: "Premium Foil Stamping", descZh: "三台精品烫膜机，提供高品质烫金加工服务。", descEn: "Three premium film hot-pressing machines delivering high-quality foil stamping finishing." },
+      { nameZh: "坯布织造部", nameEn: "Weaving Dept.", descZh: "占地8801平方米，配套倍捻车间、前道车间、喷水车间，43台倍捻机、200台喷水织机。", descEn: "8,801 sqm facility with double-twisting workshop, preceding workshop and water jet workshop, 43 double-twisting machines and 200 water jet looms." },
+      { nameZh: "贸易部", nameEn: "Trading Dept.", descZh: "成品销售与贸易服务，专业外贸团队支持全球客户。", descEn: "Finished product sales and trade services with professional international trade team supporting global customers." },
+      { nameZh: "检测中心", nameEn: "Test Centre", descZh: "引进专业织物检测人才，配齐强力、静水压、透湿、泼水、pH、水洗等全套检测设备。", descEn: "Professional fabric testing lab with full equipment for strength, hydrostatic pressure, moisture permeability, water repellent, pH and washing tests." }
+    ]
+  },
+  certs: {
+    heading: "资质荣誉",
+    sub: "体系认证、企业荣誉与专利成果，是 B2B 客户信赖的基础。",
+    timeline: [
+      { year: "2001", event: "TTK涂泰克建立，第一工厂车间坐落在盛泽吴中路" },
+      { year: "2004", event: "TTK第二工厂车间建成" },
+      { year: "2009", event: "TTK南三环工厂奠基始建" },
+      { year: "2010", event: "荣获年度提升行业整体竞争力先进单位" },
+      { year: "2012", event: "研发产品荣获专利7项" },
+      { year: "2013", event: "荣获盛泽科技创新先进企业" },
+      { year: "2015", event: "TTK贸易大楼建立，面料现货门市部建立，研发产品荣获专利9项" },
+      { year: "2016", event: "荣获高新技术企业、江苏省民营科技企业；研发产品荣获专利6项" },
+      { year: "2017", event: "TTK盛纺科技成立，户外科技功能成衣品牌 TicTak\u2122 创立" },
+      { year: "2018", event: "被评为\u201C军队物资二级\u201D采购供应商" },
+      { year: "2020", event: "成立医疗器械分公司" },
+      { year: "2024", event: "复合二车间智能车间建成" }
+    ]
+  },
+  contact: {
+    heading: "联系我们",
+    sub: "期待与您的合作，共同推动功能性面料的创新与发展。",
+    address: "中国江苏吴江市盛泽镇南三环1599号",
+    phone: "400-600-1771",
+    email: "ttk@szttk.com.cn"
+  }
+};
+
+const enContent = {
+  hero: { kicker: "ABOUT TTK", title: "Born for Functions", sub: "Over 20 years of textile finishing expertise, one-stop service from greige fabric to finished product." },
+  overview: {
+    heading: "Company Overview",
+    body1: "Wujiang Tutaike Textiles & Finishing Co., Ltd. is located in Shengze, Suzhou \u2014 a famous textile town reputed as \u201Cproducing tens of thousands of bolt of cloth daily, clothing the world.\u201D",
+    body2: "We are a textile manufacturing enterprise engaged in finished product sales and finishing manufacturing, with self-run import and export rights and ISO 9001:2015 quality management system certified by SGS.",
+    body3: "The company operates greige fabric weaving, coating, lamination, transfer coating, roller printing, foil stamping and small wet coating factories, along with its own trading department, sampling center, R&D team and test center \u2014 forming one-stop service for textile products."
+  },
+  history: { heading: "Development History" },
+  capabilities: {
+    heading: "Core Capabilities",
+    sub: "One-stop service: from greige weaving to finished product delivery, full process coverage.",
+    items: [
+      { label: "Production Equipment", value: "8 dry coating machines, 6 wet coating machines, 13 laminating machines, 3 transfer coating machines, 7 small wet coating machines, 3 premium film hot-pressing machines" },
+      { label: "Weaving Capacity", value: "8,801 sqm facility, 43 double-twisting machines, 200 water jet looms, 5 sectional warpers" },
+      { label: "Testing Capability", value: "Full testing equipment including fabric strength tester, hydrostatic pressure tester, moisture permeability tester, water repellent tester" },
+      { label: "R&D Innovation", value: "Over 20 patents, High-tech Enterprise, Suzhou Outdoor Functional Fabric Engineering R&D Center" },
+      { label: "Partners", value: "DUPONT, CLARIANT, 3M, TANREX, HUNTSMAN, NANO-TEX, TEXCOTE and other world-leading finishing additive manufacturers" },
+      { label: "Quality System", value: "ISO 9001, ISO 14001, ISO 45001, OEKO-TEX, bluesign, GRS, GJB Military Standard" }
+    ]
+  },
+  depts: {
+    heading: "Departments",
+    sub: "Nine departments working together across the entire textile finishing chain.",
+    deptList: null
+  },
+  certs: {
+    heading: "Certifications & Milestones",
+    sub: "System certifications, corporate honors and patents form the foundation of B2B trust.",
+    timeline: [
+      { year: "2001", event: "TTK established, first factory workshop at Shengze Wuzhong Road" },
+      { year: "2004", event: "TTK second factory workshop completed" },
+      { year: "2009", event: "TTK Nansanhuan factory foundation laid" },
+      { year: "2010", event: "Won Annual Industry Overall Competitiveness Advanced Unit" },
+      { year: "2012", event: "7 patents awarded" },
+      { year: "2013", event: "Won Shengze Technology Innovation Advanced Enterprise" },
+      { year: "2015", event: "TTK trade building and fabric showroom established; 9 patents" },
+      { year: "2016", event: "Recognized as High-tech Enterprise and Jiangsu Private Sci-Tech Enterprise; 6 patents" },
+      { year: "2017", event: "TTK Shengfang Sci-Tech established; outdoor apparel brand TicTak\u2122 founded" },
+      { year: "2018", event: "Rated Military Material Level 2 procurement supplier" },
+      { year: "2020", event: "Medical device branch established" },
+      { year: "2024", event: "Smart workshop completed at Composite Factory 2" }
+    ]
+  },
+  contact: {
+    heading: "Contact Us",
+    sub: "Looking forward to partnering with you to advance functional textile innovation.",
+    address: "No.1599, Nansanhuan Road, Shengze Town, Wujiang, Jiangsu, China",
+    phone: "+86.400-600-1771",
+    email: "ttk@szttk.com.cn"
+  }
+};
+
+const t = isZh ? zhContent : enContent;
+const certIcons = [
+  { zh: "ISO 9001", en: "ISO 9001", sub: "质量管理体系" },
+  { zh: "ISO 14001", en: "ISO 14001", sub: "环境管理体系" },
+  { zh: "ISO 45001", en: "ISO 45001", sub: "职业健康安全" },
+  { zh: "OEKO-TEX", en: "OEKO-TEX", sub: "STANDARD 100" },
+  { zh: "bluesign\u00AE", en: "bluesign\u00AE", sub: "涂层与贴合认证" },
+  { zh: "GRS", en: "GRS", sub: "全球回收标准" },
+  { zh: "ZDHC", en: "ZDHC", sub: "CleanChain" },
+  { zh: "GJB", en: "GJB", sub: "国军标认证" }
+];
+
+---
+
+<main class="about-page">
+  <section class="about-hero">
+    <div class="about-hero-bg" />
+    <div class="container about-hero-body">
+      <p class="about-hero-kicker">{t.hero.kicker}</p>
+      <h1>{t.hero.title}</h1>
+      <p class="about-hero-summary">{t.hero.sub}</p>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-num">01</div>
+      <div class="about-box">
+        <p class="about-kicker">{isZh ? "Company Overview" : "公司简介"}</p>
+        <p class="about-body">{t.overview.body1}</p>
+        <p class="about-body">{t.overview.body2}</p>
+        <p class="about-body">{t.overview.body3}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section about-section--soft">
+    <div class="container about-grid">
+      <div class="about-num">02</div>
+      <div class="about-box">
+        <p class="about-kicker">{t.history.heading}</p>
+        <div class="about-timeline">
+          {t.certs.timeline.map((item) => (
+            <div class="about-tl-item">
+              <span class="about-tl-year">{item.year}</span>
+              <span class="about-tl-event">{item.event}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-num">03</div>
+      <div class="about-box">
+        <p class="about-kicker">{t.capabilities.heading}</p>
+        <p class="about-body" style="margin-bottom: 24px;">{t.capabilities.sub}</p>
+        <div class="about-cap-grid">
+          {t.capabilities.items.map((item) => (
+            <div class="about-cap-item">
+              <strong>{item.label}</strong>
+              <span>{item.value}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section about-section--soft">
+    <div class="container about-grid">
+      <div class="about-num">04</div>
+      <div class="about-box">
+        <p class="about-kicker">{t.depts.heading}</p>
+        <p class="about-body" style="margin-bottom: 24px;">{t.depts.sub}</p>
+        <div class="about-dept-grid">
+          {(t.depts.deptList || []).map((dept) => (
+            <details class="about-dept">
+              <summary>
+                <span class="about-dept-name">{isZh ? dept.nameZh : dept.nameEn}</span>
+              </summary>
+              <p class="about-dept-desc">{isZh ? dept.descZh : dept.descEn}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section">
+    <div class="container about-grid">
+      <div class="about-num">05</div>
+      <div class="about-box">
+        <p class="about-kicker">{t.certs.heading}</p>
+        <p class="about-body" style="margin-bottom: 24px;">{t.certs.sub}</p>
+        <div class="about-cert-grid">
+          {certIcons.map((cert) => (
+            <div class="about-cert-item">
+              <strong>{isZh ? cert.zh : cert.en}</strong>
+              <span>{cert.sub}</span>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about-section about-section--cta">
+    <div class="container about-grid">
+      <div class="about-num" style="color: #fff; opacity: 0.4;">06</div>
+      <div class="about-box" style="color: #fff;">
+        <p class="about-kicker" style="color: #b8dcc2;">{t.contact.heading}</p>
+        <p class="about-body" style="color: #e2f0e5; margin-bottom: 24px;">{t.contact.sub}</p>
+        <div class="about-contact-info">
+          <div class="about-contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            <span>{t.contact.address}</span>
+          </div>
+          <div class="about-contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+            <span>{t.contact.phone}</span>
+          </div>
+          <div class="about-contact-row">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+            <span>{t.contact.email}</span>
+          </div>
+        </div>
+        <a class="about-cta-btn" href={"/" + locale + "/contact/"}>{isZh ? "提交需求 \u2192" : "Send Inquiry \u2192"}</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.about-hero {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 540px;
+  overflow: hidden;
+  background: linear-gradient(90deg, rgba(0,31,97,0.92), rgba(0,31,97,0.54), rgba(0,31,97,0.22)), url("https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80") center/cover;
+}
+.about-hero-body {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  padding: 64px 0;
+}
+.about-hero-kicker {
+  margin: 0 0 10px;
+  color: #d9eadc;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.about-hero-body h1 {
+  margin-bottom: 18px;
+  font-size: clamp(38px,6vw,64px);
+  line-height: 1.08;
+  color: #fff;
+}
+.about-hero-summary { max-width: 640px; color: #e2f0e5; font-size: 19px; line-height: 1.65; }
+
+.about-section { padding: 72px 0; }
+.about-section--soft { background: var(--soft); }
+.about-section--cta { background: var(--green-dark); }
+
+.about-grid { display: grid; grid-template-columns: 80px 1fr; gap: 32px; align-items: start; }
+.about-num { font-size: 58px; font-weight: 800; line-height: 1; color: var(--green); opacity: 0.32; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+.about-box { min-width: 0; }
+.about-kicker { margin: 0 0 8px; color: var(--green); font-size: 13px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.about-body { color: var(--muted); font-size: 16px; line-height: 1.72; margin-bottom: 10px; }
+
+.about-timeline { display: grid; gap: 0; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; }
+.about-tl-item { display: grid; grid-template-columns: 80px 1fr; gap: 12px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--line); align-items: center; }
+.about-tl-item:last-child { border-bottom: none; }
+.about-tl-year { font-size: 14px; font-weight: 800; color: var(--green); font-variant-numeric: tabular-nums; }
+.about-tl-event { font-size: 14px; color: var(--ink); line-height: 1.45; }
+
+.about-cap-grid { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); }
+.about-cap-item { padding: 18px 22px; background: #fff; display: grid; gap: 4px; }
+.about-cap-item strong { font-size: 13px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+.about-cap-item span { font-size: 14px; color: var(--ink); line-height: 1.55; }
+
+.about-dept-grid { display: grid; gap: 1px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; background: var(--line); }
+.about-dept { background: #fff; }
+.about-dept summary { padding: 14px 20px; cursor: pointer; font-weight: 700; color: var(--ink); font-size: 15px; user-select: none; }
+.about-dept summary::marker { color: var(--green); }
+.about-dept[open] summary { color: var(--green); }
+.about-dept-desc { margin: 0; padding: 0 20px 14px; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+.about-cert-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.about-cert-item { text-align: center; padding: 22px 12px; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.about-cert-item strong { display: block; font-size: 16px; color: var(--ink); margin-bottom: 6px; }
+.about-cert-item span { font-size: 12px; color: var(--muted); line-height: 1.3; }
+
+.about-contact-info { display: grid; gap: 14px; margin-bottom: 28px; }
+.about-contact-row { display: flex; align-items: center; gap: 12px; font-size: 15px; color: #e2f0e5; }
+.about-contact-row svg { flex-shrink: 0; color: #b8dcc2; }
+.about-cta-btn { display: inline-flex; align-items: center; padding: 12px 24px; color: #fff; background: var(--green); border-radius: 6px; font-weight: 700; font-size: 15px; transition: background 0.2s; text-decoration: none; }
+.about-cta-btn:hover { background: #1b8a3f; }
+
+@media (max-width: 900px) {
+  .about-hero { min-height: 420px; }
+  .about-hero-body h1 { font-size: 34px; }
+  .about-hero-summary { font-size: 16px; }
+  .about-grid { grid-template-columns: 1fr; gap: 14px; }
+  .about-num { font-size: 36px; }
+  .about-section { padding: 48px 0; }
+  .about-tl-item { grid-template-columns: 1fr; gap: 4px; }
+  .about-cert-grid { grid-template-columns: repeat(2, 1fr); }
+}
+</style>

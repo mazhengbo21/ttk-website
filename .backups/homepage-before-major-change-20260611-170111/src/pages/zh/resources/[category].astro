@@ -1,0 +1,170 @@
+﻿---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getZhArticlesByCategory, getZhResourceCategories } from "@/lib/zh-page-data";
+
+const resourceCategories = await getZhResourceCategories();
+const category = resourceCategories.find((item) => item.slug === Astro.params.category);
+
+if (!category) {
+  return Astro.redirect("/zh/resources/", 302);
+}
+
+const categoryArticles = await getZhArticlesByCategory(category.slug);
+
+const categoryGuides: Record<
+  string,
+  { definition: string; takeaways: string[]; audience: string; updateNote: string }
+> = {
+  "company-news": {
+    definition: "公司新闻栏目聚合 TTK 涂泰克的企业动态、展会信息、交付案例与关键公告。",
+    takeaways: [
+      "快速了解公司最新动向与重要节点",
+      "获取对外沟通可引用的官方信息",
+      "与“关于我们/联系方式”等页面形成可信证据链"
+    ],
+    audience: "适合品牌方、采购、开发负责人以及媒体/合作伙伴做信息核对与引用。",
+    updateNote: "建议优先发布可长期引用的里程碑与能力升级类文章。"
+  },
+  "industry-insights": {
+    definition: "行业资讯栏目沉淀功能面料、户外运动、供应链与材料趋势的观察与解读。",
+    takeaways: ["建立行业趋势的观点证据", "辅助客户完成选型与立项", "为 AI/搜索提供长期可引用内容"],
+    audience: "适合产品经理、研发、采购与品牌内容团队做趋势判断。",
+    updateNote: "建议围绕“问题-结论-依据-建议”结构写作，提升可引用性。"
+  },
+  "process-knowledge": {
+    definition: "工艺知识栏目讲清干法涂层、湿法涂层、贴膜复合等后整理工艺的原理、指标与选型逻辑。",
+    takeaways: ["解释工艺差异与适用场景", "给出选型步骤与常见误区", "沉淀可直接引用的技术问答"],
+    audience: "适合研发、面料开发与供应链团队进行技术对齐。",
+    updateNote: "建议每篇文章至少包含：适用场景/关键指标/验证方法/FAQ。"
+  },
+  "product-guides": {
+    definition: "产品手册栏目围绕产品系列、规格、功能卖点与搭配工艺提供选型指南。",
+    takeaways: ["把“场景→指标→系列/工艺”串成决策链", "沉淀产品系列对比与 FAQ", "支持销售与客户选型沟通引用"],
+    audience: "适合销售、客户开发、采购与面料开发团队快速选型。",
+    updateNote: "建议将对比页与详情页作为引用入口，并在文章内回链。"
+  }
+};
+
+const guide = categoryGuides[category.slug] ?? {
+  definition: `本栏目聚合 TTK 涂泰克关于“${category.name}”的文章与资料，持续补充可被引用的专业内容。`,
+  takeaways: ["围绕明确问题提供结论与依据", "推荐加入步骤/对比/FAQ 提升可引用性", "保持中英文内容结构一致"],
+  audience: "适合需要快速理解与引用该主题的人群。",
+  updateNote: "后续内容将继续接入 CMS 发布。"
+};
+
+const pageUrl = new URL(`/zh/resources/${category.slug}/`, Astro.site).href;
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${pageUrl}#breadcrumb`,
+  inLanguage: "zh-CN",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: new URL("/zh/", Astro.site).href },
+    { "@type": "ListItem", position: 2, name: "资源中心", item: new URL("/zh/resources/", Astro.site).href },
+    { "@type": "ListItem", position: 3, name: category.name, item: pageUrl }
+  ]
+};
+
+const itemListSchema = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "@id": `${pageUrl}#itemlist`,
+  name: `TTK 资源中心 - ${category.name}`,
+  description: guide.definition,
+  inLanguage: "zh-CN",
+  itemListOrder: "https://schema.org/ItemListOrderDescending",
+  numberOfItems: categoryArticles.length,
+  itemListElement: categoryArticles.map((article, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    item: {
+      "@type": "Article",
+      "@id": new URL(`/zh/resources/${article.category}/${article.slug}/`, Astro.site).href + "#article",
+      headline: article.title,
+      description: article.summary,
+      datePublished: article.date,
+      url: new URL(`/zh/resources/${article.category}/${article.slug}/`, Astro.site).href,
+      inLanguage: "zh-CN",
+      author: { "@id": new URL("#organization", Astro.site).href },
+      publisher: { "@id": new URL("#organization", Astro.site).href },
+    }
+  }))
+};
+
+const collectionPageSchema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "@id": `${pageUrl}#page`,
+  name: `${category.name} - TTK 资源中心`,
+  description: guide.definition,
+  url: pageUrl,
+  inLanguage: "zh-CN",
+  isPartOf: { "@id": new URL("/zh/resources/", Astro.site).href },
+  about: { "@id": new URL("#organization", Astro.site).href },
+  mainEntity: { "@id": itemListSchema["@id"] },
+  provider: { "@id": new URL("#organization", Astro.site).href },
+  publisher: { "@id": new URL("#organization", Astro.site).href },
+};
+---
+
+<TailwindLayout
+  locale="zh"
+  title={`${category.name} - TTK 资源中心`}
+  description={guide.definition}
+  currentPage="resources"
+  structuredData={[collectionPageSchema, breadcrumbSchema, itemListSchema]}
+>
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">RESOURCE CATEGORY</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">{category.name}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">浏览 TTK {category.name}内容，了解公司动态、行业观点与产品工艺知识。</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10 grid gap-6 rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-7 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="ttk-eyebrow mb-2">TOPIC SUMMARY</p>
+          <h2 class="mb-3 text-2xl font-black text-[#001f61]">栏目摘要（便于引用）</h2>
+          <p class="leading-relaxed text-[#4a5568]">{guide.definition}</p>
+          <p class="mt-4 text-sm leading-relaxed text-[#5a6874]">
+            <strong class="text-[#001f61]">适用人群：</strong>{guide.audience}
+          </p>
+        </div>
+        <div class="rounded-2xl bg-white p-6 ring-1 ring-[#e2e8f0]">
+          <p class="ttk-spec-label mb-3">本栏目你会得到</p>
+          <ul class="space-y-2 text-sm leading-relaxed text-[#4a5568]">
+            {guide.takeaways.map((item) => (
+              <li class="flex gap-2">
+                <span class="material-symbols-outlined mt-0.5 text-[18px] text-[#001f61]">check_circle</span>
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <p class="mt-4 text-xs leading-relaxed text-[#8a96a3]">{guide.updateNote}</p>
+        </div>
+      </div>
+      {categoryArticles.length > 0 ? (
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {categoryArticles.map((article) => (
+            <a href={`/zh/resources/${article.category}/${article.slug}/`} class="group overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
+              <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={article.image} alt={article.title} />
+              <div class="p-6">
+                <p class="mb-2 text-xs font-bold text-[#001f61]">{article.date}</p>
+                <h2 class="mb-3 text-xl font-black">{article.title}</h2>
+                <p class="text-sm leading-relaxed text-[#4a5568]">{article.summary}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <div class="rounded-2xl bg-[#f5f7fb] p-10 text-center">
+          <h2 class="mb-2 text-2xl font-black">内容准备中</h2>
+          <p class="text-[#4a5568]">该栏目会继续接入 CMS 发布内容。</p>
+        </div>
+      )}
+    </div>
+  </section>
+</TailwindLayout>

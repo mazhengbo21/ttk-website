@@ -137,6 +137,10 @@ const webSiteSchema = {
 };
 const pageSchemas = structuredData ? (Array.isArray(structuredData) ? structuredData : [structuredData]) : [];
 const structuredDataList = [organizationSchema, localBusinessSchema, webSiteSchema, ...pageSchemas];
+const structuredDataGraph = {
+  "@context": "https://schema.org",
+  "@graph": structuredDataList.map(({ "@context": _context, ...schema }) => schema),
+};
 ---
 
 <!doctype html>
@@ -171,7 +175,7 @@ const structuredDataList = [organizationSchema, localBusinessSchema, webSiteSche
       <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
       <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
     </noscript>
-    {structuredDataList.map((schema) => <script type="application/ld+json" set:html={JSON.stringify(schema)} />)}
+    <script type="application/ld+json" set:html={JSON.stringify(structuredDataGraph)} />
   </head>
   <body class="bg-[var(--color-background)] text-[var(--color-on-surface)] antialiased">
     <Navigation currentLocale={locale} currentPage={currentPage} />

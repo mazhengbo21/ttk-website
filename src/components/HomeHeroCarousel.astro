@@ -21,13 +21,13 @@ const { slides } = Astro.props;
           {slide.description && <p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{slide.description}</p>}
           <div class="flex flex-wrap gap-4">
             {slide.primaryLabel && slide.primaryHref && (
-              <a href={slide.primaryHref} class="inline-flex items-center gap-2 rounded bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
+              <a href={slide.primaryHref} class="inline-flex items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-semibold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
                 {slide.primaryLabel}
                 <span class="material-symbols-outlined text-base">arrow_forward</span>
               </a>
             )}
             {slide.secondaryLabel && slide.secondaryHref && (
-              <a href={slide.secondaryHref} class="inline-flex items-center gap-2 rounded border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all hover:bg-white/10">
+              <a href={slide.secondaryHref} class="inline-flex items-center gap-2 rounded-full border border-white/30 px-8 py-4 text-sm font-semibold text-white transition-all duration-150 hover:bg-white/10">
                 {slide.secondaryLabel}
               </a>
             )}

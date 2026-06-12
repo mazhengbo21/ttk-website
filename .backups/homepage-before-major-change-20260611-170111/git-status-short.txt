@@ -1,0 +1,24 @@
+﻿ M package-lock.json
+ M package.json
+ M src/components/Footer.astro
+ M src/components/HomePage.astro
+ M src/components/Navigation.astro
+ M src/layouts/BaseLayout.astro
+ M src/layouts/TailwindLayout.astro
+ M src/lib/cms.ts
+ M src/pages/en/processes/[slug].astro
+ M src/pages/en/products/[slug].astro
+ M src/pages/zh/processes/[slug].astro
+ M src/pages/zh/products/[slug].astro
+ M ttk-cms/package-lock.json
+ M ttk-cms/package.json
+ M ttk-cms/types/generated/contentTypes.d.ts
+?? .tmp/
+?? "TTK-SEO-GEO-AEO-\344\274\230\345\214\226\346\226\271\346\241\210.md"
+?? nav-backup-b64.txt
+?? public/brand/logos/ttk-group-logo-on-dark.svg
+?? public/brand/logos/ttk-group-logo.svg
+?? src/components/Navigation.astro.bak
+?? ttk-cms/scripts/seed-detail-faqs.cjs
+?? ttk-cms/src/api/process-faq/
+?? ttk-cms/src/api/product-faq/

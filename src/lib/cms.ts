@@ -66,7 +66,13 @@ const endpoints = {
     "/api/homepage-banners?populate=*&pagination[pageSize]=20&sort=sortOrder:asc&filters[isActive][$eq]=true",
   homeFaqs:
     import.meta.env.CMS_HOME_FAQS_ENDPOINT ||
-    "/api/homepage-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true"
+    "/api/homepage-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true",
+  productFaqs:
+    import.meta.env.CMS_PRODUCT_FAQS_ENDPOINT ||
+    "/api/product-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true",
+  processFaqs:
+    import.meta.env.CMS_PROCESS_FAQS_ENDPOINT ||
+    "/api/process-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true"
 };
 
 const cache = new Map<string, { expiresAt: number; request: Promise<unknown> }>();
@@ -670,6 +676,30 @@ export async function getHomeFaqs(locale: "zh" | "en", fallback: HomeFaq[]) {
   const raw = await fetchCollection(
     `${endpoints.homeFaqs}&filters[homeLocale][$eq]=${locale}`,
     "homepageFaqs"
+  );
+  const cmsFaqs = raw
+    .map((entry) => mapHomeFaq(normalizeEntry(entry)))
+    .filter((item): item is HomeFaq => Boolean(item));
+
+  return cmsFaqs.length ? cmsFaqs : fallback;
+}
+
+export async function getProductFaqs(slug: string, locale: "zh" | "en", fallback: HomeFaq[]) {
+  const raw = await fetchCollection(
+    `${endpoints.productFaqs}&filters[productSlug][$eq]=${encodeURIComponent(slug)}&filters[faqLocale][$eq]=${locale}`,
+    "productFaqs"
+  );
+  const cmsFaqs = raw
+    .map((entry) => mapHomeFaq(normalizeEntry(entry)))
+    .filter((item): item is HomeFaq => Boolean(item));
+
+  return cmsFaqs.length ? cmsFaqs : fallback;
+}
+
+export async function getProcessFaqs(slug: string, locale: "zh" | "en", fallback: HomeFaq[]) {
+  const raw = await fetchCollection(
+    `${endpoints.processFaqs}&filters[processSlug][$eq]=${encodeURIComponent(slug)}&filters[faqLocale][$eq]=${locale}`,
+    "processFaqs"
   );
   const cmsFaqs = raw
     .map((entry) => mapHomeFaq(normalizeEntry(entry)))

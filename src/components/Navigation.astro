@@ -15,8 +15,9 @@ type NavItem = {
 
 const { currentLocale = "zh", currentPage = "" } = Astro.props;
 const isZh = currentLocale === "zh";
-
 const prefix = `/${currentLocale}`;
+const isHomePage = currentPage === "home";
+
 const fallbackNavItems = [
   { key: "home", label: isZh ? "首页" : "Home", href: `${prefix}/` },
   {
@@ -25,7 +26,7 @@ const fallbackNavItems = [
     href: `${prefix}/products/`,
     children: [
       { label: isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK", href: `${prefix}/products/` },
-      { label: isZh ? "野行防透" : "FUNCTION MEMBRANE", href: `${prefix}/products/` },
+      { label: isZh ? "野行防护" : "FUNCTION MEMBRANE", href: `${prefix}/products/` },
       { label: isZh ? "源起自然" : "ECO-FABRIC", href: `${prefix}/products/` },
       { label: isZh ? "特纱匠造" : "TECH YARN", href: `${prefix}/products/` },
       { label: isZh ? "产品系列对比" : "Product Comparison", href: `${prefix}/products/compare/` },
@@ -106,60 +107,62 @@ function mergeNavItems(defaultItems: NavItem[], cmsItems: NavItem[]): NavItem[] 
     if (item.key) defaultByKeyOrHref.set(item.key, item);
     defaultByKeyOrHref.set(item.href, item);
   });
-  const merged = cmsItems.map((cmsItem) => {
+  return cmsItems.map((cmsItem) => {
     const defaultItem = defaultByKeyOrHref.get(cmsItem.key || "") || defaultByKeyOrHref.get(cmsItem.href);
     if (!defaultItem) return cmsItem;
     return {
       ...cmsItem,
       children: cmsItem.children?.length
         ? mergeNavItems(defaultItem.children || [], cmsItem.children)
-        : cmsItem.children,
+        : defaultItem.children,
     };
   });
-  return merged;
 }
 
 const cmsNav = await getNavigation(currentLocale);
 const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
 ---
 
-<!-- Single-row nav: logo | menu | phone + email + lang + CTA -->
-<nav id="main-nav" class="fixed left-0 right-0 top-0 z-50 h-[72px] transition-all duration-300">
-  <div class="nav-glass absolute inset-0 transition-all duration-300"></div>
-  <div class="relative mx-auto flex h-[72px] max-w-[1440px] items-center justify-between px-4 md:px-6 lg:px-16">
-
-    <!-- Logo -->
-    <a href={prefix + "/"} class="flex items-center gap-2 shrink-0">
-      <span class="text-xl font-extrabold text-[#a2d40a] tracking-tight">TTK</span>
-      <span class="hidden text-[8px] font-semibold leading-[1.1] text-[#a2d40a]/50 uppercase tracking-[0.15em] sm:block">BORN FOR<br/>FUNCTIONS</span>
+<nav id="main-nav" class:list={["fixed left-0 right-0 top-0 z-50 h-[44px]", isHomePage ? "is-home is-top" : "is-scrolled"]}>
+  <div class="nav-glass absolute inset-0"></div>
+  <div class="nav-shell relative mx-auto flex h-[44px] max-w-[1120px] items-center justify-center px-4">
+    <a href={prefix + "/"} class="nav-logo flex shrink-0 items-center" aria-label={isZh ? "涂泰克首页" : "TTK Home"}>
+      <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="block h-[28px] w-auto" loading="eager" />
     </a>
 
-    <!-- Center: nav items -->
-    <div class="hidden items-center gap-0.5 lg:flex">
+    <div class="nav-menu hidden items-center lg:flex">
       {navItems.map((item) => (
-        <div class="nav-group relative">
+        <div class="nav-group">
           <a
             href={item.href}
             class:list={[
-              "nav-link flex items-center gap-0.5 rounded px-3.5 py-2 text-[16px] font-medium transition-colors duration-200",
-              currentPage === item.key
-                ? "text-[#a2d40a]"
-                : "text-white hover:text-[#a2d40a]",
+              "nav-link flex h-[44px] items-center px-2.5 text-[12px] font-medium transition-colors duration-150",
+              currentPage === item.key ? "is-active" : "",
             ]}
           >
             {item.label}
-            {item.children?.length ? <span class="material-symbols-outlined text-[14px] text-white/30 transition-transform duration-200">expand_more</span> : null}
           </a>
 
           {item.children?.length ? (
-            <div class="dropdown invisible absolute left-0 top-full z-50 pt-2 opacity-0 transition-all duration-200">
-              <div class="dropdown-panel min-w-[180px] rounded-lg bg-[#001f61] py-1.5 shadow-xl shadow-black/30 border border-white/8">
-                {item.children.map((child) => (
-                  <a href={child.href} class="flex items-center gap-2 px-4 py-2.5 text-[14px] text-white/55 transition-colors hover:bg-white/5 hover:text-white">
-                    <span class="h-[3px] w-[3px] rounded-full bg-white/15"></span>
-                    {child.label}
-                  </a>
-                ))}
+            <div class="mega-dropdown invisible fixed left-0 right-0 top-[44px] z-40 opacity-0 transition-all duration-200 ease-out">
+              <div class="mega-surface">
+                <div class="mx-auto grid max-w-[900px] grid-cols-[1.1fr_1fr] gap-8 px-8 py-6">
+                  <div>
+                    <p class="mega-eyebrow">{item.label}</p>
+                    <div class="mt-4 grid gap-1">
+                      {item.children.map((child, childIndex) => (
+                        <a href={child.href} class="mega-link" style={`--i: ${childIndex}`}>
+                          {child.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                  <div class="mega-helper">
+                    <p class="mega-helper-title">{isZh ? "快速进入" : "Quick Links"}</p>
+                    <a href={item.href} class="mega-helper-link" style="--i: 0">{isZh ? "查看全部" : "View All"} {item.label}</a>
+                    <a href={prefix + "/contact/"} class="mega-helper-link" style="--i: 1">{isZh ? "联系业务团队" : "Contact Sales"}</a>
+                  </div>
+                </div>
               </div>
             </div>
           ) : null}
@@ -167,144 +170,533 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
       ))}
     </div>
 
-    <!-- Right: lang | CTA | divider | phone+email stacked -->
-    <div class="hidden items-center gap-3 lg:flex">
-      <!-- Language -->
-      <div class="flex items-center gap-0.5 text-[14px]">
-        <a href="/zh/" class="rounded px-1.5 py-0.5 text-white/60 hover:text-[#a2d40a] transition-colors font-medium">中文</a>
-        <span class="text-white/25">/</span>
-        <a href="/en/" class="rounded px-1.5 py-0.5 text-white/60 hover:text-[#a2d40a] transition-colors">EN</a>
+    <div class="nav-actions hidden items-center justify-end lg:flex">
+      <a href="tel:4006001771" class="nav-icon-link nav-phone-link flex items-center gap-1 transition-colors" title="400-600-1771" aria-label={isZh ? "电话 400-600-1771" : "Call 400-600-1771"}>
+        <span class="material-symbols-outlined text-[15px]">call</span>
+        <span class="phone-number">400-600-1771</span>
+      </a>
+      <a href="mailto:ttk@szttk.com.cn" class="nav-icon-link flex items-center gap-1 transition-colors" title="ttk@szttk.com.cn">
+        <span class="material-symbols-outlined text-[15px]">mail</span>
+      </a>
+      <div class="flex items-center gap-1 text-[12px]">
+        <a href="/zh/" class:list={["locale-link rounded px-1 py-0.5 transition-colors", currentLocale === "zh" ? "is-active" : ""]}>中</a>
+        <span class="nav-divider">/</span>
+        <a href="/en/" class:list={["locale-link rounded px-1 py-0.5 transition-colors", currentLocale === "en" ? "is-active" : ""]}>EN</a>
       </div>
-      <!-- CTA -->
-      <a href={prefix + "/contact/"} class="flex items-center gap-1.5 rounded bg-[#a2d40a] px-5 py-2.5 text-[14px] font-bold text-[#001f61] transition-all duration-200 hover:bg-[#8cb808] hover:shadow-md hover:shadow-[#a2d40a]/20">
-        <span class="material-symbols-outlined text-[16px]">chat</span>
+      <a href={prefix + "/contact/"} class="quote-link flex items-center rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-150">
         {isZh ? "获取报价" : "Get Quote"}
       </a>
-      <!-- Divider -->
-      <div class="h-8 w-px bg-white/15"></div>
-      <!-- Phone + Email: vertically stacked -->
-      <div class="flex flex-col items-start gap-0.5 text-[13px] leading-tight">
-        <a href="tel:4006001771" class="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
-          <span class="material-symbols-outlined text-[14px]">call</span>400-600-1771
-        </a>
-        <a href="mailto:ttk@szttk.com.cn" class="flex items-center gap-1.5 text-white/70 hover:text-white transition-colors">
-          <span class="material-symbols-outlined text-[14px]">mail</span>ttk@szttk.com.cn
-        </a>
-      </div>
     </div>
 
-    <!-- Mobile: CTA + hamburger -->
-    <div class="flex items-center gap-2.5 lg:hidden">
-      <a href={prefix + "/contact/"} class="flex items-center gap-1.5 rounded bg-[#a2d40a] px-3 py-1.5 text-[12px] font-bold text-[#001f61]">
-        <span class="material-symbols-outlined text-[14px]">chat</span>
-        {isZh ? "报价" : "Quote"}
+    <div class="mobile-top-actions flex items-center lg:hidden">
+      <a href="tel:4006001771" class="mobile-top-icon" aria-label={isZh ? "拨打电话 4006001771" : "Call 4006001771"}>
+        <span class="material-symbols-outlined text-[17px]">call</span>
       </a>
-      <button id="mobile-menu-btn" class="rounded p-1.5 text-white/50 hover:text-white">
-        <span class="material-symbols-outlined text-[22px]">menu</span>
+      <a href="mailto:ttk@szttk.com.cn" class="mobile-top-icon" aria-label={isZh ? "发送邮件" : "Email TTK"}>
+        <span class="material-symbols-outlined text-[17px]">mail</span>
+      </a>
+      <button id="mobile-menu-btn" class="mobile-menu-trigger rounded-full px-2 py-1 text-white/85 transition-colors hover:text-white" aria-label={isZh ? "菜单" : "Menu"}>
+        <span class="material-symbols-outlined text-[19px]">menu</span>
       </button>
     </div>
-
   </div>
 </nav>
 
-<!-- Spacer: single nav bar = 72px -->
-<div class="h-[72px]"></div>
+{!isHomePage ? <div class="h-[44px]"></div> : null}
 
-<!-- Mobile drawer -->
-<div id="mobile-menu" class="fixed inset-0 z-[100] hidden">
-  <div id="mobile-menu-backdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
-  <div class="absolute right-0 top-0 h-full w-[300px] max-w-[85vw] bg-[#001f61] shadow-2xl overflow-y-auto border-l border-white/8">
-    <div class="flex items-center justify-between px-5 py-3.5 border-b border-white/8">
-      <span class="text-lg font-extrabold text-[#a2d40a]">TTK</span>
-      <button id="mobile-menu-close" class="rounded p-1.5 text-white/40 hover:text-white">
-        <span class="material-symbols-outlined text-[22px]">close</span>
-      </button>
-    </div>
-    <!-- Mobile contact info -->
-    <div class="flex items-center gap-4 px-5 py-2.5 text-[11px] text-white/40 border-b border-white/5">
-      <a href="tel:4006001771" class="flex items-center gap-1 hover:text-white/70 transition-colors">
-        <span class="material-symbols-outlined text-[11px]">call</span>400-600-1771
-      </a>
-      <a href="mailto:ttk@szttk.com.cn" class="flex items-center gap-1 hover:text-white/70 transition-colors">
-        <span class="material-symbols-outlined text-[11px]">mail</span>ttk@szttk.com.cn
-      </a>
-    </div>
-    <div class="p-3">
-      {navItems.map((item) => (
-        <div class="mb-0.5">
+<div id="mobile-menu" class="pointer-events-none fixed left-0 right-0 top-[44px] z-40 opacity-0 lg:hidden">
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 bottom-0 top-[44px]"></div>
+  <div class="mobile-panel relative w-full overflow-y-auto shadow-2xl">
+    <div class="mobile-menu-list px-5 py-5">
+      {navItems.map((item, index) => (
+        <div class="mobile-reveal" style={`--i: ${index}`}>
           {item.children?.length ? (
             <>
-              <button class="mobile-accordion flex w-full items-center justify-between rounded px-3 py-2.5 text-[13px] font-medium text-white/55 hover:text-white hover:bg-white/5 transition-colors">
+              <button class="mobile-accordion flex w-full items-center justify-between py-3 text-left text-[20px] font-semibold leading-none tracking-[-0.02em] text-white/92 transition-colors hover:text-white">
                 {item.label}
-                <span class="material-symbols-outlined text-[16px] transition-transform duration-200">expand_more</span>
+                <span class="material-symbols-outlined text-[20px] text-white/50 transition-transform duration-200">expand_more</span>
               </button>
-              <div class="mobile-accordion-content hidden pl-3">
-                <a href={item.href} class="block px-3 py-1.5 text-[12px] text-white/25 hover:text-[#a2d40a] transition-colors">{isZh ? "查看全部" : "View All"}</a>
+              <div class="mobile-accordion-content hidden pb-2 pl-3">
                 {item.children.map((child) => (
-                  <a href={child.href} class="block px-3 py-1.5 text-[13px] text-white/45 hover:text-white transition-colors">{child.label}</a>
+                  <a href={child.href} class="block py-1.5 text-[14px] font-medium text-white/62 transition-colors hover:text-white">{child.label}</a>
                 ))}
               </div>
             </>
           ) : (
-            <a href={item.href} class="block rounded px-3 py-2.5 text-[13px] font-medium text-white/55 hover:text-white hover:bg-white/5 transition-colors">{item.label}</a>
+            <a href={item.href} class="block py-3 text-[20px] font-semibold leading-none tracking-[-0.02em] text-white/92 transition-colors hover:text-white">{item.label}</a>
           )}
         </div>
       ))}
-      <div class="mt-4 pt-3 border-t border-white/8">
-        <a href={prefix + "/contact/"} class="block w-full rounded bg-[#a2d40a] py-2.5 text-center text-[13px] font-bold text-[#001f61] hover:bg-[#8cb808] transition-colors">{isZh ? "获取报价" : "Get Quote"}</a>
+      <div class="mobile-reveal mt-4 border-t border-white/[0.12] pt-4" style={`--i: ${navItems.length}`}>
+        <a href={prefix + "/contact/"} class="quote-link inline-flex rounded-full px-4 py-2 text-center text-[12px] font-semibold transition-colors">
+          {isZh ? "获取报价" : "Get Quote"}
+        </a>
       </div>
     </div>
   </div>
 </div>
 
 <style>
-  /* Solid dark nav — seamless with hero via negative margin */
   #main-nav .nav-glass {
-    background: #001f61;
+    background: rgba(0, 31, 97, 0);
+    backdrop-filter: saturate(180%) blur(0);
+    -webkit-backdrop-filter: saturate(180%) blur(0);
+    border-bottom: 1px solid transparent;
+    box-shadow: none;
+    transition: background 0.3s ease, backdrop-filter 0.3s ease, -webkit-backdrop-filter 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
   }
-  #main-nav.scrolled .nav-glass {
-    background: #001a4d;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+
+  #main-nav.is-scrolled .nav-glass,
+  #main-nav:not(.is-home) .nav-glass,
+  #main-nav:has(.nav-group.is-open) .nav-glass,
+  #main-nav:has(.nav-group:hover) .nav-glass {
+    background: rgba(0, 31, 97, 0.68);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom-color: rgba(255, 255, 255, 0.08);
+    box-shadow: 0 8px 26px rgba(0, 16, 50, 0.1);
   }
-  .nav-group:hover .dropdown {
+
+  #main-nav .nav-logo img {
+    max-width: 86px;
+  }
+
+  #main-nav .nav-logo {
+    margin-right: 24px;
+  }
+
+  #main-nav .nav-menu {
+    gap: 0;
+    margin-left: 0;
+    margin-right: 24px;
+  }
+
+  #main-nav .nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.78);
+  }
+
+  #main-nav .nav-link:hover,
+  #main-nav .nav-link.is-active {
+    color: #ffffff;
+  }
+
+  #main-nav .nav-link.is-active::after {
+    content: "";
+    position: absolute;
+    bottom: 7px;
+    left: 50%;
+    width: 12px;
+    height: 2px;
+    border-radius: 999px;
+    background: #a2d40a;
+    transform: translateX(-50%);
+  }
+
+  #main-nav .nav-group {
+    position: relative;
+  }
+
+  #main-nav .nav-icon-link,
+  #main-nav .locale-link {
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  #main-nav .nav-actions {
+    gap: 18px;
+  }
+
+  #main-nav .nav-phone-link {
+    position: relative;
+    display: inline-flex;
+    overflow: hidden;
+    border-radius: 999px;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 28px;
+    justify-content: flex-start;
+    padding-left: 6px;
+    white-space: nowrap;
+    transition: max-width 0.2s ease, color 0.15s ease, background 0.15s ease;
+  }
+
+  #main-nav .nav-phone-link .material-symbols-outlined,
+  #main-nav .nav-icon-link .material-symbols-outlined,
+  #main-nav .mobile-top-icon .material-symbols-outlined,
+  #main-nav .mobile-menu-trigger .material-symbols-outlined {
+    flex: 0 0 auto;
+    line-height: 1;
+  }
+
+  #main-nav .nav-phone-link:hover,
+  #main-nav .nav-phone-link:focus-visible,
+  #main-nav .nav-phone-link.is-open {
+    max-width: 130px;
+    background: rgba(255, 255, 255, 0.08);
+    padding-right: 8px;
+  }
+
+  #main-nav .phone-number {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    opacity: 0;
+    transform: translateX(-4px);
+    transition: opacity 0.16s ease, transform 0.16s ease;
+  }
+
+  #main-nav .nav-phone-link:hover .phone-number,
+  #main-nav .nav-phone-link:focus-visible .phone-number,
+  #main-nav .nav-phone-link.is-open .phone-number {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  #main-nav .mobile-menu-trigger {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+  }
+
+  #main-nav .mobile-menu-trigger:hover {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  #main-nav .mobile-menu-trigger.is-open {
+    color: #ffffff;
+    transform: rotate(90deg);
+  }
+
+  #main-nav .mobile-top-actions {
+    gap: 4px;
+  }
+
+  #main-nav .mobile-top-icon {
+    display: inline-flex;
+    width: 28px;
+    height: 28px;
+    flex: 0 0 28px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 999px;
+    color: rgba(255, 255, 255, 0.84);
+    background: transparent;
+    transition: color 0.15s ease, background 0.15s ease;
+  }
+
+  #main-nav .mobile-top-icon:hover {
+    color: #ffffff;
+    background: transparent;
+  }
+
+  #main-nav .nav-icon-link:hover,
+  #main-nav .locale-link:hover,
+  #main-nav .locale-link.is-active {
+    color: #ffffff;
+  }
+
+  #main-nav .nav-divider {
+    color: rgba(255, 255, 255, 0.28);
+  }
+
+  #main-nav .quote-link,
+  #mobile-menu .quote-link {
+    color: #001f61;
+    background: rgba(162, 212, 10, 0.95);
+  }
+
+  #main-nav .quote-link:hover,
+  #mobile-menu .quote-link:hover {
+    background: #b8ea16;
+  }
+
+  #main-nav .quote-link {
+    min-height: 26px;
+  }
+
+  #mobile-menu .mobile-panel {
+    max-height: calc(100vh - 44px);
+    background: rgba(0, 31, 97, 0.82);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+    backdrop-filter: saturate(180%) blur(24px);
+    -webkit-backdrop-filter: saturate(180%) blur(24px);
+    box-shadow: 0 22px 50px rgba(0, 10, 35, 0.28);
+    clip-path: inset(0 0 100% 0);
+    transform-origin: top;
+    transition: clip-path 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #mobile-menu {
+    transition: opacity 0.2s ease, visibility 0.2s ease;
+    visibility: hidden;
+  }
+
+  #mobile-menu.is-open {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  #mobile-menu.is-open .mobile-panel {
+    clip-path: inset(0 0 0 0);
+  }
+
+  #mobile-menu .mobile-menu-backdrop {
+    background: rgba(0, 8, 24, 0.08);
+  }
+
+  #mobile-menu .mobile-reveal {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition:
+      opacity 0.3s ease,
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    transition-delay: 0ms;
+  }
+
+  #mobile-menu.is-open .mobile-reveal {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(55ms + var(--i) * 38ms);
+  }
+
+  #mobile-menu .mobile-accordion,
+  #mobile-menu a:not(.quote-link) {
+    color: rgba(255, 255, 255, 0.88);
+  }
+
+  #mobile-menu .mobile-accordion-content a {
+    color: rgba(255, 255, 255, 0.68);
+  }
+
+  #mobile-menu .mobile-accordion:hover,
+  #mobile-menu a:not(.quote-link):hover {
+    background: transparent;
+    color: #ffffff;
+  }
+
+  #main-nav .mega-dropdown {
+    transform: translateY(-8px);
+    pointer-events: none;
+  }
+
+  #main-nav .mega-surface {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: saturate(180%) blur(22px);
+    -webkit-backdrop-filter: saturate(180%) blur(22px);
+    border-bottom: 1px solid rgba(0, 31, 97, 0.08);
+    box-shadow: 0 18px 40px rgba(0, 16, 50, 0.14);
+  }
+
+  #main-nav .nav-group:hover .mega-dropdown,
+  #main-nav .nav-group:focus-within .mega-dropdown,
+  #main-nav .nav-group.is-open .mega-dropdown,
+  #main-nav .mega-dropdown:hover {
     visibility: visible;
     opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
   }
-  .nav-group:hover > a .material-symbols-outlined {
-    transform: rotate(180deg);
+
+  #main-nav .mega-eyebrow {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(0, 31, 97, 0.5);
   }
-  .nav-group .material-symbols-outlined {
-    transition: transform 0.2s ease;
+
+  #main-nav .mega-link {
+    display: block;
+    width: fit-content;
+    border-radius: 8px;
+    padding: 6px 0;
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.2;
+    color: #001f61;
+    opacity: 0;
+    transform: translateY(-8px);
+    transition:
+      color 0.16s ease,
+      opacity 0.28s ease,
+      transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
   }
-  .dropdown-panel {
-    animation: dropdown-in 0.2s ease-out;
+
+  #main-nav .mega-link:hover {
+    color: #5f7d00;
+    transform: translateX(3px);
   }
-  @keyframes dropdown-in {
-    from { opacity: 0; transform: translateY(4px); }
-    to { opacity: 1; transform: translateY(0); }
+
+  #main-nav .nav-group:hover .mega-link,
+  #main-nav .nav-group:focus-within .mega-link,
+  #main-nav .nav-group.is-open .mega-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(45ms + var(--i) * 36ms);
+  }
+
+  #main-nav .nav-group:hover .mega-link:hover,
+  #main-nav .nav-group:focus-within .mega-link:hover,
+  #main-nav .nav-group.is-open .mega-link:hover {
+    transform: translateX(3px);
+    transition-delay: 0ms;
+  }
+
+  #main-nav .mega-helper {
+    border-left: 1px solid rgba(0, 31, 97, 0.1);
+    padding-left: 28px;
+  }
+
+  #main-nav .mega-helper-title {
+    margin-bottom: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: rgba(0, 31, 97, 0.48);
+  }
+
+  #main-nav .mega-helper-link {
+    display: block;
+    padding: 6px 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(0, 31, 97, 0.72);
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      color 0.16s ease,
+      opacity 0.26s ease,
+      transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  #main-nav .mega-helper-link:hover {
+    color: #001f61;
+  }
+
+  #main-nav .nav-group:hover .mega-helper-link,
+  #main-nav .nav-group:focus-within .mega-helper-link,
+  #main-nav .nav-group.is-open .mega-helper-link {
+    opacity: 1;
+    transform: translateY(0);
+    transition-delay: calc(85ms + var(--i) * 42ms);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #main-nav .mega-dropdown,
+    #main-nav .mega-link,
+    #main-nav .quote-link,
+    #main-nav .nav-link,
+    #mobile-menu,
+    #mobile-menu .mobile-panel,
+    #mobile-menu .mobile-reveal {
+      transition: none;
+    }
+
+    #main-nav .mega-dropdown,
+    #main-nav .mega-link:hover,
+    #mobile-menu .mobile-reveal {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    #main-nav .nav-logo,
+    #main-nav .nav-menu {
+      margin-right: 20px;
+    }
+
+    #main-nav .nav-actions {
+      gap: 14px;
+    }
+  }
+
+  @media (max-width: 1080px) {
+    #main-nav .nav-logo,
+    #main-nav .nav-menu {
+      margin-right: 16px;
+    }
+
+    #main-nav .nav-link {
+      padding-inline: 8px;
+    }
+  }
+
+  @media (max-width: 1023px) {
+    #main-nav .nav-shell {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      justify-content: initial;
+      max-width: none;
+      width: 100%;
+    }
+
+    #main-nav .nav-logo {
+      margin-right: 0;
+    }
+
+    #main-nav .mobile-top-actions {
+      grid-column: 3;
+      justify-self: end;
+      margin-left: 0;
+      padding-right: 4px;
+    }
   }
 </style>
 
 <script>
-  const nav = document.getElementById('main-nav');
-  window.addEventListener('scroll', () => {
-    nav?.classList.toggle('scrolled', window.scrollY > 20);
-  }, { passive: true });
-
-  document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
-    document.getElementById('mobile-menu')?.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
+  document.getElementById("mobile-menu-btn")?.addEventListener("click", () => {
+    const menu = document.getElementById("mobile-menu");
+    const isOpen = menu?.classList.toggle("is-open");
+    document.getElementById("mobile-menu-btn")?.classList.toggle("is-open", Boolean(isOpen));
+    document.body.style.overflow = isOpen ? "hidden" : "";
   });
-  document.getElementById('mobile-menu-close')?.addEventListener('click', closeMobile);
-  document.getElementById('mobile-menu-backdrop')?.addEventListener('click', closeMobile);
+
+  document.getElementById("mobile-menu-close")?.addEventListener("click", closeMobile);
+  document.getElementById("mobile-menu-backdrop")?.addEventListener("click", closeMobile);
+
   function closeMobile() {
-    document.getElementById('mobile-menu')?.classList.add('hidden');
-    document.body.style.overflow = '';
+    document.getElementById("mobile-menu")?.classList.remove("is-open");
+    document.getElementById("mobile-menu-btn")?.classList.remove("is-open");
+    document.body.style.overflow = "";
   }
-  document.querySelectorAll('.mobile-accordion').forEach((btn) => {
-    btn.addEventListener('click', () => {
-      btn.nextElementSibling?.classList.toggle('hidden');
-      btn.querySelector('.material-symbols-outlined')?.classList.toggle('rotate-180');
+
+  document.querySelectorAll(".mobile-accordion").forEach((button) => {
+    button.addEventListener("click", () => {
+      button.nextElementSibling?.classList.toggle("hidden");
+      button.querySelector(".material-symbols-outlined")?.classList.toggle("rotate-180");
     });
   });
+
+  document.querySelectorAll<HTMLElement>("#main-nav .nav-group").forEach((group) => {
+    group.addEventListener("mouseenter", () => group.classList.add("is-open"));
+    group.addEventListener("mouseleave", () => group.classList.remove("is-open"));
+    group.addEventListener("focusin", () => group.classList.add("is-open"));
+    group.addEventListener("focusout", () => group.classList.remove("is-open"));
+  });
+
+  document.querySelectorAll<HTMLElement>("#main-nav .nav-phone-link").forEach((link) => {
+    link.addEventListener("mouseenter", () => link.classList.add("is-open"));
+    link.addEventListener("mouseleave", () => link.classList.remove("is-open"));
+    link.addEventListener("focusin", () => link.classList.add("is-open"));
+    link.addEventListener("focusout", () => link.classList.remove("is-open"));
+  });
+
+  const nav = document.getElementById("main-nav");
+  if (nav?.classList.contains("is-home")) {
+    const updateNavState = () => {
+      const isScrolled = window.scrollY > 12;
+      nav.classList.toggle("is-scrolled", isScrolled);
+      nav.classList.toggle("is-top", !isScrolled);
+    };
+    updateNavState();
+    window.addEventListener("scroll", updateNavState, { passive: true });
+  }
 </script>

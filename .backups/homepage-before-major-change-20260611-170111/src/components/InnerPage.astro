@@ -1,0 +1,159 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { processList, productSeries, type Locale } from '@/data/site';
+import { getArticlesByCategory, getArticles, getResourceCategories } from '@/lib/cms';
+
+
+const categories = await getResourceCategories();
+const articles = await getArticles();
+interface Props {
+  locale: Locale;
+  kind: 'products' | 'processes' | 'resources' | 'about' | 'contact';
+}
+
+const { locale, kind } = Astro.props;
+const isZh = locale === 'zh';
+const path = `/${locale}/${kind}/`;
+
+const content = {
+  products: {
+    zh: {
+      title: '产品中心｜TTK 涂泰克',
+      heading: '产品中心',
+      description: '按风暴山行、野行防透、源起自然、特纱匠造四大系列组织功能性面料产品。',
+      intro: '产品详情页将围绕产品图片、编号、成分、克重、纱支、门幅、密度、功能、用途、配套工艺和 FAQ 展开。'
+    },
+    en: {
+      title: 'Product Center | TTK Tutaike',
+      heading: 'Product Center',
+      description: 'Functional fabrics organized by Windstorm Mountain Trek, Function Membrane, Eco-Fabric and Tech Yarn.',
+      intro: 'Product detail pages will include images, code, composition, weight, yarn, width, density, functions, applications, compatible processes and FAQ.'
+    }
+  },
+  processes: {
+    zh: {
+      title: '工艺中心｜TTK 涂泰克',
+      heading: '工艺中心',
+      description: 'TTK 重点展示干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和压光工艺。',
+      intro: '每个工艺页会说明工艺特点、适用面料、应用场景、常见问题，以及可关联的产品系列。'
+    },
+    en: {
+      title: 'Processes | TTK Tutaike',
+      heading: 'Processes',
+      description: 'TTK highlights dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering.',
+      intro: 'Each process page will explain process features, suitable fabrics, applications, FAQ and related product series.'
+    }
+  },
+  resources: {
+    zh: {
+      title: '资源中心｜TTK 涂泰克',
+      heading: '资源中心',
+      description: '公司新闻、行业资讯、工艺知识与产品指南，帮助客户理解功能性面料和后整理工艺。',
+      intro: '资源中心会承担 SEO 与 GEO 的长期内容任务，优先建设常青型专业文章。'
+    },
+    en: {
+      title: 'Resources | TTK Tutaike',
+      heading: 'Resources',
+      description: 'Company news, industry insights, process knowledge and product guides for functional textiles.',
+      intro: 'The resource center supports long-term SEO and GEO through evergreen technical and product content.'
+    }
+  },
+  about: {
+    zh: {
+      title: '关于我们｜TTK 涂泰克',
+      heading: '关于 TTK',
+      description: 'TTK 涂泰克是一家围绕功能性纺织后整理、产品开发与贸易服务建立能力体系的企业。',
+      intro: '关于我们页面将展示企业概览、发展历史、研发检测、绿色智造、全球销售网络与资质荣誉。'
+    },
+    en: {
+      title: 'About | TTK Tutaike',
+      heading: 'About TTK',
+      description: 'TTK Tutaike builds capabilities around functional textile finishing, product development and trade services.',
+      intro: 'The About page will cover company profile, history, R&D, testing, green manufacturing, global network and honors.'
+    }
+  },
+  contact: {
+    zh: {
+      title: '联系我们｜TTK 涂泰克',
+      heading: '联系我们',
+      description: '提交功能性面料、后整理工艺、打样开发或贸易服务需求。',
+      intro: '联系页会设置询盘表单，建议字段包括姓名、公司、联系方式、产品系列、目标功能、预计数量和补充说明。'
+    },
+    en: {
+      title: 'Contact | TTK Tutaike',
+      heading: 'Contact',
+      description: 'Send inquiries about functional fabrics, finishing processes, sampling, development or trade services.',
+      intro: 'The contact page will include an inquiry form with name, company, contact information, product series, target functions, estimated quantity and notes.'
+    }
+  }
+}[kind][locale];
+
+const items = kind === 'products'
+  ? productSeries.map((item) => ({
+      title: isZh ? item.zh : item.en,
+      subtitle: isZh ? item.en : item.zh,
+      body: item.items.join(' / ')
+    }))
+  : kind === 'processes'
+    ? processList.map((item) => ({
+        title: isZh ? item.zh : item.en,
+        subtitle: isZh ? item.en : item.zh,
+        body: isZh ? '后续将补充工艺特点、设备能力、适用面料和应用场景。' : 'Process features, equipment capability, suitable fabrics and applications will be added.'
+      }))
+    : kind === 'resources'
+      ? categories.map((cat) => {
+          const count = articles.filter(a => a.category === cat.slug).length;
+          return {
+            title: isZh ? cat.zh : cat.en,
+            subtitle: isZh ? cat.en : cat.zh,
+            body: isZh ? `${count} 篇文章` : `${count} articles`
+          };
+        })
+      : [];
+---
+<BaseLayout locale={locale} title={content.title} description={content.description} path={path}>
+  <main>
+    <section class="section soft">
+      <div class="container">
+        <p class="eyebrow">{kind}</p>
+        <h1 style="color: var(--ink); font-size: 52px;">{content.heading}</h1>
+        <p style="max-width: 760px; color: var(--muted); font-size: 19px;">{content.intro}</p>
+      </div>
+    </section>
+
+    {items.length > 0 ? (
+      <section class="section">
+        <div class="container grid three">
+          {items.map((item) => (
+            <article class="card">
+              <h3>{item.title}</h3>
+              <p>{item.subtitle}</p>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+    ) : (
+      <section class="section">
+        <div class="container split">
+          <div>
+            <h2>{content.heading}</h2>
+            <p>{content.description}</p>
+            <div class="actions">
+              <a class="button primary" href={`/${locale}/contact/`}>{isZh ? '提交需求' : 'Send Inquiry'}</a>
+            </div>
+          </div>
+          <div class="card">
+            <h3>{isZh ? '后续内容模块' : 'Planned Modules'}</h3>
+            <ul>
+              {(isZh
+                ? ['企业概览', '研发检测', '资质荣誉', '全球服务', '询盘表单']
+                : ['Company Profile', 'R&D and Testing', 'Certifications', 'Global Services', 'Inquiry Form']
+              ).map((item) => <li>{item}</li>)}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )}
+  </main>
+</BaseLayout>

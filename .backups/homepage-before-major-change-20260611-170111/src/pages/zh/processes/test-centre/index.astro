@@ -1,0 +1,52 @@
+﻿---
+import TailwindLayout from '@/layouts/TailwindLayout.astro';
+import { getZhProcesses } from '@/lib/zh-page-data';
+
+const processes = await getZhProcesses();
+const process = processes.find((item) => item.slug === 'test-centre');
+if (!process) return Astro.redirect('/zh/processes/', 302);
+
+const processUrl = `https://www.szttk.com.cn/zh/processes/test-centre/`;
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: "首页", item: "https://www.szttk.com.cn/zh/" },
+    { "@type": "ListItem", position: 2, name: "部门·工艺中心", item: "https://www.szttk.com.cn/zh/processes/" },
+    { "@type": "ListItem", position: 3, name: process.zh, item: processUrl },
+  ],
+};
+---
+
+<TailwindLayout locale="zh" title={`${process.zh} - TTK 部门介绍`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema]}>
+  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
+    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src={process.image} alt={process.zh} />
+    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">DEPARTMENT</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">{process.zh}</h1>
+      <p class="max-w-3xl text-lg leading-relaxed text-gray-300">{process.summary}</p>
+    </div>
+  </section>
+
+  <section class="bg-white py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="grid gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+        <div>
+          <p class="ttk-eyebrow mb-3">INTRODUCTION</p>
+          <h2 class="mb-6 text-3xl font-black md:text-4xl">{process.zh}简介</h2>
+          <div class="space-y-4 text-[#1e2a3a] leading-relaxed">
+            {process.features.map((item) => (
+              <p>{item}</p>
+            ))}
+          </div>
+        </div>
+        <div class="ttk-card bg-[#f5f7fb] p-6">
+          <p class="ttk-eyebrow mb-4">CONTACT</p>
+          <h3 className="mb-4 text-xl font-bold">联系我们</h3>
+          <p className="mb-4 text-sm text-[#5a6874]">如需了解检测能力、送检流程或合作细节，欢迎直接联系部门负责人。</p>
+          <a href="/zh/contact/" className="inline-flex rounded bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">查看联系方式</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
