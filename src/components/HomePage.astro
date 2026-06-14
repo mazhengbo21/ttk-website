@@ -533,22 +533,7 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-white px-6 py-16 lg:px-16">
-      <div class="mx-auto max-w-[1280px]">
-        <div class="home-cta-band rounded-lg px-8 py-12 md:px-16 md:py-16 reveal">
-          <div class="flex flex-col justify-between gap-8 md:flex-row md:items-center">
-            <div>
-              <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CONTACT TTK</p>
-              <h2 class="mb-3 text-2xl font-semibold md:text-3xl">{t.ctaTitle}</h2>
-              <p class="max-w-xl text-sm leading-relaxed text-white/70">{t.ctaText}</p>
-            </div>
-            <a href={`/${locale}/contact/`} class="inline-flex shrink-0 items-center gap-2 rounded-full bg-[#a2d40a] px-8 py-4 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20">
-              {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-base">arrow_forward</span>
-            </a>
-          </div>
-        </div>
-      </div>
-    </section>
+    <!-- CTA moved to Footer.astro -->
   </main>
 
   <script>
@@ -637,11 +622,6 @@ const faqSchema = {
     .home-dark-button:hover {
       color: #ffffff;
       background: #001a4d;
-    }
-
-    .home-cta-band {
-      color: #ffffff;
-      background: #001f61;
     }
 
     .client-logo-card:hover {
