@@ -240,10 +240,10 @@ const faqSchema = {
             <p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{t.heroLead}</p>
             <p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{t.heroText}</p>
             <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "了解涂泰克" : "About TTK"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
               </a>
-              <a href={`/${locale}/contact/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/contact/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "获取报价" : "Get a Quote"}
               </a>
             </div>
@@ -259,10 +259,10 @@ const faqSchema = {
             <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "七大核心工艺" : "Seven Core Processes"}</h2>
             <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光——一站式后整理服务能力。" : "Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering."}</p>
             <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/processes/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/processes/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "了解工艺中心" : "Process Center"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
               </a>
-              <a href={`/${locale}/processes/compare/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/processes/compare/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "工艺对比" : "Compare"}
               </a>
             </div>
@@ -278,10 +278,10 @@ const faqSchema = {
             <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "涂睿特®膜材" : "TURIGHT® Membrane"}</h2>
             <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "城市舒适科技膜材，面向防水透湿、防风、户外防护和耐久复合项目。" : "Urban comfort tech membrane for waterproof breathable, windproof and durable lamination projects."}</p>
             <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/membranes/turight/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/membranes/turight/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "了解涂睿特®" : "About TURIGHT®"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
               </a>
-              <a href={`/${locale}/membranes/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-full px-10 py-5 text-sm font-bold">
+              <a href={`/${locale}/membranes/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
                 {isZh ? "所有膜材" : "All Membranes"}
               </a>
             </div>
@@ -295,7 +295,7 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="stats-strip bg-[#f5f5f7] py-8 md:py-12">
+    <section class="stats-strip bg-[#f5f5f7] py-16 md:py-20">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="stats-row grid w-full grid-cols-5 items-stretch justify-center gap-0 md:flex md:flex-wrap md:items-end md:gap-y-8 md:gap-x-0">
           {stats.map((item, index) => (
@@ -312,21 +312,21 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12">
+    <section class="bg-[#f5f5f7] py-16 md:py-20">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="flex flex-col overflow-hidden rounded-[18px] bg-white md:flex-row">
           <div class="flex-1 p-8 md:p-12">
-            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">ABOUT TTK</p>
+            <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">ABOUT TTK</p>
             <h2 class="mb-6 text-3xl font-semibold text-[#001f61] md:text-4xl">{t.about}</h2>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText1}</p>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText2}</p>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText3}</p>
             <p class="mb-6 text-base leading-relaxed text-[#5a6874]">{t.aboutText4}</p>
             <div class="flex flex-wrap gap-3">
-              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-dark inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold">
+              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-dark inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-bold">
                 {isZh ? "了解更多" : "Learn More"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
               </a>
-              <a href={`/${locale}/about/brand/`} class="btn-glass btn-glass-outline inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold">
+              <a href={`/${locale}/about/brand/`} class="btn-glass btn-glass-outline inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-bold">
                 {isZh ? "品牌背书" : "Brand Backing"}
               </a>
             </div>
@@ -338,10 +338,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12">
+    <section class="bg-[#f5f5f7] py-16 md:py-20">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center reveal">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">DEPARTMENTS & PROCESSES</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">DEPARTMENTS & PROCESSES</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
           <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
         </div>
@@ -362,11 +362,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12">
+    <section class="bg-[#f5f5f7] py-16 md:py-20">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
           <div>
-            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">PRODUCT SYSTEM</p>
+            <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">PRODUCT SYSTEM</p>
             <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
             <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
           </div>
@@ -384,10 +384,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">INTERNATIONAL PARTNERS</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">INTERNATIONAL PARTNERS</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "国际合作伙伴" : "International Partners"}</h2>
           <p class="mt-4 text-[#5a6874]">{isZh ? "与全球领先化工品牌建立长期合作关系" : "Long-term cooperation with leading chemical brands"}</p>
         </div>
@@ -413,10 +413,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">TRUSTED BY GLOBAL BRANDS</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">TRUSTED BY GLOBAL BRANDS</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "服务的客户品牌" : "Trusted by Global Brands"}</h2>
         </div>
       </div>
@@ -440,10 +440,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CERTIFICATIONS</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">CERTIFICATIONS</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "资质认证" : "Certifications"}</h2>
           <p class="mt-4 text-[#5a6874]">{isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</p>
         </div>
@@ -469,10 +469,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">MILESTONES</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">MILESTONES</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "发展历程" : "Milestones"}</h2>
         </div>
       </div>
@@ -513,10 +513,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">WHY TTK</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">WHY TTK</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "为什么选择涂泰克" : "Why TTK"}</h2>
         </div>
       </div>
@@ -537,11 +537,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12">
+    <section class="bg-[#f5f5f7] py-16 md:py-20">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
           <div>
-            <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FEATURED PRODUCTS</p>
+            <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">FEATURED PRODUCTS</p>
             <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "重点产品" : "Featured Products"}</h2>
           </div>
           <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
@@ -563,10 +563,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-8 md:py-12 overflow-hidden">
+    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <p class="mb-3 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">FAQ</p>
+          <p class="mb-3 text-sm font-semibold tracking-[-.015em] text-[#a2d40a] uppercase">FAQ</p>
           <h2 class="text-3xl font-semibold text-[#001f61] md:text-4xl">{isZh ? "常见问题" : "FAQ"}</h2>
         </div>
       </div>
@@ -713,7 +713,7 @@ const faqSchema = {
         0 1px 4px rgba(0,0,0,0.06);
       backdrop-filter: blur(24px) saturate(200%);
       -webkit-backdrop-filter: blur(24px) saturate(200%);
-      transition: all 0.25s ease;
+      transition: all 0.16s cubic-bezier(.4,0,.6,1);
       position: relative;
       overflow: hidden;
     }
@@ -807,7 +807,7 @@ const faqSchema = {
       color: #ffffff;
       border: 1px solid rgba(255,255,255,0.12);
       cursor: pointer;
-      transition: all 0.25s ease;
+      transition: all 0.16s cubic-bezier(.4,0,.6,1);
       box-shadow:
         0 0.5px 0 rgba(255,255,255,0.25) inset,
         0 8px 32px rgba(0,0,0,0.15),
@@ -829,13 +829,13 @@ const faqSchema = {
 
     .card-item {
       scroll-snap-align: start;
-      box-shadow: 8px 8px 16px 0 rgba(0,0,0,0.08);
-      transition: transform 0.6s cubic-bezier(.165,.84,.44,1), box-shadow 0.6s cubic-bezier(.165,.84,.44,1);
+      box-shadow: 2px 4px 12px rgba(0,0,0,0.08);
+      transition: transform 0.5s cubic-bezier(.165,.84,.44,1), box-shadow 0.3s cubic-bezier(.4,0,.6,1);
     }
 
     .card-item:hover {
-      box-shadow: 12px 12px 24px 0 rgba(0,0,0,0.12);
-      transform: translateY(-4px);
+      box-shadow: 2px 4px 16px rgba(0,0,0,0.19);
+      transform: scale3d(1.01,1.01,1.01);
     }
 
     #why-scroll, #partner-scroll, #client-scroll, #cert-scroll, #ms-scroll, #faq-scroll {
