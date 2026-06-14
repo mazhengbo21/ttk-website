@@ -295,7 +295,7 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="stats-strip bg-[#f5f5f7] py-16 md:py-20">
+    <section class="stats-strip bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="stats-row grid w-full grid-cols-5 items-stretch justify-center gap-0 md:flex md:flex-wrap md:items-end md:gap-y-8 md:gap-x-0">
           {stats.map((item, index) => (
@@ -312,12 +312,12 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="flex flex-col overflow-hidden rounded-[18px] bg-white md:flex-row">
           <div class="flex-1 p-8 md:p-12">
             <p class="mb-3 text-sm font-semibold text-[#6e6e73]">ABOUT TTK</p>
-            <h2 class="mb-6 text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{t.about}</h2>
+            <h2 class="mb-6 text-2xl lg:text-[28px] font-semibold text-[#001f61]">{t.about}</h2>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText1}</p>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText2}</p>
             <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText3}</p>
@@ -338,10 +338,10 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
+          <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
           <p class="mt-1 text-sm text-[#6e6e73]">DEPARTMENTS & PROCESSES</p>
           <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
         </div>
@@ -362,12 +362,12 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
           <div>
             <p class="mb-3 text-sm font-semibold text-[#6e6e73]">PRODUCT SYSTEM</p>
-            <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
+            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
             <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
           </div>
           <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
@@ -384,10 +384,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader inline text-[28px] font-semibold text-[#1d1d1f]">{isZh ? "国际合作伙伴" : "International Partners"}</h2>
-        <span class="rs-cards-shelf-secondaryheader inline text-[28px] font-semibold text-[#6e6e73]"> {isZh ? "与全球领先化工品牌建立长期合作关系" : "Long-term cooperation with leading chemical brands"}</span>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">PARTNERS</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "国际合作伙伴，" : "International Partners, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "与全球领先化工品牌建立长期合作关系。" : "Long-term cooperation with leading chemical brands."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -420,9 +421,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "服务的客户品牌" : "Trusted by Global Brands"}</h2>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">TRUSTED BY GLOBAL BRANDS</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "服务的客户品牌，" : "Trusted by Global Brands, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "服务户外、运动与时尚领域全球知名品牌。" : "Serving global brands in outdoor, sportswear and fashion."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -454,10 +457,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader inline text-[28px] font-semibold text-[#1d1d1f]">{isZh ? "资质认证" : "Certifications"}</h2>
-        <span class="rs-cards-shelf-secondaryheader inline text-[28px] font-semibold text-[#6e6e73]"> {isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</span>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">CERTIFICATIONS</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "资质认证，" : "Certifications, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -486,9 +490,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "发展历程" : "Milestones"}</h2>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">MILESTONES</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "发展历程，" : "Milestones, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "从 2001 年创业至今，持续深耕纺织后整理领域。" : "Continuously innovating in textile finishing since 2001."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -537,9 +543,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "为什么选择涂泰克" : "Why TTK"}</h2>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">WHY TTK</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "为什么选择涂泰克，" : "Why TTK, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "研发驱动、国际认证、九大部门协同、全球服务网络。" : "R&D driven, globally certified, nine departments, worldwide service."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -568,11 +576,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
           <div>
-            <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "重点产品" : "Featured Products"}</h2>
+            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "重点产品" : "Featured Products"}</h2>
           </div>
           <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
         </div>
@@ -593,9 +601,11 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
-        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "常见问题" : "FAQ"}</h2>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "常见问题，" : "FAQ, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "关于 TTK 涂泰克产品与服务的常见问题解答。" : "Frequently asked questions about TTK's products and services."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -877,6 +887,10 @@ const faqSchema = {
     #why-scroll, #partner-scroll, #client-scroll, #cert-scroll, #ms-scroll, #faq-scroll {
       scrollbar-width: none;
       -ms-overflow-style: none;
+    }
+    .rf-cards-scroller-platter {
+      padding-top: 16px;
+      padding-bottom: 40px;
     }
     #partner-scroll .rf-cards-scroller-itemview,
     #client-scroll .rf-cards-scroller-itemview,

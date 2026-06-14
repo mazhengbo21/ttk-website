@@ -103,7 +103,17 @@ git reset --hard <commit-hash>  # 恢复到那个 commit
   - `rs-cards-shelf-header` 代替原有 heading 容器
 - **阴影修复**: `overflow-y: auto` 裁切阴影 → scroll 容器加 `padding-bottom: 16px`
 - **Snap 方案**: 外层 div(位置 0) 作为 snap target，内部卡片用 transform 偏移，解决 Chromium 自动 scrollLeft 问题
-- git commit 待定
+
+### 2026-06-14 — Apple Store 间距 + 字体 + 标题格式全线对齐
+- **section 间距修正**: 取消 `py-16 md:py-20` → scroll section 用 `pt-0 pb-[30px]`、非 scroll 用 `pt-0 pb-[46px]`
+  - scroll container `padding-bottom: 16px`(阴影修复) + platter `padding-bottom: 40px` = 总间距 86px，与 Apple 一致
+  - sections 间 gap=0，紧密堆叠
+- **字体切换**: `--font-family-display/body` 从 `Inter, ...` 改为 Apple 原生字体栈 `SF Pro SC, SF Pro Display, SF Pro Icons, PingFang SC, Helvetica Neue, Helvetica, Arial, sans-serif`
+- **标题格式统一**: 全部 scroll section 采用三行结构：绿色英文 (`#a2d40a`) 大写 → 蓝色中文主标题 (`#001f61`) + 逗号 → 灰色副标题 (`#6e6e73`) + 句号
+- **副标题补全**: Clients/Milestones/Why TTK/FAQ 基于本地知识库生成了对应中英文副标题
+- **字号统一**: 全部 section h2 使用 `text-2xl lg:text-[28px]`（响应式 24→28px）
+- **修复 bug**: milestones 节点被误写成"合作伙伴/Partners"，恢复为"发展历程/Milestones"
+- git commit: `2ced667`
 
 ### 2026-06-14 — 建立工作留痕协议
 - 创建本文件 `WORK_LOG.md`
