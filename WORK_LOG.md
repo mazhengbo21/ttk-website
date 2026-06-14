@@ -113,7 +113,7 @@ git reset --hard <commit-hash>  # 恢复到那个 commit
 - **副标题补全**: Clients/Milestones/Why TTK/FAQ 基于本地知识库生成了对应中英文副标题
 - **字号统一**: 全部 section h2 使用 `text-2xl lg:text-[28px]`（响应式 24→28px）
 - **修复 bug**: milestones 节点被误写成"合作伙伴/Partners"，恢复为"发展历程/Milestones"
-- git commit: `2ced667`
+- git commit: `b69f64c`
 
 ### 2026-06-14 — 建立工作留痕协议
 - 创建本文件 `WORK_LOG.md`

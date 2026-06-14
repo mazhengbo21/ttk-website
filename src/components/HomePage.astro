@@ -92,29 +92,30 @@ const series = [
 ];
 
 const partners = [
-  { name: "DUPONT", nameZh: "杜邦", image: "/brand/partners/dupont.png" },
-  { name: "CLARIANT", nameZh: "科莱恩", image: "/brand/partners/clariant.svg" },
-  { name: "TANATEX", nameZh: "拓纳化学", image: "/brand/partners/tanatex.svg" },
-  { name: "HUNTSMAN", nameZh: "亨斯迈", image: "/brand/partners/huntsman.svg" },
-  { name: "Nano-Tex", nameZh: "纳米泰克斯", image: "/brand/partners/nanotex.png" },
-  { name: "TEXCOTE", nameZh: "德科纳米", image: "/brand/partners/texcote.png" },
+  { name: "DUPONT", nameZh: "杜邦", desc: "全球领先化工", descEn: "Global chemical leader", image: "/brand/partners/dupont.png" },
+  { name: "CLARIANT", nameZh: "科莱恩", desc: "特种化学品巨擘", descEn: "Specialty chemicals", image: "/brand/partners/clariant.svg" },
+  { name: "TANATEX", nameZh: "坦纳化学", desc: "纺织助剂专家", descEn: "Textile auxiliaries", image: "/brand/partners/tanatex.svg" },
+  { name: "HUNTSMAN", nameZh: "亨斯迈", desc: "精细化工龙头", descEn: "Fine chemicals leader", image: "/brand/partners/huntsman.svg" },
+  { name: "Nano-Tex", nameZh: "纳米泰克斯", desc: "纳米防护技术", descEn: "Nano protection tech", image: "/brand/partners/nanotex.png" },
+  { name: "3M", nameZh: "3M", desc: "多元化科技巨头", descEn: "Diversified tech giant", image: "/brand/partners/3m.png" },
+  { name: "TEXCOTE", nameZh: "特克斯科特", desc: "功能性涂层方案", descEn: "Functional coatings", image: "/brand/partners/texcote.png" },
 ];
 const clients = [
-  { name: isZh ? "优衣库" : "Uniqlo", image: "/brand/clients/uniqlo.svg" },
-  { name: isZh ? "北面" : "The North Face", image: "/brand/clients/northface.svg" },
-  { name: isZh ? "斐乐" : "Fila", image: "/brand/clients/fila.svg" },
-  { name: isZh ? "波司登" : "Bosideng", image: "/brand/clients/bosideng.svg" },
-  { name: isZh ? "耐克" : "Nike", image: "/brand/clients/nike.svg" },
-  { name: isZh ? "阿迪达斯" : "Adidas", image: "/brand/clients/adidas.svg" },
-  { name: isZh ? "路易威登" : "Louis Vuitton", image: "/brand/clients/lv.svg" },
-  { name: "H&M", image: "/brand/clients/hm.svg" },
-  { name: isZh ? "露露乐蒙" : "Lululemon", image: "/brand/clients/lululemon.svg" },
-  { name: isZh ? "安踏" : "Anta", image: "/brand/clients/anta.svg" },
-  { name: isZh ? "迪桑特" : "Descente", image: "/brand/clients/descente.svg" },
-  { name: isZh ? "李宁" : "Li-Ning", image: "/brand/clients/lining.svg" },
-  { name: isZh ? "骆驼" : "Camel", image: "/brand/clients/camel.png" },
-  { name: isZh ? "蕉下" : "Beneunder", image: "/brand/clients/beneunder.png" },
-  { name: isZh ? "可隆" : "Kolon", image: "/brand/clients/kolon.svg" },
+  { name: "UNIQLO", nameZh: "优衣库", desc: "日系快时尚标杆", descEn: "Japanese fast fashion", image: "/brand/clients/uniqlo.svg" },
+  { name: "THE NORTH FACE", nameZh: "北面", desc: "户外运动领导品牌", descEn: "Outdoor leader", image: "/brand/clients/northface.svg" },
+  { name: "FILA", nameZh: "斐乐", desc: "意式运动时尚", descEn: "Italian sportswear", image: "/brand/clients/fila.svg" },
+  { name: "BOSIDENG", nameZh: "波司登", desc: "羽绒服专家", descEn: "Down jacket expert", image: "/brand/clients/bosideng.svg" },
+  { name: "NIKE", nameZh: "耐克", desc: "全球运动巨头", descEn: "Global sportswear giant", image: "/brand/clients/nike.svg" },
+  { name: "ADIDAS", nameZh: "阿迪达斯", desc: "运动装备先锋", descEn: "Sportswear pioneer", image: "/brand/clients/adidas.svg" },
+  { name: "LOUIS VUITTON", nameZh: "路易威登", desc: "奢侈时尚典范", descEn: "Luxury fashion icon", image: "/brand/clients/lv.svg" },
+  { name: "H&M", nameZh: "H&M", desc: "快时尚品牌", descEn: "Fast fashion brand", image: "/brand/clients/hm.svg" },
+  { name: "LULULEMON", nameZh: "露露乐蒙", desc: "运动生活方式", descEn: "Active lifestyle", image: "/brand/clients/lululemon.svg" },
+  { name: "ANTA", nameZh: "安踏", desc: "中国运动龙头", descEn: "China sportswear leader", image: "/brand/clients/anta.svg" },
+  { name: "DESCENTE", nameZh: "迪桑特", desc: "高端运动品牌", descEn: "Premium sportswear", image: "/brand/clients/descente.svg" },
+  { name: "LI-NING", nameZh: "李宁", desc: "国潮运动标杆", descEn: "Chinese sportswear icon", image: "/brand/clients/lining.svg" },
+  { name: "CAMEL", nameZh: "骆驼", desc: "户外鞋服品牌", descEn: "Outdoor footwear brand", image: "/brand/clients/camel.png" },
+  { name: "BENEUNDER", nameZh: "蕉下", desc: "防晒服饰专家", descEn: "Sun protection expert", image: "/brand/clients/beneunder.png" },
+  { name: "KOLON", nameZh: "可隆", desc: "户外生活方式", descEn: "Outdoor lifestyle", image: "/brand/clients/kolon.svg" },
 ];
 const certifications = [
   { name: "Bluesign®", nameZh: "蓝标认证", image: "/brand/cert/bluesign.svg" },
@@ -397,15 +398,16 @@ const faqSchema = {
               <div class="rf-cards-scroller-content partner-scroll" id="partner-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
                   {partners.map((item) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                    <div class="snap-start shrink-0" style="width:calc(315px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col justify-end rounded-[18px] bg-white p-6">
-                          <div class="flex flex-1 items-center justify-center">
-                            <img class="max-h-[100px] w-auto max-w-[180px] object-contain" src={item.image} alt={item.name} loading="lazy" />
+                        <article class="card-item flex h-[400px] w-[315px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-5 pt-5 pb-2">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.nameZh}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.name}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.desc : item.descEn}</p>
                           </div>
-                          <div>
-                            <p class="text-sm font-semibold text-[#1d1d1f]">{item.name}</p>
-                            <p class="mt-0.5 text-xs text-[#6e6e73]">{item.nameZh}</p>
+                          <div class="flex flex-1 items-center justify-center px-5 pb-5 min-h-0">
+                            <img class="h-full w-full object-contain" src={item.image} alt={item.name} loading="lazy" style={item.name === "CLARIANT" ? "max-width:64%;max-height:64%" : ""} />
                           </div>
                         </article>
                       </div>
@@ -415,8 +417,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="partner-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="partner-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="partner-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="partner-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -434,14 +436,16 @@ const faqSchema = {
               <div class="rf-cards-scroller-content client-scroll" id="client-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
                   {clients.map((item) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                    <div class="snap-start shrink-0" style="width:calc(315px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col justify-end rounded-[18px] bg-white p-6">
-                          <div class="flex flex-1 items-center justify-center">
-                            <img class="max-h-[100px] w-auto max-w-[180px] object-contain" src={item.image} alt={item.name} loading="lazy" />
+                        <article class="card-item flex h-[400px] w-[315px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-5 pt-5 pb-2">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.nameZh}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.name}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.desc : item.descEn}</p>
                           </div>
-                          <div>
-                            <p class="text-sm font-semibold text-[#1d1d1f]">{item.name}</p>
+                          <div class="flex flex-1 items-center justify-center px-5 pb-5 min-h-0">
+                            <img class:list={["object-contain", (item.name === "UNIQLO" || item.name === "THE NORTH FACE") ? "h-[64%] w-[64%]" : "h-[80%] w-[80%]"]} src={item.image} alt={item.name} loading="lazy" />
                           </div>
                         </article>
                       </div>
@@ -451,8 +455,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="client-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="client-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="client-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="client-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -484,8 +488,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="cert-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="cert-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="cert-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="cert-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -537,8 +541,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="ms-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="ms-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="ms-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="ms-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -570,8 +574,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -631,8 +635,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="faq-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
-          <button class="faq-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
+          <button class="faq-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="faq-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
@@ -752,6 +756,10 @@ const faqSchema = {
       vertical-align: -0.125em;
     }
 
+    .scroll-btn .material-symbols-outlined {
+      display: none;
+    }
+
     .btn-glass {
       border: 1px solid rgba(255,255,255,0.10);
       box-shadow:
@@ -847,31 +855,35 @@ const faqSchema = {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 48px;
-      height: 48px;
-      border-radius: 9999px;
-      background: rgba(255,255,255,0.08);
-      color: #ffffff;
-      border: 1px solid rgba(255,255,255,0.12);
+      width: 72px;
+      height: 72px;
+      padding: 0;
+      background: transparent;
+      border: none;
       cursor: pointer;
       transition: all 0.16s cubic-bezier(.4,0,.6,1);
-      box-shadow:
-        0 0.5px 0 rgba(255,255,255,0.25) inset,
-        0 8px 32px rgba(0,0,0,0.15),
-        0 1px 4px rgba(0,0,0,0.08);
-      backdrop-filter: blur(24px) saturate(200%);
-      -webkit-backdrop-filter: blur(24px) saturate(200%);
-      text-shadow: 0 1px 3px rgba(0,0,0,0.3);
     }
 
     .scroll-btn.left-0 { left: 12px; }
     .scroll-btn.right-0 { right: 12px; }
 
     .scroll-btn:hover {
-      background: rgba(162, 212, 10, 0.25);
-      border-color: rgba(255,255,255,0.20);
-      color: #ffffff;
       transform: translateY(-50%) scale(1.06);
+    }
+
+    .scroll-btn:hover svg path {
+      fill: rgba(162, 212, 10, 0.68) !important;
+    }
+
+    .scroll-btn .material-symbols-outlined {
+      display: none;
+    }
+
+    .scroll-btn svg {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      transition: all 0.16s cubic-bezier(.4,0,.6,1);
     }
 
     .card-item {
