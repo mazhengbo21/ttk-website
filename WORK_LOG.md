@@ -32,6 +32,11 @@ git tag "backup-$(date +%Y%m%d-%H%M)"
 - 例如：`backup: navigation liquid glass [skip ci]`
 - 避免一次性修改 10+ 文件后无法回退
 
+### 规则 6：所有问答交流使用中文
+- 与用户之间的所有问答、解释、讨论，一律用中文回复
+- 代码、变量名、终端命令等保持英文不变
+- 仅当用户主动使用英文提问时，才跟随使用英文
+
 ---
 
 ## 恢复流程
@@ -86,6 +91,19 @@ git reset --hard <commit-hash>  # 恢复到那个 commit
 10. CTA 已合并到 Footer
 11. 滚动按钮（绿色毛玻璃 + 蓝色 hover + 边缘隐藏）
 12. 全屏 Apple 宽度布局
+13. 首张卡片偏移与标题对齐（calc viewport offset）
+14. 段落标题改为 Apple 同排模式：h2 + span\[灰色] 同一行
+15. 所有 scroll 卡片尺寸改为 card-17 比例 240×300（卡片居中）
+16. Playwright 安装用于准确的页面渲染数据采集
+### 2026-06-14 — 全部 scroll section 采用苹果 Store 层级结构
+- **最终偏移值**: `calc(100vw / 16)` (1440px 下 = 90px)
+- **卡片尺寸**: 所有 scroll card 统一 400×500 (Apple card-40 比例)
+- **Apple 结构改造**:
+  - `rf-cards-scroller > rf-cards-scroller-crop > rf-cards-scroller-content(overflow-x:scroll, scroll-snap-type:x mandatory) > rf-cards-scroller-platter(inline-flex) > div[role=listitem] > rf-cards-scroller-itemview(transform:translateX) > article.card-item`
+  - `rs-cards-shelf-header` 代替原有 heading 容器
+- **阴影修复**: `overflow-y: auto` 裁切阴影 → scroll 容器加 `padding-bottom: 16px`
+- **Snap 方案**: 外层 div(位置 0) 作为 snap target，内部卡片用 transform 偏移，解决 Chromium 自动 scrollLeft 问题
+- git commit 待定
 
 ### 2026-06-14 — 建立工作留痕协议
 - 创建本文件 `WORK_LOG.md`

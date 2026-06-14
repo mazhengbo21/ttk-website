@@ -385,24 +385,34 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "国际合作伙伴" : "International Partners"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">INTERNATIONAL PARTNERS</p>
-          <p class="mt-4 text-[#5a6874]">{isZh ? "与全球领先化工品牌建立长期合作关系" : "Long-term cooperation with leading chemical brands"}</p>
-        </div>
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader inline text-[28px] font-semibold text-[#1d1d1f]">{isZh ? "国际合作伙伴" : "International Partners"}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-[28px] font-semibold text-[#6e6e73]"> {isZh ? "与全球领先化工品牌建立长期合作关系" : "Long-term cooperation with leading chemical brands"}</span>
       </div>
       <div class="px-0">
         <div class="relative">
-          <div class="partner-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pl-6 lg:pl-16" id="partner-scroll">
-            {partners.map((item) => (
-              <article class="card-item snap-start flex h-[400px] w-[300px] shrink-0 flex-col justify-end rounded-[18px]" style="background: #fff url({item.image}) no-repeat center 38%/55% auto">
-                <div class="w-full px-6 py-5 text-center" style="background: linear-gradient(to top, #fff 40%, rgba(255,255,255,0.85) 65%, transparent 100%);">
-                  <p class="text-sm font-bold text-[#1d1d1f]">{item.name}</p>
-                  <p class="mt-0.5 text-xs text-[#6e6e73]">{item.nameZh}</p>
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content partner-scroll" id="partner-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {partners.map((item) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col justify-end rounded-[18px] bg-white p-6">
+                          <div class="flex flex-1 items-center justify-center">
+                            <img class="max-h-[100px] w-auto max-w-[180px] object-contain" src={item.image} alt={item.name} loading="lazy" />
+                          </div>
+                          <div>
+                            <p class="text-sm font-semibold text-[#1d1d1f]">{item.name}</p>
+                            <p class="mt-0.5 text-xs text-[#6e6e73]">{item.nameZh}</p>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
           </div>
           <button class="partner-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="partner-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -411,22 +421,32 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "服务的客户品牌" : "Trusted by Global Brands"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">TRUSTED BY GLOBAL BRANDS</p>
-        </div>
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "服务的客户品牌" : "Trusted by Global Brands"}</h2>
       </div>
       <div class="px-0">
         <div class="relative">
-          <div class="client-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pl-6 lg:pl-16" id="client-scroll">
-            {clients.map((item) => (
-              <article class="card-item snap-start flex h-[400px] w-[300px] shrink-0 flex-col justify-end rounded-[18px]" style="background: #fff url({item.image}) no-repeat center 38%/55% auto">
-                <div class="w-full px-6 py-5 text-center" style="background: linear-gradient(to top, #fff 40%, rgba(255,255,255,0.85) 65%, transparent 100%);">
-                  <p class="text-sm font-bold text-[#1d1d1f]">{item.name}</p>
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content client-scroll" id="client-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {clients.map((item) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col justify-end rounded-[18px] bg-white p-6">
+                          <div class="flex flex-1 items-center justify-center">
+                            <img class="max-h-[100px] w-auto max-w-[180px] object-contain" src={item.image} alt={item.name} loading="lazy" />
+                          </div>
+                          <div>
+                            <p class="text-sm font-semibold text-[#1d1d1f]">{item.name}</p>
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
           </div>
           <button class="client-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="client-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -435,22 +455,30 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "资质认证" : "Certifications"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">CERTIFICATIONS</p>
-          <p class="mt-4 text-[#5a6874]">{isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</p>
-        </div>
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader inline text-[28px] font-semibold text-[#1d1d1f]">{isZh ? "资质认证" : "Certifications"}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-[28px] font-semibold text-[#6e6e73]"> {isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</span>
       </div>
       <div class="px-0">
         <div class="relative">
-          <div class="cert-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pl-6 lg:pl-16" id="cert-scroll">
-            {certifications.map((item) => (
-              <article class="card-item snap-start flex h-[400px] w-[300px] shrink-0 flex-col rounded-[18px] bg-white px-8 pb-8 pt-20" style="background-image: url({item.image}); background-size: 40px auto; background-position: center 48px; background-repeat: no-repeat;">
-                <h3 class="mb-2 text-center text-lg font-bold text-[#1d1d1f]">{item.name}</h3>
-                <p class="text-center text-xs leading-relaxed text-[#6e6e73]">{item.nameZh}</p>
-              </article>
-            ))}
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content cert-scroll" id="cert-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {certifications.map((item) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
+                          <img class="mb-4 h-8 w-8 object-contain" src={item.image} alt={item.name} loading="lazy" />
+                          <h3 class="mb-1 text-base font-semibold text-[#1d1d1f]">{item.name}</h3>
+                          <p class="text-xs leading-relaxed text-[#6e6e73]">{item.nameZh}</p>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
           <button class="cert-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="cert-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -459,42 +487,49 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "发展历程" : "Milestones"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">MILESTONES</p>
-        </div>
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "发展历程" : "Milestones"}</h2>
       </div>
       <div class="px-0">
         <div class="relative">
-          <div class="ms-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory pl-6 lg:pl-16" id="ms-scroll">
-            {milestones.map((item, index) => (
-              <article class="card-item snap-start flex h-[260px] w-[340px] shrink-0 flex-col overflow-hidden rounded-[18px]">
-                {index === 0 && item.image ? (
-                  <>
-                    <div class="absolute inset-0">
-                      <img class="h-full w-full object-cover" src={item.image} alt={`Milestone ${item.year}`} loading="eager" />
-                    </div>
-                    <div class="relative z-10 flex h-full flex-col justify-between p-6" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 20%, transparent 60%);">
-                      <div class="flex items-baseline gap-2">
-                        <span class="text-2xl font-bold text-white drop-shadow-lg">{item.year}</span>
-                        <span class="text-sm font-semibold text-[#a2d40a] drop-shadow-lg">{item.label}</span>
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content ms-scroll" id="ms-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {milestones.map((item, index) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item relative flex h-[500px] w-[400px] shrink-0 flex-col overflow-hidden rounded-[18px]">
+                        {index === 0 && item.image ? (
+                          <div class="rf-ccard-content h-full w-full">
+                            <div class="rf-ccard-img-full-wrapper h-full w-full">
+                              <img class="h-full w-full object-cover" src={item.image} alt={`Milestone ${item.year}`} loading="eager" />
+                            </div>
+                            <div class="rf-ccard-content-info absolute bottom-0 left-0 right-0 p-5" style="background: linear-gradient(to top, rgba(0,0,0,0.6) 20%, transparent 60%);">
+                              <div class="flex items-baseline gap-2">
+                                <span class="text-lg font-bold text-white">{item.year}</span>
+                                <span class="text-xs font-semibold text-[#a2d40a]">{item.label}</span>
+                              </div>
+                              <p class="mt-1 text-xs leading-snug text-white/80">{item.text}</p>
+                            </div>
+                          </div>
+                        ) : (
+                          <div class="flex h-full flex-col justify-end p-6">
+                            <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-base text-[#a2d40a]">
+                              <span class="material-symbols-outlined text-lg">{item.icon}</span>
+                            </span>
+                            <p class="mb-1 text-base font-semibold text-[#1d1d1f]">{item.year}</p>
+                            <p class="mb-2 text-xs font-semibold text-[#a2d40a]">{item.label}</p>
+                            <p class="text-sm leading-relaxed text-[#6e6e73]">{item.text}</p>
+                          </div>
+                        )}
+                        </article>
                       </div>
-                      <p class="max-w-[60%] self-end text-right text-sm leading-snug text-white/90 drop-shadow-lg">{item.text}</p>
                     </div>
-                  </>
-                ) : (
-                  <div class="flex h-full flex-col justify-end p-8">
-                    <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-base text-[#a2d40a]">
-                      <span class="material-symbols-outlined text-lg">{item.icon}</span>
-                    </span>
-                    <p class="mb-1 text-lg font-bold text-[#1d1d1f]">{item.year}</p>
-                    <p class="mb-3 text-xs font-semibold text-[#a2d40a]">{item.label}</p>
-                    <p class="text-sm leading-relaxed text-[#6e6e73]">{item.text}</p>
-                  </div>
-                )}
-              </article>
-            ))}
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
           <button class="ms-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="ms-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -503,22 +538,29 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">WHY TTK</p>
-            <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "为什么选择涂泰克" : "Why TTK"}</h2>
-          </div>
-        </div>
-        <div class="px-0">
-          <div class="relative">
-            <div class="why-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pl-6 lg:pl-16" id="why-scroll">
-            {whyItems.map((item) => (
-              <article class="card-item snap-start flex h-[400px] w-[300px] shrink-0 flex-col items-center rounded-[18px] bg-white px-8 pb-8 pt-24 text-center">
-                <span class="mb-6 flex h-12 w-12 items-center justify-center rounded-full bg-[#001f61] text-xl text-[#a2d40a]">{item.icon}</span>
-                <h3 class="mb-3 text-xl font-semibold text-[#1d1d1f]">{item.title}</h3>
-                <p class="text-sm leading-relaxed text-[#6e6e73]">{item.text}</p>
-              </article>
-            ))}
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "为什么选择涂泰克" : "Why TTK"}</h2>
+      </div>
+      <div class="px-0">
+        <div class="relative">
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content why-scroll" id="why-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {whyItems.map((item) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
+                        <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-base text-[#a2d40a]">{item.icon}</span>
+                        <h3 class="mb-2 text-base font-semibold text-[#1d1d1f]">{item.title}</h3>
+                        <p class="text-sm leading-relaxed text-[#6e6e73]">{item.text}</p>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
           <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -530,14 +572,13 @@ const faqSchema = {
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
           <div>
-            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">FEATURED PRODUCTS</p>
             <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "重点产品" : "Featured Products"}</h2>
           </div>
           <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
         </div>
         <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
           {featuredProducts.map((item, index) => (
-            <a href={`/${locale}/products/${item.slug}/`} class:list={["group overflow-hidden rounded-lg border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
+            <a href={`/${locale}/products/${item.slug}/`} class:list={["group overflow-hidden rounded-[18px] bg-white shadow-[2px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[2px_4px_16px_rgba(0,0,0,0.19)] reveal", `reveal-delay-${(index % 4) + 1}`]}>
               <div class="overflow-hidden bg-[#f5f5f7]">
                 <img class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" />
               </div>
@@ -553,25 +594,32 @@ const faqSchema = {
     </section>
 
     <section class="bg-[#f5f5f7] py-16 md:py-20 overflow-hidden">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "常见问题" : "FAQ"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">FAQ</p>
-        </div>
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); margin-bottom: 2.5rem;">
+        <h2 class="rs-cards-shelf-mainheader text-3xl font-semibold text-[#1d1d1f] md:text-4xl">{isZh ? "常见问题" : "FAQ"}</h2>
       </div>
       <div class="px-0">
         <div class="relative">
-          <div class="faq-scroll flex gap-4 overflow-x-auto snap-x snap-mandatory scroll-smooth pl-6 lg:pl-16" id="faq-scroll">
-            {faqs.map(([question, answer], index) => (
-              <article class="card-item snap-start flex h-[400px] w-[340px] shrink-0 flex-col rounded-[18px] bg-white p-8">
-                <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-sm font-bold text-[#a2d40a]">Q{index + 1}</span>
-                <h3 class="mb-4 text-base font-bold leading-snug text-[#1d1d1f]">{question}</h3>
-                <div class="flex-1 pt-4">
-                  <span class="mb-2 block text-xs font-semibold text-[#a2d40a]">{isZh ? "解答" : "Answer"}</span>
-                  <p class="text-sm leading-relaxed text-[#6e6e73]">{answer}</p>
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content faq-scroll" id="faq-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {faqs.map(([question, answer], index) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
+                        <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-sm font-bold text-[#a2d40a]">Q{index + 1}</span>
+                        <h3 class="mb-4 text-base font-semibold leading-snug text-[#1d1d1f]">{question}</h3>
+                        <div class="flex-1 pt-4">
+                          <span class="mb-2 block text-xs font-semibold text-[#a2d40a]">{isZh ? "解答" : "Answer"}</span>
+                          <p class="text-sm leading-relaxed text-[#6e6e73]">{answer}</p>
+                        </div>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
                 </div>
-              </article>
-            ))}
+              </div>
+            </div>
           </div>
           <button class="faq-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><span class="material-symbols-outlined text-2xl">chevron_left</span></button>
           <button class="faq-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><span class="material-symbols-outlined text-2xl">chevron_right</span></button>
@@ -817,7 +865,6 @@ const faqSchema = {
     }
 
     .card-item {
-      scroll-snap-align: start;
       box-shadow: 2px 4px 12px rgba(0,0,0,0.08);
       transition: transform 0.5s cubic-bezier(.165,.84,.44,1), box-shadow 0.3s cubic-bezier(.4,0,.6,1);
     }
@@ -830,7 +877,17 @@ const faqSchema = {
     #why-scroll, #partner-scroll, #client-scroll, #cert-scroll, #ms-scroll, #faq-scroll {
       scrollbar-width: none;
       -ms-overflow-style: none;
-      padding: 8px 4px;
+    }
+    #partner-scroll .rf-cards-scroller-itemview,
+    #client-scroll .rf-cards-scroller-itemview,
+    #cert-scroll .rf-cards-scroller-itemview,
+    #why-scroll .rf-cards-scroller-itemview,
+    #ms-scroll .rf-cards-scroller-itemview,
+    #faq-scroll .rf-cards-scroller-itemview {
+      transform: translateX(calc(100vw / 16));
+    }
+    #partner-scroll, #client-scroll, #cert-scroll, #why-scroll, #ms-scroll, #faq-scroll {
+      padding-bottom: 16px;
     }
 
     #why-scroll::-webkit-scrollbar, #partner-scroll::-webkit-scrollbar, #client-scroll::-webkit-scrollbar, #cert-scroll::-webkit-scrollbar, #ms-scroll::-webkit-scrollbar, #faq-scroll::-webkit-scrollbar {
