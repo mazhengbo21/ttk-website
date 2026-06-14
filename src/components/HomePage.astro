@@ -86,28 +86,58 @@ const series = [
   },
 ];
 
-const partners = ["DUPONT 杜邦", "CLARIANT 科莱恩", "TANREX", "HUNTSMAN 亨斯迈", "nano-tex", "TEXCOTE"];
-const clients = [
-  { name: isZh ? "杜邦" : "DuPont", image: "/brand/clients/dupont.png" },
-  { name: "3M", image: "/brand/clients/3m.png" },
-  { name: isZh ? "优衣库" : "Uniqlo", image: "/brand/clients/uniqlo.png" },
-  { name: isZh ? "北面" : "The North Face", image: "/brand/clients/northface.png" },
-  { name: isZh ? "斐乐" : "Fila", image: "/brand/clients/fila.png" },
-  { name: isZh ? "波司登" : "Bosideng", image: "/brand/clients/bosideng.png" },
-  { name: isZh ? "耐克" : "Nike", image: "/brand/clients/nike.png" },
-  { name: isZh ? "阿迪达斯" : "Adidas", image: "/brand/clients/adidas.png" },
+const partners = [
+  { name: "DUPONT", nameZh: "杜邦", image: "/brand/partners/dupont.png" },
+  { name: "CLARIANT", nameZh: "科莱恩", image: "/brand/partners/clariant.svg" },
+  { name: "TANATEX", nameZh: "拓纳化学", image: "/brand/partners/tanatex.svg" },
+  { name: "HUNTSMAN", nameZh: "亨斯迈", image: "/brand/partners/huntsman.svg" },
+  { name: "Nano-Tex", nameZh: "纳米泰克斯", image: "/brand/partners/nanotex.png" },
+  { name: "TEXCOTE", nameZh: "德科纳米", image: "/brand/partners/texcote.png" },
 ];
-const certifications = ["ISO 9001", "ISO 14001", "OHSAS 18001", "Bluesign®", "OEKO-TEX® 100", "RWS", "FDA 510(k)", "CE"];
+const clients = [
+  { name: isZh ? "优衣库" : "Uniqlo", image: "/brand/clients/uniqlo.svg" },
+  { name: isZh ? "北面" : "The North Face", image: "/brand/clients/northface.svg" },
+  { name: isZh ? "斐乐" : "Fila", image: "/brand/clients/fila.svg" },
+  { name: isZh ? "波司登" : "Bosideng", image: "/brand/clients/bosideng.svg" },
+  { name: isZh ? "耐克" : "Nike", image: "/brand/clients/nike.svg" },
+  { name: isZh ? "阿迪达斯" : "Adidas", image: "/brand/clients/adidas.svg" },
+  { name: isZh ? "路易威登" : "Louis Vuitton", image: "/brand/clients/lv.svg" },
+  { name: "H&M", image: "/brand/clients/hm.svg" },
+  { name: isZh ? "露露乐蒙" : "Lululemon", image: "/brand/clients/lululemon.svg" },
+  { name: isZh ? "安踏" : "Anta", image: "/brand/clients/anta.svg" },
+  { name: isZh ? "迪桑特" : "Descente", image: "/brand/clients/descente.svg" },
+  { name: isZh ? "李宁" : "Li-Ning", image: "/brand/clients/lining.svg" },
+  { name: isZh ? "骆驼" : "Camel", image: "/brand/clients/camel.png" },
+  { name: isZh ? "蕉下" : "Beneunder", image: "/brand/clients/beneunder.png" },
+  { name: isZh ? "可隆" : "Kolon", image: "/brand/clients/kolon.svg" },
+];
+const certifications = [
+  { name: "Bluesign®", nameZh: "蓝标认证", image: "/brand/cert/bluesign.svg" },
+  { name: "OEKO-TEX® 100", nameZh: "国际环保纺织品认证", image: "/brand/cert/oeko-tex.svg" },
+  { name: "ISO 9001", nameZh: "质量管理体系认证", image: "/brand/cert/iso9001.svg" },
+  { name: "ISO 14001", nameZh: "环境管理体系认证", image: "/brand/cert/iso14001.svg" },
+  { name: "GB/T 45001", nameZh: "职业健康安全管理体系", image: "/brand/cert/gbt45001.svg" },
+  { name: "GJB 9001C", nameZh: "国军标质量管理体系", image: "/brand/cert/gjb9001c.svg" },
+  { name: "RWS", nameZh: "负责任羊毛标准", image: "/brand/cert/rws.svg" },
+  { name: "GRS", nameZh: "全球回收标准", image: "/brand/cert/grs.svg" },
+  { name: "RCS", nameZh: "回收声明标准", image: "/brand/cert/rcs.svg" },
+  { name: "HIGG FEM", nameZh: "环境模块验证", image: "/brand/cert/higg-fem.svg" },
+  { name: "HIGG FSLM", nameZh: "社会劳工模块验证", image: "/brand/cert/higg-fslm.svg" },
+  { name: "HIGG SLCP", nameZh: "社会与劳工整合评估", image: "/brand/cert/higg-slcp.svg" },
+  { name: "SIPP", nameZh: "可持续影响力合作伙伴", image: "/brand/cert/sipp.svg" },
+  { name: "INDITEX", nameZh: "Inditex 供应商认证", image: "/brand/cert/inditex.svg" },
+  { name: "ZDHC", nameZh: "有害化学物质零排放", image: "/brand/cert/zdhc.svg" },
+];
 
 const milestones = [
-  { year: "2001", text: isZh ? "公司成立，扎根盛泽纺织产业带，建立面料后整理生产基地。" : "Founded in Shengze textile cluster and established fabric finishing production base." },
-  { year: "2004", text: isZh ? "引进先进涂层设备，拓展干法涂层与湿法涂层能力。" : "Introduced advanced coating equipment and expanded dry and wet coating capability." },
-  { year: "2009", text: isZh ? "建立贴膜复合产线，形成多工艺协同服务能力。" : "Built lamination lines and formed multi-process finishing capability." },
-  { year: "2012", text: isZh ? "获评国家高新技术企业，成立研发检测中心。" : "Recognized as a National High-Tech Enterprise and established R&D testing center." },
-  { year: "2015", text: isZh ? "通过 Bluesign、OEKO-TEX 认证，获得自营进出口权。" : "Certified by Bluesign and OEKO-TEX, with independent import/export rights." },
-  { year: "2017", text: isZh ? "成立医疗防护用品部门，获药监局备案与 FDA、CE 认证。" : "Set up medical protective products division with NMPA filing, FDA and CE certification." },
-  { year: "2020", text: isZh ? "新冠疫情期间为抗疫提供医用防护面料与成品。" : "Provided medical protective fabrics and finished goods during the pandemic." },
-  { year: "2024", text: isZh ? "推出涂睿特®与涂睿适®自有品牌膜材，布局全球销售网络。" : "Launched TURIGHT® and TURIS® membranes and expanded global sales network." },
+  { year: "2001", label: isZh ? "创业元年" : "Founded", text: isZh ? "TTK涂泰克成立，第一个工厂。" : "TTK Tutaike founded, first factory.", icon: "", image: "/brand/milestone-2001.png" },
+  { year: "2004", label: isZh ? "产能扩张" : "Capacity Expansion", text: isZh ? "引进先进涂层设备，拓展干法涂层与湿法涂层能力。" : "Introduced advanced coating equipment and expanded dry and wet coating capability.", icon: "trending_up" },
+  { year: "2009", label: isZh ? "工艺拓展" : "Process Expansion", text: isZh ? "建立贴膜复合产线，形成多工艺协同服务能力。" : "Built lamination lines and formed multi-process finishing capability.", icon: "layers" },
+  { year: "2012", label: isZh ? "技术创新" : "Innovation", text: isZh ? "获评国家高新技术企业，成立研发检测中心。" : "Recognized as a National High-Tech Enterprise and established R&D testing center.", icon: "science" },
+  { year: "2015", label: isZh ? "国际认证" : "Certification", text: isZh ? "通过 Bluesign、OEKO-TEX 认证，获得自营进出口权。" : "Certified by Bluesign and OEKO-TEX, with independent import/export rights.", icon: "verified" },
+  { year: "2017", label: isZh ? "医疗防护" : "Medical Protection", text: isZh ? "成立医疗防护用品部门，获药监局备案与 FDA、CE 认证。" : "Set up medical protective products division with NMPA filing, FDA and CE certification.", icon: "local_hospital" },
+  { year: "2020", label: isZh ? "社会责任" : "Social Responsibility", text: isZh ? "新冠疫情期间为抗疫提供医用防护面料与成品。" : "Provided medical protective fabrics and finished goods during the pandemic.", icon: "volunteer_activism" },
+  { year: "2024", label: isZh ? "品牌升级" : "Brand Upgrade", text: isZh ? "推出涂睿特®与涂睿适®自有品牌膜材，布局全球销售网络。" : "Launched TURIGHT® and TURIS® membranes and expanded global sales network.", icon: "rocket_launch" },
 ];
 
 const whyItems = [
