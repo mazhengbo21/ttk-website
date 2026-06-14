@@ -1,0 +1,93 @@
+# 工作留痕协议
+
+## 核心规则
+
+### 规则 1：每次回滚前先 git commit
+```bash
+git add -A
+git commit -m "backup: <描述当前状态> [skip ci]"
+```
+- 任何 `git checkout --`、`git reset --hard`、`git restore` 之前，必须 commit
+- commit message 以 `backup:` 开头，加 `[skip ci]` 避免触发部署
+- 即使改动未完成也 commit（反正可以 amend 或后续再改）
+
+### 规则 2：每个会话开始时创建归档备份
+```bash
+git tag "backup-$(date +%Y%m%d-%H%M)"
+```
+- 跨天工作时，每天第一条指令创建 tag 基线
+
+### 规则 3：每个会话结束时更新 WORK_LOG.md
+- 在下方「工作日志」区追加本次修改摘要
+- 记录：修改的文件、关键决策、遗留问题
+- 格式见模板
+
+### 规则 4：每次 `Write` 工具调用后记录
+- 修改了哪个文件
+- 改了什么（一句话）
+- 这样即使 git 历史丢失，也能从日志恢复
+
+### 规则 5：涉及大量改动的操作分步提交
+- 超过 3 个文件的修改，每完成一个模块 commit 一次
+- 例如：`backup: navigation liquid glass [skip ci]`
+- 避免一次性修改 10+ 文件后无法回退
+
+---
+
+## 恢复流程
+
+如果误操作导致工作丢失：
+
+### 从 git 恢复：
+```bash
+git log --oneline -20           # 找最近的 backup commit
+git reset --hard <commit-hash>  # 恢复到那个 commit
+```
+
+### 从 WORK_LOG.md 重建：
+1. 查看「工作日志」中最后一次完整记录的改动
+2. 按日志描述逐条恢复
+
+### 从数据库恢复（仅限对话记录）：
+- opencode.db: `C:\Users\mazhe\.local\share\opencode\opencode.db`
+- mimocode.db: `C:\Users\mazhe\.local\share\mimocode\mimocode.db`
+
+---
+
+## 工作日志
+
+### 2026-06-13 / 2026-06-14 — HomePage 卡片化改造（已丢失）
+> **原因**：`git checkout -- src/components/Navigation.astro src/components/HomePage.astro` 回滚了未 commit 的全部改动
+> **教训**：之前没有 WORK_LOG 协议，且修改前未 commit
+
+**涉及文件：**
+- `src/components/HomePage.astro` — 全部卡片化 + 滚动区域 + 间距 + 背景统一
+- `src/components/Navigation.astro` — 液态玻璃效果（已从对话重建）
+- `src/components/Footer.astro` — CTA 合并（已重建）
+- `public/brand/clients/*` — 15 个品牌 logo（已从 git 恢复）
+- `public/brand/cert/*` — 15 个认证 SVG（已从 git 恢复）
+- `public/brand/partners/*` — 6 个合作伙伴 logo（已从 git 恢复）
+
+**重建状态：**
+- Navigation.astro — ✅ 已从对话记录重建液态玻璃
+- Footer.astro — ✅ CTA 合并已完成
+- HomePage.astro — ❌ 全部改动丢失，需重新实现（见下方清单）
+
+**丢失的具体改动清单：**
+1. About 区 → 卡片形式（左文字+右图片，灰色 bg，圆角 20px）
+2. 为什么选择涂泰克 → 水平滚动卡片 h-[400px] w-[280px]
+3. 国际合作伙伴 → 6 品牌独立卡片 + 水平滚动
+4. 服务的客户品牌 → 15 品牌独立卡片 + 水平滚动
+5. 资质认证 → 15 认证项卡片 + 水平滚动
+6. 发展历程 → 8 卡片 + 第一张 2001 图片
+7. FAQ → CMS 驱动 + 水平滚动卡片
+8. 所有区域背景统一 bg-[#f5f5f7]，卡片 bg-white
+9. 间距统一 py-8 md:py-12
+10. CTA 已合并到 Footer
+11. 滚动按钮（绿色毛玻璃 + 蓝色 hover + 边缘隐藏）
+12. 全屏 Apple 宽度布局
+
+### 2026-06-14 — 建立工作留痕协议
+- 创建本文件 `WORK_LOG.md`
+- git commit `436edd0`: backup: current state before HomePage.astro restoration from conversation records
+- 当前基线：液态玻璃导航 ✅ + CTA Footer ✅ + 原始 HomePage.astro
