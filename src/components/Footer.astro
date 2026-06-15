@@ -24,66 +24,65 @@ const ctaText = isZh
             <h2 class="mb-3 text-xl font-semibold md:text-2xl lg:text-3xl">{ctaTitle}</h2>
             <p class="max-w-xl text-sm leading-relaxed text-white/70">{ctaText}</p>
           </div>
-          <a href={`${prefix}/contact/`} class="btn-glass btn-glass-primary inline-flex shrink-0 items-center gap-2 self-start rounded-full px-8 py-4 text-sm font-bold md:self-auto">
-            {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+          <a href={`${prefix}/contact/`} class="btn-glass btn-glass-primary inline-flex shrink-0 items-center gap-1.5 self-start rounded-full px-5 py-2 text-[10px] font-bold md:self-auto">
+            {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-[10px]">arrow_forward</span>
           </a>
         </div>
 
         <hr class="border-t border-white/10 my-8" />
 
         <!-- Links -->
-        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
+        <div class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
           <div class="sm:col-span-2">
-            <a href={`${prefix}/`} class="mb-4 flex items-center">
-              <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="h-[67px] w-auto max-w-[224px]" loading="lazy" />
+            <a href={`${prefix}/`} class="mb-3 flex items-center">
+              <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="h-[50px] md:h-[67px] w-auto max-w-[180px] md:max-w-[224px]" loading="lazy" />
             </a>
-            <p class="mb-4 max-w-md text-sm leading-relaxed text-white/70">
+            <p class="mb-3 max-w-md text-xs md:text-sm leading-relaxed text-white/70">
               {isZh ? "苏州涂泰克纺织科技集团有限公司，专注于功能性纺织后整理、工艺开发与面料解决方案。" : "TTK Tutaike focuses on functional textile finishing, process development and fabric solutions."}
             </p>
-            <div class="space-y-2 text-sm text-white/70">
-              <p class="flex items-start gap-2">
-                <span class="material-symbols-outlined mt-0.5 shrink-0 text-base text-[#a2d40a]">location_on</span>
+            <div class="space-y-1.5 text-xs md:text-sm text-white/70">
+              <p class="flex items-start gap-1.5">
+                <span class="material-symbols-outlined mt-0.5 shrink-0 text-sm md:text-base text-[#a2d40a]">location_on</span>
                 <span>{isZh ? "中国江苏吴江市盛泽镇南三环1599号" : "No.1599, South Third Ring Road, Shengze, Wujiang, Jiangsu, China"}</span>
               </p>
-              <p class="flex items-center gap-2">
-                <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">call</span>
+              <p class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined shrink-0 text-sm md:text-base text-[#a2d40a]">call</span>
                 400-600-1771
               </p>
-              <p class="flex items-center gap-2">
-                <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">mail</span>
+              <p class="flex items-center gap-1.5">
+                <span class="material-symbols-outlined shrink-0 text-sm md:text-base text-[#a2d40a]">mail</span>
                 ttk@szttk.com.cn
               </p>
             </div>
           </div>
 
-          <div>
-            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "产品中心" : "Products"}</h4>
-            <ul class="space-y-2.5 text-sm text-white/60">
-              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK"}</a></li>
-              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "野行防透" : "FUNCTION MEMBRANE"}</a></li>
-              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "源起自然" : "ECO-FABRIC"}</a></li>
-              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "特纱匠造" : "TECH YARN"}</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "工艺中心" : "Processes"}</h4>
-            <ul class="space-y-2.5 text-sm text-white/60">
-              <li><a href={`${prefix}/processes/dry-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "干法涂层" : "Dry Coating"}</a></li>
-              <li><a href={`${prefix}/processes/wet-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "湿法涂层" : "Wet Coating"}</a></li>
-              <li><a href={`${prefix}/processes/lamination/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "贴膜复合" : "Lamination"}</a></li>
-              <li><a href={`${prefix}/processes/transfer-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "转移涂层" : "Transfer Coating"}</a></li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "资源与公司" : "Resources & Company"}</h4>
-            <ul class="space-y-2.5 text-sm text-white/60">
-              <li><a href={`${prefix}/resources/company-news/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "公司新闻" : "Company News"}</a></li>
-              <li><a href={`${prefix}/resources/industry-insights/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "行业资讯" : "Industry Insights"}</a></li>
-              <li><a href={`${prefix}/about/brand/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "品牌背书" : "Brand Backing"}</a></li>
-              <li><a href={`${prefix}/contact/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "联系我们" : "Contact"}</a></li>
-            </ul>
+          <div class="grid grid-cols-3 gap-4 sm:col-span-2 lg:col-span-3">
+            <div>
+              <h4 class="mb-3 md:mb-4 text-[10px] md:text-xs font-bold tracking-wider text-white uppercase">{isZh ? "产品中心" : "Products"}</h4>
+              <ul class="space-y-1.5 md:space-y-2.5 text-xs md:text-sm text-white/60">
+                <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK"}</a></li>
+                <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "野行防透" : "FUNCTION MEMBRANE"}</a></li>
+                <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "源起自然" : "ECO-FABRIC"}</a></li>
+                <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "特纱匠造" : "TECH YARN"}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mb-3 md:mb-4 text-[10px] md:text-xs font-bold tracking-wider text-white uppercase">{isZh ? "工艺中心" : "Processes"}</h4>
+              <ul class="space-y-1.5 md:space-y-2.5 text-xs md:text-sm text-white/60">
+                <li><a href={`${prefix}/processes/dry-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "干法涂层" : "Dry Coating"}</a></li>
+                <li><a href={`${prefix}/processes/wet-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "湿法涂层" : "Wet Coating"}</a></li>
+                <li><a href={`${prefix}/processes/lamination/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "贴膜复合" : "Lamination"}</a></li>
+                <li><a href={`${prefix}/processes/transfer-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "转移涂层" : "Transfer Coating"}</a></li>
+              </ul>
+            </div>
+            <div>
+              <h4 class="mb-3 md:mb-4 text-[10px] md:text-xs font-bold tracking-wider text-white uppercase">{isZh ? "资源与公司" : "Resources & Company"}</h4>
+              <ul class="space-y-1.5 md:space-y-2.5 text-xs md:text-sm text-white/60">
+                <li><a href={`${prefix}/resources/company-news/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "公司新闻" : "Company News"}</a></li>
+                <li><a href={`${prefix}/resources/industry-insights/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "行业资讯" : "Industry Insights"}</a></li>
+                <li><a href={`${prefix}/about/brand/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "品牌背书" : "Brand Backing"}</a></li>
+                <li><a href={`${prefix}/contact/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "联系我们" : "Contact"}</a></li>
+              </ul>
           </div>
         </div>
 
