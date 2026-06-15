@@ -119,3 +119,11 @@ git reset --hard <commit-hash>  # 恢复到那个 commit
 - 创建本文件 `WORK_LOG.md`
 - git commit `436edd0`: backup: current state before HomePage.astro restoration from conversation records
 - 当前基线：液态玻璃导航 ✅ + CTA Footer ✅ + 原始 HomePage.astro
+
+### 2026-06-15 — 为什么选择涂泰克区域重建
+- **卡片图标**: 从 `public/brand/icons/` 使用 SVG 图标（icon-workshop、icon-equipment、icon-lab、icon-team）
+- **卡片布局**: 改为与 partners/clients 相同格式：上方文字（中文标题 + 英文标题 + 描述）+ 下方图标
+- **卡片尺寸**: 400×500（与其他 scroll section 一致）
+- **描述内容**: 还原为原始 4 段描述文字
+- **RWS SVG**: viewBox 调整为 `250 60 320 340`，增加顶部 20px 留白修复裁切
+- git commit: `pending`

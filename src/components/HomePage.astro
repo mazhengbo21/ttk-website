@@ -118,21 +118,21 @@ const clients = [
   { name: "KOLON", nameZh: "可隆", desc: "户外生活方式", descEn: "Outdoor lifestyle", image: "/brand/clients/kolon.svg" },
 ];
 const certifications = [
-  { name: "Bluesign®", nameZh: "蓝标认证", image: "/brand/cert/bluesign.svg" },
-  { name: "OEKO-TEX® 100", nameZh: "国际环保纺织品认证", image: "/brand/cert/oeko-tex.svg" },
-  { name: "ISO 9001", nameZh: "质量管理体系认证", image: "/brand/cert/iso9001.svg" },
-  { name: "ISO 14001", nameZh: "环境管理体系认证", image: "/brand/cert/iso14001.svg" },
-  { name: "GB/T 45001", nameZh: "职业健康安全管理体系", image: "/brand/cert/gbt45001.svg" },
-  { name: "GJB 9001C", nameZh: "国军标质量管理体系", image: "/brand/cert/gjb9001c.svg" },
-  { name: "RWS", nameZh: "负责任羊毛标准", image: "/brand/cert/rws.svg" },
-  { name: "GRS", nameZh: "全球回收标准", image: "/brand/cert/grs.svg" },
-  { name: "RCS", nameZh: "回收声明标准", image: "/brand/cert/rcs.svg" },
-  { name: "HIGG FEM", nameZh: "环境模块验证", image: "/brand/cert/higg-fem.svg" },
-  { name: "HIGG FSLM", nameZh: "社会劳工模块验证", image: "/brand/cert/higg-fslm.svg" },
-  { name: "HIGG SLCP", nameZh: "社会与劳工整合评估", image: "/brand/cert/higg-slcp.svg" },
-  { name: "SIPP", nameZh: "可持续影响力合作伙伴", image: "/brand/cert/sipp.svg" },
-  { name: "INDITEX", nameZh: "Inditex 供应商认证", image: "/brand/cert/inditex.svg" },
-  { name: "ZDHC", nameZh: "有害化学物质零排放", image: "/brand/cert/zdhc.svg" },
+  { name: "Bluesign®", nameZh: "蓝标认证", subtitle: "环保染整标准", image: "/brand/cert/bluesign.svg" },
+  { name: "OEKO-TEX® 100", nameZh: "国际环保纺织品认证", subtitle: "纺织品安全认证", image: "/brand/cert/oeko-tex.svg" },
+  { name: "ISO 9001", nameZh: "质量管理体系认证", subtitle: "质量管理体系", image: "/brand/cert/iso9001.svg" },
+  { name: "ISO 14001", nameZh: "环境管理体系认证", subtitle: "环境管理体系", image: "/brand/cert/iso14001.svg" },
+  { name: "GB/T 45001", nameZh: "职业健康安全管理体系", subtitle: "安全管理认证", image: "/brand/cert/gbt45001.svg" },
+  { name: "GJB 9001C", nameZh: "国军标质量管理体系", subtitle: "军品质量管理", image: "/brand/cert/gjb9001c.svg" },
+  { name: "RWS", nameZh: "负责任羊毛标准", subtitle: "羊毛溯源认证", image: "/brand/cert/rws.svg" },
+  { name: "GRS", nameZh: "全球回收标准", subtitle: "回收再生认证", image: "/brand/cert/grs.svg" },
+  { name: "RCS", nameZh: "回收声明标准", subtitle: "回收材料声明", image: "/brand/cert/rcs.svg" },
+  { name: "HIGG FEM", nameZh: "环境模块验证", subtitle: "环境绩效评估", image: "/brand/cert/higg-fem.svg" },
+  { name: "HIGG FSLM", nameZh: "社会劳工模块验证", subtitle: "劳工权益评估", image: "/brand/cert/higg-fslm.svg" },
+  { name: "HIGG SLCP", nameZh: "社会与劳工整合评估", subtitle: "社会责任评估", image: "/brand/cert/higg-slcp.svg" },
+  { name: "SIPP", nameZh: "可持续影响力合作伙伴", subtitle: "可持续合作伙伴", image: "/brand/cert/sipp.svg" },
+  { name: "INDITEX", nameZh: "Inditex 供应商认证", subtitle: "供应链合规认证", image: "/brand/cert/inditex.svg" },
+  { name: "ZDHC", nameZh: "有害化学物质零排放", subtitle: "零排放承诺", image: "/brand/cert/zdhc.svg" },
 ];
 
 const milestones = [
@@ -148,32 +148,28 @@ const milestones = [
 
 const whyItems = [
   {
-    icon: "science",
-    title: isZh ? "研发驱动" : "R&D Driven",
-    text: isZh
-      ? "国家高新技术企业，江苏省功能性抗菌防护服面料工程技术研究中心，AI 智能检测三重视觉闭环。"
-      : "National high-tech enterprise with engineering research center and AI-enabled inspection loop.",
+    icon: "/brand/icons/icon-workshop.svg",
+    title: isZh ? "标准化生产车间" : "Standardized Workshop",
+    titleEn: "Standardized Workshop",
+    desc: isZh ? "通过 ISO9001 认证的标准化大生产车间，配备 AI 智能检测视觉闭环系统，从源头保障产品品质与交付周期。" : "ISO 9001 certified standardized workshops with AI-powered visual inspection loop, ensuring product quality and delivery from the source.",
   },
   {
-    icon: "verified",
-    title: isZh ? "国际认证" : "International Certifications",
-    text: isZh
-      ? "ISO 9001、ISO 14001、OHSAS 18001、Bluesign、OEKO-TEX STANDARD 100、RWS 等多重认证。"
-      : "Certified under ISO 9001, ISO 14001, OHSAS 18001, Bluesign, OEKO-TEX STANDARD 100 and RWS.",
+    icon: "/brand/icons/icon-equipment.svg",
+    title: isZh ? "先进生产设备" : "Advanced Equipment",
+    titleEn: "Advanced Equipment",
+    desc: isZh ? "引进国际先进涂层、复合、压光设备，湿法、干法、精品压光、转移、复合、水洗、等后整理工艺，全流程管控，卓越设计与精准制造工艺全程护航品质。" : "Imported international advanced coating, lamination and calendering equipment covering wet coating, dry coating, calendering, transfer, lamination, washing and other finishing processes with full-process control.",
   },
   {
-    icon: "precision_manufacturing",
-    title: isZh ? "九大部门" : "Nine Departments",
-    text: isZh
-      ? "干法涂层、湿法涂层、小湿法涂层、贴膜复合、转移涂层、滚涂印花、精品压光、检测中心、贸易部。"
-      : "Dry coating, wet coating, mini wet coating, lamination, transfer coating, roller printing, calendering, test center and trading.",
+    icon: "/brand/icons/icon-lab.svg",
+    title: isZh ? "专业检测实验室" : "Professional Testing Lab",
+    titleEn: "Professional Testing Lab",
+    desc: isZh ? "专业检测实验室支持客户现场验测与工艺验证，提供环保合规（甲醛/pH/异味/PFOA/PFOS）、全套色牢度、物理机械性能及水洗外观保持性测试，让每一次合作都心中有数。" : "Professional testing lab supports on-site inspection and process validation, offering eco-compliance (formaldehyde/pH/odor/PFOA/PFOS), color fastness, mechanical properties and wash appearance retention testing.",
   },
   {
-    icon: "public",
-    title: isZh ? "全球服务" : "Global Service",
-    text: isZh
-      ? "深耕功能性抗菌面料 26 年，服务户外、运动、通勤、防护与功能时装等全球品牌客户。"
-      : "26 years serving outdoor, sportswear, commuting, protection and functional fashion brands.",
+    icon: "/brand/icons/icon-team.svg",
+    title: isZh ? "全流程协同服务" : "End-to-End Service",
+    titleEn: "End-to-End Service",
+    desc: isZh ? "从环境织造到成品出货全流程覆盖，多个部门协同，专业团队提供售前咨询、售中跟进与售后支持，无论您在哪里，我们都在身边。" : "Full-process coverage from weaving to finished goods delivery, with multiple departments collaborating to provide pre-sales consultation, in-sales follow-up and after-sales support.",
   },
 ];
 
@@ -209,12 +205,21 @@ const featuredProducts = [
 ];
 
 const faqs = await getHomeFaqs(locale, [
-  [isZh ? "TTK 提供哪些核心服务？" : "What core services does TTK offer?", isZh ? "TTK 涂泰克提供纺织后整理全流程服务，覆盖干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等核心工艺。" : "TTK provides full textile finishing services including dry coating, wet coating, lamination, transfer coating, roller printing and calendering."],
-  [isZh ? "是否支持定制开发和打样？" : "Does TTK support sampling?", isZh ? "支持。客户可提供基布、目标功能和应用场景，TTK 会评估产品方向、工艺路线、打样周期和量产可行性。" : "Yes. Customers can provide base fabric, target functions and application scenarios for feasibility evaluation and sampling."],
-  [isZh ? "TTK 有哪些认证资质？" : "What certifications does TTK have?", isZh ? "TTK 拥有 ISO 9001、ISO 14001、OHSAS 18001、Bluesign®、OEKO-TEX STANDARD 100、RWS 等认证，同时具备 FDA 510(k) 和 CE 认证。" : "TTK holds ISO 9001, ISO 14001, OHSAS 18001, Bluesign®, OEKO-TEX STANDARD 100, RWS, FDA 510(k) and CE certifications."],
-  [isZh ? "如何选择合适的面料工艺？" : "How do I choose a finishing process?", isZh ? "建议先明确防水、透湿、防风、抗菌、手感、克重和成本目标，再结合基布材质选择干法涂层、湿法涂层、贴膜复合或压光等方案。" : "Start with waterproof, breathable, windproof, antimicrobial, handfeel, weight and cost targets, then match the base fabric with coating, lamination or calendering routes."],
-  [isZh ? "干法涂层和湿法涂层有什么区别？" : "What is the difference between dry and wet coating?", isZh ? "干法涂层更适合外观、手感和快速开发的综合调整；湿法涂层更关注柔软触感、透湿平衡和舒适穿着表现。" : "Dry coating is strong for surface appearance and fast development; wet coating focuses on soft handfeel, moisture balance and wearing comfort."],
-  [isZh ? "如何获取报价？" : "How can I get a quote?", isZh ? "可以通过网站联系表单、电话 400-600-1771 或邮箱 ttk@szttk.com.cn 提供需求信息，业务团队会根据产品、工艺、数量和交期评估报价。" : "Submit requirements through the contact form, phone 400-600-1771 or email ttk@szttk.com.cn. The sales team will evaluate product, process, quantity and lead time."],
+  [isZh ? "TTK 提供哪些核心服务？" : "What core services does TTK offer?", isZh ? "TTK 涂泰克提供纺织后整理全流程服务，覆盖干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等核心工艺。" : "TTK provides full textile finishing services including dry coating, wet coating, lamination, transfer coating, roller printing and calendering.", "precision_manufacturing"],
+  [isZh ? "什么是干法涂层？" : "What is dry coating?", isZh ? "干法涂层是将涂层剂溶解在溶剂中，通过刮刀或辊涂方式均匀涂覆在基布表面，再经烘箱干燥成膜的工艺。适合追求外观、手感和快速开发的综合调整。" : "Dry coating applies coating solution to base fabric via knife or roller, then dries in oven. Best for appearance, handfeel and fast development.", "format_paint"],
+  [isZh ? "湿法涂层有什么特点？" : "What are the characteristics of wet coating?", isZh ? "湿法涂层是将涂层剂涂覆后直接进入凝固浴，通过相分离形成多孔结构。特点是柔软触感、透湿平衡好，适合舒适穿着表现。" : "Wet coating forms porous structure through coagulation bath. Features soft handfeel and moisture balance for comfortable wearing.", "water_drop"],
+  [isZh ? "贴膜复合是什么工艺？" : "What is lamination process?", isZh ? "贴膜复合是将功能薄膜（如PTFE、PU膜）通过热压或胶粘方式与基布结合的工艺。可实现防水透湿、防风等高性能表现。" : "Lamination bonds functional membrane (PTFE, PU) to base fabric via heat or adhesive. Achieves waterproof breathable and windproof performance.", "layers"],
+  [isZh ? "如何选择合适的面料工艺？" : "How do I choose a finishing process?", isZh ? "建议先明确防水、透湿、防风、抗菌、手感、克重和成本目标，再结合基布材质选择干法涂层、湿法涂层、贴膜复合或压光等方案。" : "Start with waterproof, breathable, windproof, antimicrobial, handfeel, weight and cost targets, then match the base fabric with coating, lamination or calendering routes.", "route"],
+  [isZh ? "TTK 有哪些认证资质？" : "What certifications does TTK have?", isZh ? "TTK 拥有 ISO 9001、ISO 14001、Bluesign®、OEKO-TEX STANDARD 100、RWS、GRS 等认证，同时具备 FDA 510(k) 和 CE 认证。" : "TTK holds ISO 9001, ISO 14001, Bluesign®, OEKO-TEX STANDARD 100, RWS, GRS, FDA 510(k) and CE certifications.", "verified"],
+  [isZh ? "是否支持小批量打样？" : "Do you support small batch sampling?", isZh ? "支持。客户可提供基布、目标功能和应用场景，TTK 会评估产品方向、工艺路线、打样周期和量产可行性，提供专业打样服务。" : "Yes. Customers can provide base fabric, target functions for feasibility evaluation and professional sampling service.", "science"],
+  [isZh ? "什么是Bluesign®认证？" : "What is Bluesign® certification?", isZh ? "Bluesign®是全球最严格的纺织品环保认证之一，确保从原材料到成品的整个生产过程符合最高的环保、安全和资源效率标准。" : "Bluesign® is one of the strictest textile environmental certifications, ensuring highest standards for eco, safety and resource efficiency.", "eco"],
+  [isZh ? "防水透湿面料的原理是什么？" : "What is the principle of waterproof breathable fabric?", isZh ? "通过薄膜微孔结构或亲水分子链实现：液态水无法通过（防水），水蒸气可渗透（透湿），同时阻隔风力（防风）。" : "Achieved through microporous membrane or hydrophilic molecular chain: blocks liquid water (waterproof), allows vapor transmission (breathable), and windproof.", "air"],
+  [isZh ? "Oeko-Tex认证检测哪些项目？" : "What does Oeko-Tex certification test?", isZh ? "检测项目包括甲醛、pH值、可萃取重金属、农药残留、氯化苯酚、邻苯二甲酸酯、有机锡化合物等有害物质，确保纺织品对人体安全。" : "Tests include formaldehyde, pH, heavy metals, pesticide residues, chlorinated phenols, phthalates, organotin compounds for human safety.", "health_and_safety"],
+  [isZh ? "什么是RWS羊毛认证？" : "What is RWS wool certification?", isZh ? "RWS（Responsible Wool Standard）负责任羊毛标准，确保羊毛来自遵循动物福利和土地管理实践的农场，可追溯供应链。" : "RWS (Responsible Wool Standard) ensures wool from farms following animal welfare and land management practices with traceable supply chain.", "pets"],
+  [isZh ? "转移涂层适合什么产品？" : "What products is transfer coating suitable for?", isZh ? "转移涂层适合需要光滑表面、高光泽或特殊纹理的产品，如仿皮面料、时尚外套、运动服装等，可实现多种表面效果。" : "Transfer coating suits products needing smooth surface, high gloss or special texture like faux leather, fashion outerwear and sportswear.", "palette"],
+  [isZh ? "如何获取报价？" : "How can I get a quote?", isZh ? "可以通过网站联系表单、电话 400-600-1771 或邮箱 ttk@szttk.com.cn 提供需求信息，业务团队会根据产品、工艺、数量和交期评估报价。" : "Submit requirements through the contact form, phone 400-600-1771 or email ttk@szttk.com.cn. The sales team will evaluate product, process, quantity and lead time.", "request_quote"],
+  [isZh ? "小湿法涂层和大湿法有什么区别？" : "What is the difference between mini and regular wet coating?", isZh ? "小湿法涂层设备更紧凑，适合小批量、多品种的灵活生产，打样和开发效率更高；大湿法适合大批量连续生产。" : "Mini wet coating has compact equipment for flexible small-batch production with higher efficiency; regular wet coating suits large-scale continuous production.", "scale"],
+  [isZh ? "滚涂印花能实现什么效果？" : "What effects can roller printing achieve?", isZh ? "滚涂印花可实现单色或多色图案、条纹、格子等效果，同时赋予面料功能性（如防水、抗菌），兼具装饰与功能。" : "Roller printing achieves solid colors, patterns, stripes, checks while adding functionality like waterproof and antimicrobial properties.", "gesture"],
 ]);
 
 const faqSchema = {
@@ -230,6 +235,7 @@ const faqSchema = {
 
 <TailwindLayout locale={locale} title={t.title} description={t.description} currentPage="home" structuredData={faqSchema}>
   <main class="overflow-x-hidden">
+    <!-- 1. Hero 轮播 -->
     <section id="hero-carousel" class="relative min-h-[480px] overflow-hidden md:min-h-[792px]">
       <div class="hero-slide active absolute inset-0">
         <img src="/banner/slide-01.jpg" alt={isZh ? "苏州涂泰克纺织科技集团" : "TTK Tutaike"} class="absolute inset-0 h-full w-full object-cover" />
@@ -296,6 +302,7 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 2. 统计数据条 -->
     <section class="stats-strip bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="stats-row grid w-full grid-cols-5 items-stretch justify-center gap-0 md:flex md:flex-wrap md:items-end md:gap-y-8 md:gap-x-0">
@@ -313,6 +320,7 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 3. 企业介绍 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="flex flex-col overflow-hidden rounded-[18px] bg-white md:flex-row">
@@ -339,52 +347,46 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">DEPARTMENTS & PROCESSES</p>
-          <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {processes.map((item, index) => (
-            <a href={`/${locale}/processes/${item.slug}/`} class:list={["group flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/40 hover:shadow-md hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
-                <span class="material-symbols-outlined text-xl">{item.icon}</span>
-              </span>
-              <div>
-                <h3 class="font-semibold text-[#1e2a3a]">{isZh ? item.zh : item.en}</h3>
-                <p class="text-xs text-[#5a6874]">{item.en}</p>
+    <!-- 4. 为什么选择涂泰克 -->
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">WHY TTK</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "为什么选择涂泰克，" : "Why TTK, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "研发驱动、国际认证、九大部门协同、全球服务网络。" : "R&D driven, globally certified, nine departments, worldwide service."}</span>
+      </div>
+      <div class="px-0">
+        <div class="relative">
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content why-scroll" id="why-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {whyItems.map((item) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.title}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.titleEn}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{item.desc}</p>
+                          </div>
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
+                            <img class="h-full w-full object-contain" src={item.icon} alt={item.title} loading="lazy" />
+                          </div>
+                        </article>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <span class="material-symbols-outlined ml-auto text-lg text-[#5a6874] transition-colors group-hover:text-[#a2d40a]">arrow_forward</span>
-            </a>
-          ))}
-        </div>
-      </div>
-    </section>
-
-    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
-          <div>
-            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">PRODUCT SYSTEM</p>
-            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
-            <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
+            </div>
           </div>
-          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {series.map((item, index) => (
-            <a href={`/${locale}/products/`} class:list={["group rounded-lg border border-[#e2e8f0] p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${index + 1}`]}>
-              <p class="mb-3 text-xs font-semibold tracking-widest text-[#5a6874] uppercase">{item.code}</p>
-              <h3 class="mb-3 text-xl font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
-              <p class="text-sm leading-relaxed text-[#5a6874]">{isZh ? item.textZh : item.textEn}</p>
-            </a>
-          ))}
+          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
         </div>
       </div>
     </section>
 
+    <!-- 5. 国际合作伙伴 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
       <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">PARTNERS</p>
@@ -401,12 +403,12 @@ const faqSchema = {
                     <div class="snap-start shrink-0" style="width:calc(315px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
                         <article class="card-item flex h-[400px] w-[315px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
-                          <div class="px-5 pt-5 pb-2">
+                          <div class="px-7 pt-7">
                             <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.nameZh}</h3>
                             <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.name}</p>
                             <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.desc : item.descEn}</p>
                           </div>
-                          <div class="flex flex-1 items-center justify-center px-5 pb-5 min-h-0">
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
                             <img class="h-full w-full object-contain" src={item.image} alt={item.name} loading="lazy" style={item.name === "CLARIANT" ? "max-width:64%;max-height:64%" : ""} />
                           </div>
                         </article>
@@ -423,6 +425,7 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 6. 服务的客户品牌 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
       <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">TRUSTED BY GLOBAL BRANDS</p>
@@ -439,13 +442,13 @@ const faqSchema = {
                     <div class="snap-start shrink-0" style="width:calc(315px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
                         <article class="card-item flex h-[400px] w-[315px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
-                          <div class="px-5 pt-5 pb-2">
+                          <div class="px-7 pt-7">
                             <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.nameZh}</h3>
                             <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.name}</p>
                             <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.desc : item.descEn}</p>
                           </div>
-                          <div class="flex flex-1 items-center justify-center px-5 pb-5 min-h-0">
-                            <img class:list={["object-contain", (item.name === "UNIQLO" || item.name === "THE NORTH FACE") ? "h-[64%] w-[64%]" : "h-[80%] w-[80%]"]} src={item.image} alt={item.name} loading="lazy" />
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
+                            <img class="h-full w-full object-contain" src={item.image} alt={item.name} loading="lazy" style="max-width:60%;max-height:60%" />
                           </div>
                         </article>
                       </div>
@@ -461,11 +464,12 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 7. 资质认证 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
       <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">CERTIFICATIONS</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "资质认证，" : "Certifications, "}</h2>
-        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "TTK 涂泰克围绕 ISO、环保认证与过程检验建立稳定交付能力，通过多项国际权威认证。" : "TTK builds stable delivery capability through ISO systems, environmental certifications and process inspection."}</span>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "权威认证·稳定交付" : "Certified & Reliable"}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -474,12 +478,17 @@ const faqSchema = {
               <div class="rf-cards-scroller-content cert-scroll" id="cert-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
                   {certifications.map((item) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                    <div class="snap-start shrink-0" style="width:calc(315px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
-                          <img class="mb-4 h-8 w-8 object-contain" src={item.image} alt={item.name} loading="lazy" />
-                          <h3 class="mb-1 text-base font-semibold text-[#1d1d1f]">{item.name}</h3>
-                          <p class="text-xs leading-relaxed text-[#6e6e73]">{item.nameZh}</p>
+                        <article class="card-item flex h-[400px] w-[315px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.nameZh}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.name}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{item.subtitle}</p>
+                          </div>
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
+                            <img class="max-w-[175px] max-h-[175px] w-auto h-auto object-contain" src={item.image} alt={item.name} loading="lazy" style={item.name === "ISO 14001" ? "max-width:210px;max-height:210px" : ""} />
+                          </div>
                         </article>
                       </div>
                     </div>
@@ -494,6 +503,7 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 8. 发展历程 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
       <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">MILESTONES</p>
@@ -547,39 +557,55 @@ const faqSchema = {
       </div>
     </section>
 
-    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
-        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">WHY TTK</p>
-        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "为什么选择涂泰克，" : "Why TTK, "}</h2>
-        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "研发驱动、国际认证、九大部门协同、全球服务网络。" : "R&D driven, globally certified, nine departments, worldwide service."}</span>
-      </div>
-      <div class="px-0">
-        <div class="relative">
-          <div class="rf-cards-scroller">
-            <div class="rf-cards-scroller-crop">
-              <div class="rf-cards-scroller-content why-scroll" id="why-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
-                <div class="rf-cards-scroller-platter inline-flex" role="list">
-                  {whyItems.map((item) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
-                      <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
-                        <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-base text-[#a2d40a]">{item.icon}</span>
-                        <h3 class="mb-2 text-base font-semibold text-[#1d1d1f]">{item.title}</h3>
-                        <p class="text-sm leading-relaxed text-[#6e6e73]">{item.text}</p>
-                        </article>
-                      </div>
-                    </div>
-                  ))}
-                </div>
+    <!-- 9. 部门与工艺 -->
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-10 text-center">
+          <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
+          <p class="mt-1 text-sm text-[#6e6e73]">DEPARTMENTS & PROCESSES</p>
+          <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {processes.map((item, index) => (
+            <a href={`/${locale}/processes/${item.slug}/`} class:list={["group flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/40 hover:shadow-md hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
+              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
+                <span class="material-symbols-outlined text-xl">{item.icon}</span>
+              </span>
+              <div>
+                <h3 class="font-semibold text-[#1e2a3a]">{isZh ? item.zh : item.en}</h3>
+                <p class="text-xs text-[#5a6874]">{item.en}</p>
               </div>
-            </div>
-          </div>
-          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+              <span class="material-symbols-outlined ml-auto text-lg text-[#5a6874] transition-colors group-hover:text-[#a2d40a]">arrow_forward</span>
+            </a>
+          ))}
         </div>
       </div>
     </section>
 
+    <!-- 10. 核心业务与产品系列 -->
+    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
+      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
+        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
+          <div>
+            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">PRODUCT SYSTEM</p>
+            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
+            <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
+          </div>
+          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
+        </div>
+        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {series.map((item, index) => (
+            <a href={`/${locale}/products/`} class:list={["group rounded-lg border border-[#e2e8f0] p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${index + 1}`]}>
+              <p class="mb-3 text-xs font-semibold tracking-widest text-[#5a6874] uppercase">{item.code}</p>
+              <h3 class="mb-3 text-xl font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
+              <p class="text-sm leading-relaxed text-[#5a6874]">{isZh ? item.textZh : item.textEn}</p>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- 11. 重点产品 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
@@ -605,11 +631,12 @@ const faqSchema = {
       </div>
     </section>
 
+    <!-- 12. 常见问题 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
       <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "常见问题，" : "FAQ, "}</h2>
-        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "关于 TTK 涂泰克产品与服务的常见问题解答。" : "Frequently asked questions about TTK's products and services."}</span>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "产品与服务答疑" : "Products & Services"}</span>
       </div>
       <div class="px-0">
         <div class="relative">
@@ -617,16 +644,18 @@ const faqSchema = {
             <div class="rf-cards-scroller-crop">
               <div class="rf-cards-scroller-content faq-scroll" id="faq-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
-                  {faqs.map(([question, answer], index) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                  {faqs.map(([question, answer, icon], index) => (
+                    <div class="snap-start shrink-0" style="width:calc(310px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white p-6">
-                        <span class="mb-4 flex h-10 w-10 items-center justify-center rounded-full bg-[#001f61] text-sm font-bold text-[#a2d40a]">Q{index + 1}</span>
-                        <h3 class="mb-4 text-base font-semibold leading-snug text-[#1d1d1f]">{question}</h3>
-                        <div class="flex-1 pt-4">
-                          <span class="mb-2 block text-xs font-semibold text-[#a2d40a]">{isZh ? "解答" : "Answer"}</span>
-                          <p class="text-sm leading-relaxed text-[#6e6e73]">{answer}</p>
-                        </div>
+                        <article class="card-item flex h-[240px] w-[310px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-4 pt-4 pb-1">
+                            <span class="material-symbols-outlined mb-2 text-[20px] text-[#001f61]">{icon}</span>
+                            <h3 class="text-sm font-semibold leading-snug text-[#001f61]">{question}</h3>
+                          </div>
+                          <div class="flex-1 px-4 pb-4 pt-1">
+                            <span class="mb-1 block text-[10px] font-semibold text-[#a2d40a]">{isZh ? "解答" : "Answer"}</span>
+                            <p class="text-[11px] leading-relaxed text-[#6e6e73]">{answer}</p>
+                          </div>
                         </article>
                       </div>
                     </div>
