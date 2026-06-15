@@ -49,15 +49,15 @@ const stats = [
 ];
 
 const processes = [
-  { icon: "water_drop", zh: "干法涂层部", en: "Hydrophilic Coating Dept.", slug: "dry-coating" },
-  { icon: "opacity", zh: "湿法涂层部", en: "Microporous Coating Dept.", slug: "wet-coating" },
-  { icon: "water", zh: "小湿法涂层部", en: "Small Microporous Coating Dept.", slug: "mini-wet-coating" },
-  { icon: "layers", zh: "贴膜复合部", en: "Lamination and Bonding Dept.", slug: "lamination" },
-  { icon: "swap_horiz", zh: "转移涂层部", en: "Transfer Coating Dept.", slug: "transfer-coating" },
-  { icon: "palette", zh: "滚涂印花部", en: "Roller Printing Dept.", slug: "roller-printing" },
-  { icon: "auto_awesome", zh: "精品压光部", en: "Premium Calendering Dept.", slug: "calendering" },
-  { icon: "biotech", zh: "检测中心", en: "Test Centre", slug: "test-centre" },
-  { icon: "local_shipping", zh: "贸易部", en: "Trading Dept.", slug: "trading" },
+  { icon: "water_drop", zh: "干法涂层部", en: "Hydrophilic Coating Dept.", slug: "dry-coating", subtitle: isZh ? "亲水涂层工艺" : "Hydrophilic coating process" },
+  { icon: "opacity", zh: "湿法涂层部", en: "Microporous Coating Dept.", slug: "wet-coating", subtitle: isZh ? "微孔涂层工艺" : "Microporous coating process" },
+  { icon: "water", zh: "小湿法涂层部", en: "Small Microporous Coating Dept.", slug: "mini-wet-coating", subtitle: isZh ? "小批量微孔涂层" : "Small-batch microporous coating" },
+  { icon: "layers", zh: "贴膜复合部", en: "Lamination and Bonding Dept.", slug: "lamination", subtitle: isZh ? "贴膜与复合工艺" : "Lamination and bonding process" },
+  { icon: "swap_horiz", zh: "转移涂层部", en: "Transfer Coating Dept.", slug: "transfer-coating", subtitle: isZh ? "转移涂层工艺" : "Transfer coating process" },
+  { icon: "palette", zh: "滚涂印花部", en: "Roller Printing Dept.", slug: "roller-printing", subtitle: isZh ? "滚涂与印花工艺" : "Roller coating and printing" },
+  { icon: "auto_awesome", zh: "精品压光部", en: "Premium Calendering Dept.", slug: "calendering", subtitle: isZh ? "精品压光整理" : "Premium calendering finish" },
+  { icon: "biotech", zh: "检测中心", en: "Test Centre", slug: "test-centre", subtitle: isZh ? "专业检测实验室" : "Professional testing laboratory" },
+  { icon: "local_shipping", zh: "贸易部", en: "Trading Dept.", slug: "trading", subtitle: isZh ? "国际贸易服务" : "International trade service" },
 ];
 
 const series = [
@@ -303,7 +303,7 @@ const faqSchema = {
     </section>
 
     <!-- 2. 统计数据条 -->
-    <section class="stats-strip bg-[#f5f5f7] pt-0 pb-[46px]">
+    <section class="stats-strip bg-[#f5f5f7] py-[46px]">
       <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
         <div class="stats-row grid w-full grid-cols-5 items-stretch justify-center gap-0 md:flex md:flex-wrap md:items-end md:gap-y-8 md:gap-x-0">
           {stats.map((item, index) => (
@@ -322,25 +322,26 @@ const faqSchema = {
 
     <!-- 3. 企业介绍 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="flex flex-col overflow-hidden rounded-[18px] bg-white md:flex-row">
-          <div class="flex-1 p-8 md:p-12">
-            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">ABOUT TTK</p>
-            <h2 class="mb-6 text-2xl lg:text-[28px] font-semibold text-[#001f61]">{t.about}</h2>
-            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText1}</p>
-            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText2}</p>
-            <p class="mb-4 text-base leading-relaxed text-[#5a6874]">{t.aboutText3}</p>
-            <p class="mb-6 text-base leading-relaxed text-[#5a6874]">{t.aboutText4}</p>
+      <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="reveal">
+        <div class="flex flex-col overflow-hidden rounded-[18px] md:flex-row transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1 relative">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#001f61]/90 via-[#001f61]/70 to-transparent z-0"></div>
+          <div class="flex-1 p-8 md:p-12 relative z-10">
+            <p class="mb-3 text-sm font-semibold text-[#a2d40a]">ABOUT TTK</p>
+            <h2 class="mb-6 text-2xl lg:text-[28px] font-semibold text-white">{t.about}</h2>
+            <p class="mb-4 text-base leading-relaxed text-white/80">{t.aboutText1}</p>
+            <p class="mb-4 text-base leading-relaxed text-white/80">{t.aboutText2}</p>
+            <p class="mb-4 text-base leading-relaxed text-white/80">{t.aboutText3}</p>
+            <p class="mb-6 text-base leading-relaxed text-white/80">{t.aboutText4}</p>
             <div class="flex flex-wrap gap-3">
-              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-dark inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-bold">
+              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold">
                 {isZh ? "了解更多" : "Learn More"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
               </a>
-              <a href={`/${locale}/about/brand/`} class="btn-glass btn-glass-outline inline-flex items-center gap-2 rounded-xl px-8 py-4 text-sm font-bold">
+              <a href={`/${locale}/about/brand/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-full px-8 py-4 text-sm font-bold">
                 {isZh ? "品牌背书" : "Brand Backing"}
               </a>
             </div>
           </div>
-          <div class="relative min-h-[300px] md:w-[45%]">
+          <div class="relative min-h-[300px] md:w-[45%] z-10">
             <img class="absolute inset-0 h-full w-full object-cover" src="/brand/brochure-2017.jpg" alt={isZh ? "涂泰克企业介绍" : "TTK company profile"} onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1200&q=80';" />
           </div>
         </div>
@@ -349,12 +350,12 @@ const faqSchema = {
 
     <!-- 4. 为什么选择涂泰克 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">WHY TTK</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "为什么选择涂泰克，" : "Why TTK, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "研发驱动、国际认证、九大部门协同、全球服务网络。" : "R&D driven, globally certified, nine departments, worldwide service."}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
@@ -363,7 +364,7 @@ const faqSchema = {
                   {whyItems.map((item) => (
                     <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
                           <div class="px-7 pt-7">
                             <h3 class="text-lg font-semibold text-[#001f61] leading-tight">{item.title}</h3>
                             <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.titleEn}</p>
@@ -380,20 +381,20 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="why-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="why-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 5. 国际合作伙伴 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">PARTNERS</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "国际合作伙伴，" : "International Partners, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "与全球领先化工品牌建立长期合作关系。" : "Long-term cooperation with leading chemical brands."}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
@@ -419,20 +420,20 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="partner-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="partner-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="partner-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="partner-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 6. 服务的客户品牌 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">TRUSTED BY GLOBAL BRANDS</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "服务的客户品牌，" : "Trusted by Global Brands, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "服务户外、运动与时尚领域全球知名品牌。" : "Serving global brands in outdoor, sportswear and fashion."}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
@@ -458,20 +459,20 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="client-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="client-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="client-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="client-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 7. 资质认证 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">CERTIFICATIONS</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "资质认证，" : "Certifications, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "权威认证·稳定交付" : "Certified & Reliable"}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
@@ -497,20 +498,20 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="cert-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="cert-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="cert-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="cert-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 8. 发展历程 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">MILESTONES</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "发展历程，" : "Milestones, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "从 2001 年创业至今，持续深耕纺织后整理领域。" : "Continuously innovating in textile finishing since 2001."}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
@@ -551,110 +552,155 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="ms-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="ms-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="ms-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="ms-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 9. 部门与工艺 -->
-    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 text-center">
-          <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "部门与工艺" : "Departments & Processes"}</h2>
-          <p class="mt-1 text-sm text-[#6e6e73]">DEPARTMENTS & PROCESSES</p>
-          <p class="mt-4 text-[#5a6874]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍" : "Each department maps to a core finishing process."}</p>
-        </div>
-        <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-          {processes.map((item, index) => (
-            <a href={`/${locale}/processes/${item.slug}/`} class:list={["group flex items-center gap-4 rounded-lg border border-[#e2e8f0] bg-white p-6 transition-all hover:border-[#a2d40a]/40 hover:shadow-md hover:shadow-[#001f61]/5 reveal", `reveal-delay-${(index % 4) + 1}`]}>
-              <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
-                <span class="material-symbols-outlined text-xl">{item.icon}</span>
-              </span>
-              <div>
-                <h3 class="font-semibold text-[#1e2a3a]">{isZh ? item.zh : item.en}</h3>
-                <p class="text-xs text-[#5a6874]">{item.en}</p>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">DEPARTMENTS & PROCESSES</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "部门与工艺，" : "Departments & Processes, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "每个部门对应一项核心工艺，点击查看详细介绍。" : "Each department maps to a core finishing process."}</span>
+      </div>
+      <div class="px-0 reveal">
+        <div class="relative">
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content dp-scroll" id="dp-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {processes.map((item, index) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <a href={`/${locale}/processes/${item.slug}/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.en}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{item.subtitle}</p>
+                          </div>
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
+                            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
+                              <span class="material-symbols-outlined text-4xl">{item.icon}</span>
+                            </span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
               </div>
-              <span class="material-symbols-outlined ml-auto text-lg text-[#5a6874] transition-colors group-hover:text-[#a2d40a]">arrow_forward</span>
-            </a>
-          ))}
+            </div>
+          </div>
+          <button class="dp-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="dp-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 10. 核心业务与产品系列 -->
-    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
-          <div>
-            <p class="mb-3 text-sm font-semibold text-[#6e6e73]">PRODUCT SYSTEM</p>
-            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "核心业务与产品系列" : "Products & Series"}</h2>
-            <p class="mt-4 max-w-xl text-[#5a6874]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线，按应用场景组织产品。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</p>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">PRODUCT SYSTEM</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "核心业务与产品系列，" : "Products & Series, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "从户外防护、功能膜材到环保再生和特殊纱线。" : "From outdoor protection and membrane systems to eco-fabrics and special yarns."}</span>
+      </div>
+      <div class="px-0 reveal">
+        <div class="relative">
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content ps-scroll" id="ps-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {series.map((item, index) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <a href={`/${locale}/products/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.code}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.textZh : item.textEn}</p>
+                          </div>
+                          <div class="flex flex-1 items-end justify-center px-7 pb-7 min-h-0">
+                            <span class="text-sm font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? "了解更多" : "Learn more"} →</span>
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {series.map((item, index) => (
-            <a href={`/${locale}/products/`} class:list={["group rounded-lg border border-[#e2e8f0] p-6 transition-all hover:border-[#a2d40a]/30 hover:shadow-lg hover:shadow-[#001f61]/5 reveal", `reveal-delay-${index + 1}`]}>
-              <p class="mb-3 text-xs font-semibold tracking-widest text-[#5a6874] uppercase">{item.code}</p>
-              <h3 class="mb-3 text-xl font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
-              <p class="text-sm leading-relaxed text-[#5a6874]">{isZh ? item.textZh : item.textEn}</p>
-            </a>
-          ))}
+          <button class="ps-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="ps-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 11. 重点产品 -->
-    <section class="bg-[#f5f5f7] pt-0 pb-[46px]">
-      <div class="mx-auto max-w-[1280px] px-6 lg:px-16">
-        <div class="mb-10 flex flex-col justify-between gap-4 md:flex-row md:items-end reveal">
-          <div>
-            <h2 class="text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "重点产品" : "Featured Products"}</h2>
+    <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+        <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">FEATURED PRODUCTS</p>
+        <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "重点产品，" : "Featured Products, "}</h2>
+        <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "按应用场景组织的代表性功能面料。" : "Representative functional fabrics organized by application."}</span>
+      </div>
+      <div class="px-0 reveal">
+        <div class="relative">
+          <div class="rf-cards-scroller">
+            <div class="rf-cards-scroller-crop">
+              <div class="rf-cards-scroller-content fp-scroll" id="fp-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
+                <div class="rf-cards-scroller-platter inline-flex" role="list">
+                  {featuredProducts.map((item, index) => (
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                      <div class="rf-cards-scroller-itemview">
+                        <a href={`/${locale}/products/${item.slug}/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{item.name}</h3>
+                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.series}</p>
+                            <p class="text-xs text-[#6e6e73] mt-1">{item.text}</p>
+                          </div>
+                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
+                            <img class="max-w-[200px] max-h-[150px] w-auto h-auto object-contain" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+                          </div>
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
           </div>
-          <a href={`/${locale}/products/`} class="text-sm font-semibold text-[#001f61] hover:text-[#a2d40a]">{isZh ? "全部产品" : "All Products"} →</a>
-        </div>
-        <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {featuredProducts.map((item, index) => (
-            <a href={`/${locale}/products/${item.slug}/`} class:list={["group overflow-hidden rounded-[18px] bg-white shadow-[2px_4px_12px_rgba(0,0,0,0.08)] transition-shadow duration-300 hover:shadow-[2px_4px_16px_rgba(0,0,0,0.19)] reveal", `reveal-delay-${(index % 4) + 1}`]}>
-              <div class="overflow-hidden bg-[#f5f5f7]">
-                <img class="h-52 w-full object-cover transition-transform duration-500 group-hover:scale-105" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" />
-              </div>
-              <div class="p-5">
-                <span class="mb-2 inline-block rounded bg-[#f5f5f7] px-2 py-0.5 text-xs font-semibold text-[#001f61]">{item.series}</span>
-                <h3 class="mb-2 text-lg font-semibold text-[#1e2a3a]">{item.name}</h3>
-                <p class="text-sm leading-relaxed text-[#5a6874]">{item.text}</p>
-              </div>
-            </a>
-          ))}
+          <button class="fp-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="fp-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
 
     <!-- 12. 常见问题 -->
     <section class="bg-[#f5f5f7] pt-0 pb-[30px] overflow-hidden">
-      <div class="rs-cards-shelf-header" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
+      <div class="rs-cards-shelf-header reveal" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16); padding-bottom: 8px;">
         <p class="text-[#a2d40a] text-sm font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
         <h2 class="rs-cards-shelf-mainheader inline text-2xl lg:text-[28px] font-semibold text-[#001f61]">{isZh ? "常见问题，" : "FAQ, "}</h2>
         <span class="rs-cards-shelf-secondaryheader inline text-2xl lg:text-[28px] font-semibold text-[#6e6e73]">{isZh ? "产品与服务答疑" : "Products & Services"}</span>
       </div>
-      <div class="px-0">
+      <div class="px-0 reveal">
         <div class="relative">
           <div class="rf-cards-scroller">
             <div class="rf-cards-scroller-crop">
               <div class="rf-cards-scroller-content faq-scroll" id="faq-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
                   {faqs.map(([question, answer, icon], index) => (
-                    <div class="snap-start shrink-0" style="width:calc(310px + 16px)" role="listitem">
+                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <article class="card-item flex h-[240px] w-[310px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
-                          <div class="px-4 pt-4 pb-1">
-                            <span class="material-symbols-outlined mb-2 text-[20px] text-[#001f61]">{icon}</span>
-                            <h3 class="text-sm font-semibold leading-snug text-[#001f61]">{question}</h3>
+                        <article class="card-item flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden">
+                          <div class="px-7 pt-7">
+                            <span class="material-symbols-outlined mb-3 text-[28px] text-[#001f61]">{icon}</span>
+                            <h3 class="text-lg font-semibold leading-snug text-[#001f61]">{question}</h3>
                           </div>
-                          <div class="flex-1 px-4 pb-4 pt-1">
-                            <span class="mb-1 block text-[10px] font-semibold text-[#a2d40a]">{isZh ? "解答" : "Answer"}</span>
-                            <p class="text-[11px] leading-relaxed text-[#6e6e73]">{answer}</p>
+                          <div class="flex flex-1 flex-col justify-end px-7 pb-7">
+                            <span class="mb-2 block text-xs font-semibold text-[#a2d40a] uppercase tracking-wider">{isZh ? "解答" : "Answer"}</span>
+                            <p class="text-sm leading-relaxed text-[#6e6e73]">{answer}</p>
                           </div>
                         </article>
                       </div>
@@ -664,8 +710,8 @@ const faqSchema = {
               </div>
             </div>
           </div>
-          <button class="faq-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z m563.712 298.496l-296.96-298.496 297.472-298.496L640 288.256 416.256 512l224.256 224.256-76.8 74.24z" fill="rgba(0,31,97,0.8)"/></svg></button>
-          <button class="faq-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="72" height="72" viewBox="0 0 1024 1024" style="border-radius: 50%; border: 1px solid rgba(255,255,255,0.15);"><path d="M512 0C229.248 0 0 229.248 0 512s229.248 512 512 512 512-229.248 512-512S794.752 0 512 0z m-51.968 810.666667L384 736 608 512 384 288 460.032 213.333333l297.301333 298.666667-297.301333 298.666667z" fill="rgba(0,31,97,0.8)"/></svg></button>
+          <button class="faq-btn-prev scroll-btn left-0" aria-label={isZh ? "上一个" : "Previous"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#lm)"/></svg></button>
+          <button class="faq-btn-next scroll-btn right-0" aria-label={isZh ? "下一个" : "Next"}><svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#rm)"/></svg></button>
         </div>
       </div>
     </section>
@@ -771,6 +817,9 @@ const faqSchema = {
     initScrollCarousel("cert-scroll", ".cert-btn-prev", ".cert-btn-next");
     initScrollCarousel("ms-scroll", ".ms-btn-prev", ".ms-btn-next");
     initScrollCarousel("faq-scroll", ".faq-btn-prev", ".faq-btn-next");
+    initScrollCarousel("dp-scroll", ".dp-btn-prev", ".dp-btn-next");
+    initScrollCarousel("ps-scroll", ".ps-btn-prev", ".ps-btn-next");
+    initScrollCarousel("fp-scroll", ".fp-btn-prev", ".fp-btn-next");
   </script>
 
   <style>
@@ -884,8 +933,8 @@ const faqSchema = {
       display: flex;
       align-items: center;
       justify-content: center;
-      width: 72px;
-      height: 72px;
+      width: 56px;
+      height: 56px;
       padding: 0;
       background: transparent;
       border: none;
@@ -909,8 +958,8 @@ const faqSchema = {
     }
 
     .scroll-btn svg {
-      width: 72px;
-      height: 72px;
+      width: 56px;
+      height: 56px;
       border-radius: 50%;
       transition: all 0.16s cubic-bezier(.4,0,.6,1);
     }
@@ -925,7 +974,7 @@ const faqSchema = {
       transform: scale3d(1.01,1.01,1.01);
     }
 
-    #why-scroll, #partner-scroll, #client-scroll, #cert-scroll, #ms-scroll, #faq-scroll {
+    #why-scroll, #partner-scroll, #client-scroll, #cert-scroll, #ms-scroll, #faq-scroll, #dp-scroll, #ps-scroll, #fp-scroll {
       scrollbar-width: none;
       -ms-overflow-style: none;
     }
@@ -938,14 +987,17 @@ const faqSchema = {
     #cert-scroll .rf-cards-scroller-itemview,
     #why-scroll .rf-cards-scroller-itemview,
     #ms-scroll .rf-cards-scroller-itemview,
-    #faq-scroll .rf-cards-scroller-itemview {
+    #faq-scroll .rf-cards-scroller-itemview,
+    #dp-scroll .rf-cards-scroller-itemview,
+    #ps-scroll .rf-cards-scroller-itemview,
+    #fp-scroll .rf-cards-scroller-itemview {
       transform: translateX(calc(100vw / 16));
     }
-    #partner-scroll, #client-scroll, #cert-scroll, #why-scroll, #ms-scroll, #faq-scroll {
+    #partner-scroll, #client-scroll, #cert-scroll, #why-scroll, #ms-scroll, #faq-scroll, #dp-scroll, #ps-scroll, #fp-scroll {
       padding-bottom: 16px;
     }
 
-    #why-scroll::-webkit-scrollbar, #partner-scroll::-webkit-scrollbar, #client-scroll::-webkit-scrollbar, #cert-scroll::-webkit-scrollbar, #ms-scroll::-webkit-scrollbar, #faq-scroll::-webkit-scrollbar {
+    #why-scroll::-webkit-scrollbar, #partner-scroll::-webkit-scrollbar, #client-scroll::-webkit-scrollbar, #cert-scroll::-webkit-scrollbar, #ms-scroll::-webkit-scrollbar, #faq-scroll::-webkit-scrollbar, #dp-scroll::-webkit-scrollbar, #ps-scroll::-webkit-scrollbar, #fp-scroll::-webkit-scrollbar {
       display: none;
     }
 

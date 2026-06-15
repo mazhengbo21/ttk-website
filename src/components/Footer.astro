@@ -13,88 +13,192 @@ const ctaText = isZh
   : "Tell us about your base fabric, application and target performance. The TTK team can help evaluate product direction and processing routes.";
 ---
 
-<footer class="bg-[#001f61] text-white">
-  <div class="mx-auto max-w-[1440px] px-4 py-12 md:px-6 lg:px-16 lg:py-16">
-    <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
-      <div>
-        <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CONTACT TTK</p>
-        <h2 class="mb-3 text-xl font-semibold md:text-2xl lg:text-3xl">{ctaTitle}</h2>
-        <p class="max-w-xl text-sm leading-relaxed text-white/70">{ctaText}</p>
-      </div>
-      <a href={`${prefix}/contact/`} class="inline-flex shrink-0 items-center gap-2 self-start rounded-full bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#001f61] transition-all duration-150 hover:bg-[#8cb808] hover:shadow-lg hover:shadow-[#a2d40a]/20 md:self-auto md:px-8 md:py-4">
-        {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-base">arrow_forward</span>
-      </a>
-    </div>
-  </div>
-
-  <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
-    <hr class="border-t border-white/10" />
-  </div>
-
-  <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
-    <div class="grid grid-cols-1 gap-8 py-10 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10 lg:py-12">
-      <div class="sm:col-span-2">
-        <a href={`${prefix}/`} class="mb-4 flex items-center">
-          <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="h-12 w-auto max-w-[160px]" loading="lazy" />
-        </a>
-        <p class="mb-4 max-w-md text-sm leading-relaxed text-white/70">
-          {isZh ? "苏州涂泰克纺织科技集团有限公司，专注于功能性纺织后整理、工艺开发与面料解决方案。" : "TTK Tutaike focuses on functional textile finishing, process development and fabric solutions."}
-        </p>
-        <div class="space-y-2 text-sm text-white/70">
-          <p class="flex items-start gap-2">
-            <span class="material-symbols-outlined mt-0.5 shrink-0 text-base text-[#a2d40a]">location_on</span>
-            <span>{isZh ? "中国江苏吴江市盛泽镇南三环1599号" : "No.1599, South Third Ring Road, Shengze, Wujiang, Jiangsu, China"}</span>
-          </p>
-          <p class="flex items-center gap-2">
-            <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">call</span>
-            400-600-1771
-          </p>
-          <p class="flex items-center gap-2">
-            <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">mail</span>
-            ttk@szttk.com.cn
-          </p>
-        </div>
-      </div>
-
-      <div class="grid grid-cols-3 gap-4 sm:contents">
-        <div>
-          <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "产品中心" : "Products"}</h4>
-          <ul class="space-y-2.5 text-sm text-white/60">
-            <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK"}</a></li>
-            <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "野行防透" : "FUNCTION MEMBRANE"}</a></li>
-            <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "源起自然" : "ECO-FABRIC"}</a></li>
-            <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "特纱匠造" : "TECH YARN"}</a></li>
-          </ul>
+<section class="bg-[#f5f5f7] pb-12 lg:pb-16">
+  <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);">
+    <footer class="reveal footer-glass rounded-[18px] text-white overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1 relative">
+      <div class="relative p-8 md:p-12 lg:p-16">
+        <!-- CTA -->
+        <div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div>
+            <p class="mb-2 text-sm font-semibold tracking-[0.15em] text-[#a2d40a] uppercase">CONTACT TTK</p>
+            <h2 class="mb-3 text-xl font-semibold md:text-2xl lg:text-3xl">{ctaTitle}</h2>
+            <p class="max-w-xl text-sm leading-relaxed text-white/70">{ctaText}</p>
+          </div>
+          <a href={`${prefix}/contact/`} class="btn-glass btn-glass-primary inline-flex shrink-0 items-center gap-2 self-start rounded-full px-8 py-4 text-sm font-bold md:self-auto">
+            {isZh ? "联系业务团队" : "Contact Sales"} <span class="material-symbols-outlined text-base">arrow_forward</span>
+          </a>
         </div>
 
-        <div>
-          <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "工艺中心" : "Processes"}</h4>
-          <ul class="space-y-2.5 text-sm text-white/60">
-            <li><a href={`${prefix}/processes/dry-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "干法涂层" : "Dry Coating"}</a></li>
-            <li><a href={`${prefix}/processes/wet-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "湿法涂层" : "Wet Coating"}</a></li>
-            <li><a href={`${prefix}/processes/lamination/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "贴膜复合" : "Lamination"}</a></li>
-            <li><a href={`${prefix}/processes/transfer-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "转移涂层" : "Transfer Coating"}</a></li>
-          </ul>
+        <hr class="border-t border-white/10 my-8" />
+
+        <!-- Links -->
+        <div class="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-5 lg:gap-10">
+          <div class="sm:col-span-2">
+            <a href={`${prefix}/`} class="mb-4 flex items-center">
+              <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="h-[67px] w-auto max-w-[224px]" loading="lazy" />
+            </a>
+            <p class="mb-4 max-w-md text-sm leading-relaxed text-white/70">
+              {isZh ? "苏州涂泰克纺织科技集团有限公司，专注于功能性纺织后整理、工艺开发与面料解决方案。" : "TTK Tutaike focuses on functional textile finishing, process development and fabric solutions."}
+            </p>
+            <div class="space-y-2 text-sm text-white/70">
+              <p class="flex items-start gap-2">
+                <span class="material-symbols-outlined mt-0.5 shrink-0 text-base text-[#a2d40a]">location_on</span>
+                <span>{isZh ? "中国江苏吴江市盛泽镇南三环1599号" : "No.1599, South Third Ring Road, Shengze, Wujiang, Jiangsu, China"}</span>
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">call</span>
+                400-600-1771
+              </p>
+              <p class="flex items-center gap-2">
+                <span class="material-symbols-outlined shrink-0 text-base text-[#a2d40a]">mail</span>
+                ttk@szttk.com.cn
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "产品中心" : "Products"}</h4>
+            <ul class="space-y-2.5 text-sm text-white/60">
+              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK"}</a></li>
+              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "野行防透" : "FUNCTION MEMBRANE"}</a></li>
+              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "源起自然" : "ECO-FABRIC"}</a></li>
+              <li><a href={`${prefix}/products/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "特纱匠造" : "TECH YARN"}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "工艺中心" : "Processes"}</h4>
+            <ul class="space-y-2.5 text-sm text-white/60">
+              <li><a href={`${prefix}/processes/dry-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "干法涂层" : "Dry Coating"}</a></li>
+              <li><a href={`${prefix}/processes/wet-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "湿法涂层" : "Wet Coating"}</a></li>
+              <li><a href={`${prefix}/processes/lamination/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "贴膜复合" : "Lamination"}</a></li>
+              <li><a href={`${prefix}/processes/transfer-coating/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "转移涂层" : "Transfer Coating"}</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "资源与公司" : "Resources & Company"}</h4>
+            <ul class="space-y-2.5 text-sm text-white/60">
+              <li><a href={`${prefix}/resources/company-news/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "公司新闻" : "Company News"}</a></li>
+              <li><a href={`${prefix}/resources/industry-insights/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "行业资讯" : "Industry Insights"}</a></li>
+              <li><a href={`${prefix}/about/brand/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "品牌背书" : "Brand Backing"}</a></li>
+              <li><a href={`${prefix}/contact/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "联系我们" : "Contact"}</a></li>
+            </ul>
+          </div>
         </div>
 
-        <div>
-          <h4 class="mb-4 text-xs font-bold tracking-wider text-white uppercase">{isZh ? "资源与公司" : "Resources & Company"}</h4>
-          <ul class="space-y-2.5 text-sm text-white/60">
-            <li><a href={`${prefix}/resources/company-news/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "公司新闻" : "Company News"}</a></li>
-            <li><a href={`${prefix}/resources/industry-insights/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "行业资讯" : "Industry Insights"}</a></li>
-            <li><a href={`${prefix}/about/brand/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "品牌背书" : "Brand Backing"}</a></li>
-            <li><a href={`${prefix}/contact/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "联系我们" : "Contact"}</a></li>
-          </ul>
+        <hr class="border-t border-white/10 mt-8 mb-6" />
+
+        <!-- Copyright -->
+        <div class="flex flex-col items-center justify-between gap-4 text-xs text-white/40 md:flex-row">
+          <p>&copy; 2025 {isZh ? "苏州涂泰克纺织科技集团有限公司" : "TTK Tutaike Textile Technology Group"}</p>
+          <div class="flex gap-4">
+            <a href={`${prefix}/privacy/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "隐私政策" : "Privacy"}</a>
+            <a href="/sitemap.xml" class="transition-colors hover:text-[#a2d40a]">{isZh ? "网站地图" : "Sitemap"}</a>
+          </div>
         </div>
       </div>
-    </div>
+  </footer>
+</div>
+</section>
 
-    <div class="flex flex-col items-center justify-between gap-4 border-t border-white/10 py-6 text-xs text-white/40 md:flex-row">
-      <p>&copy; 2025 {isZh ? "苏州涂泰克纺织科技集团有限公司" : "TTK Tutaike Textile Technology Group"}</p>
-      <div class="flex gap-4">
-        <a href={`${prefix}/privacy/`} class="transition-colors hover:text-[#a2d40a]">{isZh ? "隐私政策" : "Privacy"}</a>
-        <a href="/sitemap.xml" class="transition-colors hover:text-[#a2d40a]">{isZh ? "网站地图" : "Sitemap"}</a>
-      </div>
-    </div>
-  </div>
-</footer>
+<style>
+  .footer-glass {
+    border: 1px solid rgba(255,255,255,0.15);
+    background: rgba(0, 31, 97, 0.80);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+  }
+  .footer-glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.5) 25%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.5) 75%, transparent 95%);
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 18px 18px 0 0;
+  }
+  .footer-glass::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 30%, transparent 60%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: 18px;
+  }
+
+  .btn-glass {
+    border: 1px solid rgba(255,255,255,0.10);
+    box-shadow:
+      0 0.5px 0 rgba(255,255,255,0.20) inset,
+      0 8px 32px rgba(0,0,0,0.12),
+      0 1px 4px rgba(0,0,0,0.06);
+    backdrop-filter: blur(24px) saturate(200%);
+    -webkit-backdrop-filter: blur(24px) saturate(200%);
+    transition: all 0.16s cubic-bezier(.4,0,.6,1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-glass::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 0.5px;
+    background: linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.6) 25%, rgba(255,255,255,0.8) 50%, rgba(255,255,255,0.6) 75%, transparent 95%);
+    pointer-events: none;
+    z-index: 1;
+  }
+
+  .btn-glass::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(180deg, rgba(255,255,255,0.10) 0%, rgba(255,255,255,0.02) 30%, transparent 60%);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    z-index: 1;
+    border-radius: inherit;
+  }
+
+  .btn-glass-primary {
+    background: rgba(162, 212, 10, 0.25);
+    color: #ffffff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+
+  .btn-glass-primary:hover {
+    background: rgba(162, 212, 10, 0.40);
+    border-color: rgba(255,255,255,0.18);
+    transform: translateY(-1px);
+  }
+</style>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const footer = document.querySelector("footer.reveal");
+    if (!footer) return;
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1 });
+    io.observe(footer);
+  });
+</script>
