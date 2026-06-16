@@ -186,12 +186,13 @@ const breadcrumbSchema = {
         <!-- Left: Background card + image (sticky) -->
         <div class="shrink-0 relative sticky top-28 self-start">
           <div class="bg-white rounded-[18px] product-bg-card" style="width: 896px; height: 627px;">
-            <div class="absolute overflow-hidden bg-[#f5f5f7] zoom-container cursor-crosshair serrated-edge img-maximize" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
+            <div class="absolute overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize cursor-zoom-in group" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
               {fabricPreview ? (
                 <FabricPreview name={product.name} frontImage={fabricPreview.frontImage} backImage={fabricPreview.backImage} fallbackImage={fabricPreview.fallbackImage} locale="zh" />
               ) : (
-                <img class="w-full h-full object-cover transition-transform duration-500 zoom-image" src={product.image} alt={product.name} loading="eager" />
+                <img class="w-full h-full object-cover" src={product.image} alt={product.name} loading="eager" />
               )}
+              <div class="img-hover-label">查看面料细节</div>
             </div>
           </div>
         </div>
@@ -209,6 +210,10 @@ const breadcrumbSchema = {
           <div class="rounded-[18px] bg-white p-7 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
             <h2 class="text-lg font-semibold text-[#001f61] leading-tight mb-4">规格参数</h2>
             <div class="space-y-3">
+              <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5">
+                <span class="text-[14px] text-[#6e6e73]">产品编号</span>
+                <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.code}</span>
+              </div>
               {product.specs.map((spec, index) => (
                 <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
                   <span class="text-[14px] text-[#6e6e73]">{["材质", "克重", "纱支", "门幅"][index] || "规格"}</span>
@@ -265,7 +270,7 @@ const breadcrumbSchema = {
 
           <!-- CTAs -->
           <div class="flex gap-3">
-            <button onclick="openInquiryModal()" class="btn-glass-detail btn-glass-green inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 cursor-pointer">咨询此产品</button>
+            <button class="btn-glass-detail btn-glass-green inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 cursor-pointer inquiry-trigger">咨询此产品</button>
             <a href="/zh/products/compare/" class="btn-glass-detail btn-glass-blue inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150">对比系列</a>
           </div>
 
@@ -280,8 +285,11 @@ const breadcrumbSchema = {
 
         <!-- Card + image -->
         <div class="bg-white rounded-[18px] product-bg-card w-full p-[7%]">
-          <div class="w-full aspect-square overflow-hidden bg-[#f5f5f7] zoom-container cursor-crosshair serrated-edge img-maximize">
-            <img class="w-full h-full object-cover transition-transform duration-500 zoom-image" src={product.image} alt={product.name} loading="eager" />
+          <div class="w-full aspect-square overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize cursor-zoom-in">
+            <img class="w-full h-full object-cover" src={product.image} alt={product.name} loading="eager" />
+            <button class="img-mobile-btn" aria-label="查看面料细节">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
+            </button>
           </div>
         </div>
 
@@ -298,6 +306,10 @@ const breadcrumbSchema = {
           <div class="rounded-[18px] bg-white p-7 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
             <h2 class="text-lg font-semibold text-[#001f61] leading-tight mb-4">规格参数</h2>
             <div class="space-y-3">
+              <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5">
+                <span class="text-[14px] text-[#6e6e73]">产品编号</span>
+                <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.code}</span>
+              </div>
               {product.specs.map((spec, index) => (
                 <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
                   <span class="text-[14px] text-[#6e6e73]">{["材质", "克重", "纱支", "门幅"][index] || "规格"}</span>
@@ -354,7 +366,7 @@ const breadcrumbSchema = {
 
           <!-- CTAs -->
           <div class="flex gap-3">
-            <button onclick="openInquiryModal()" class="btn-glass-detail btn-glass-green inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 cursor-pointer">咨询此产品</button>
+            <button class="btn-glass-detail btn-glass-green inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150 cursor-pointer inquiry-trigger">咨询此产品</button>
             <a href="/zh/products/compare/" class="btn-glass-detail btn-glass-blue inline-flex w-[35%] items-center justify-center rounded-full px-5 py-2.5 text-[13px] font-semibold transition-all duration-150">对比系列</a>
           </div>
 
@@ -365,13 +377,13 @@ const breadcrumbSchema = {
     <!-- Inquiry Modal -->
     <div id="inquiry-modal" class="inquiry-modal-overlay hidden">
       <div class="inquiry-modal-card">
-        <button onclick="closeInquiryModal()" class="inquiry-modal-close" aria-label="关闭">
+        <button class="inquiry-modal-close" aria-label="关闭">
           <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
         </button>
         <p class="text-[#a2d40a] text-[13px] font-semibold tracking-[0.15em] uppercase mb-1">INQUIRY</p>
         <h2 class="text-2xl font-bold text-[#1d1d1f] mb-6">咨询此产品</h2>
         <form id="inquiry-form" class="space-y-4">
-          <input type="hidden" name="product" value={product.name} />
+          <input type="hidden" name="product" value={`${product.name} [${product.code}]`} />
           <div class="grid gap-4 md:grid-cols-2">
             <label class="block text-sm font-semibold text-[#1d1d1f]">
               姓名 <input name="name" required class="mt-1.5 w-full rounded-lg border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#001f61] transition-colors" placeholder="请输入姓名" />
@@ -392,7 +404,10 @@ const breadcrumbSchema = {
           <label class="block text-sm font-semibold text-[#1d1d1f]">
             需求说明 <textarea name="message" required class="mt-1.5 min-h-32 w-full rounded-lg border border-[#d2d2d7] bg-white px-4 py-2.5 text-sm outline-none focus:border-[#001f61] transition-colors" placeholder="请描述应用场景、目标功能、数量或交期"></textarea>
           </label>
-          <button type="submit" class="w-full rounded-full bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#00164d]">提交需求</button>
+          <div class="flex gap-3">
+            <button type="button" id="inquiry-mail-btn" class="btn-glass-detail btn-glass-green flex-1 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-150">立即邮件联系</button>
+            <button type="submit" id="inquiry-submit-btn" class="btn-glass-detail btn-glass-blue flex-1 rounded-full px-6 py-3 text-sm font-semibold transition-all duration-150">提交</button>
+          </div>
           <p id="inquiry-form-status" class="text-sm text-[#6e6e73] text-center"></p>
         </form>
       </div>
@@ -401,43 +416,82 @@ const breadcrumbSchema = {
     <!-- FAQ -->
     <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pb-12 md:pb-16">
       <div class="max-w-[1200px]">
-        <div class="bg-[#f5f5f7] rounded-2xl p-6 md:p-8">
-          <div class="mb-6">
-            <p class="text-[#a2d40a] text-[13px] font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
-            <h2 class="text-2xl md:text-[28px] font-bold tracking-[-0.02em] text-[#1d1d1f]">常见问题</h2>
-          </div>
-          <div class="max-w-[640px]">
-            {productFaqs.map(([question, answer], index) => (
-              <details class="group border-t border-[#d2d2d7] first:border-t-0" open={index === 0}>
-                <summary class="flex cursor-pointer items-center justify-between py-4 text-[15px] font-semibold text-[#1d1d1f] list-none">
-                  <span>{question}</span>
-                  <svg class="w-3.5 h-3.5 text-[#6e6e73] transition-transform group-open:rotate-180 shrink-0 ml-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                </summary>
-                <p class="pb-4 text-[15px] leading-relaxed text-[#6e6e73]">{answer}</p>
-              </details>
-            ))}
-          </div>
+        <div class="mb-6">
+          <p class="text-[#a2d40a] text-[13px] font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
+          <h2 class="text-lg font-semibold text-[#001f61] leading-tight">常见问题</h2>
+        </div>
+        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {productFaqs.map(([question, answer], index) => (
+            <article class="flex flex-col rounded-[18px] bg-white p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+              <span class="material-symbols-outlined mb-3 text-2xl text-[#001f61]">{"help"}</span>
+              <h3 class="text-sm font-semibold leading-snug text-[#001f61] mb-3">{question}</h3>
+              <div class="flex-1 flex flex-col justify-end">
+                <span class="mb-1 block text-[10px] font-semibold text-[#a2d40a] uppercase tracking-wider">解答</span>
+                <p class="text-xs leading-relaxed text-[#6e6e73]">{answer}</p>
+              </div>
+            </article>
+          ))}
         </div>
       </div>
     </div>
 
   </div>
 
-  <!-- Fullscreen overlay (state 2) -->
+  <!-- Fullscreen overlay -->
   <div id="product-fullscreen" class="fullscreen-overlay">
-    <div class="fullscreen-image-wrap">
+    <div id="fullscreen-image-wrap" class="fullscreen-image-wrap">
       <img id="fullscreen-image" src={product.image} alt={product.name} />
     </div>
-    <span class="fullscreen-hint">点击返回</span>
+    <span id="fullscreen-hint" class="fullscreen-hint">双击缩放查看细节</span>
     <button class="fullscreen-close" aria-label="关闭">&times;</button>
   </div>
 
   <style>
-    .zoom-container:hover .zoom-image {
-      transform: scale(1.15);
+    .cursor-zoom-in {
+      cursor: zoom-in;
     }
-    .zoom-image {
-      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    .img-hover-label {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      padding: 6px 14px;
+      border-radius: 18px;
+      background: rgba(0,0,0,0.55);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 12px;
+      white-space: nowrap;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 5;
+    }
+    .group:hover .img-hover-label {
+      opacity: 1;
+    }
+    .img-mobile-btn {
+      position: absolute;
+      bottom: 12px;
+      right: 12px;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(0,0,0,0.5);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: none;
+      color: #fff;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 5;
+      transition: background 0.2s;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .img-mobile-btn:active {
+      background: rgba(0,0,0,0.7);
     }
     .btn-glass-detail {
       border: 1px solid rgba(0, 31, 97, 0.12);
@@ -541,20 +595,6 @@ const breadcrumbSchema = {
         15px 7%, 0px 4%, 15px 1%
       );
     }
-    .img-maximize {
-      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      z-index: 10;
-    }
-    @media (min-width: 1024px) {
-      .card-maximized .img-maximize {
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        clip-path: none !important;
-        border-radius: 18px;
-      }
-    }
     .fullscreen-overlay {
       position: fixed;
       inset: 0;
@@ -563,7 +603,6 @@ const breadcrumbSchema = {
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-      cursor: zoom-out;
     }
     .fullscreen-overlay.active {
       opacity: 1;
@@ -573,11 +612,33 @@ const breadcrumbSchema = {
       width: 100%;
       height: 100%;
       overflow: hidden;
+      cursor: default;
     }
     .fullscreen-image-wrap img {
       width: 100%;
       height: 100%;
       object-fit: contain;
+      opacity: 0;
+      transform: scale(0.9);
+      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .fullscreen-overlay.active .fullscreen-image-wrap img {
+      opacity: 1;
+      transform: scale(1);
+    }
+    .fullscreen-image-wrap.zoomed {
+      cursor: grab;
+    }
+    .fullscreen-image-wrap.zoomed:active {
+      cursor: grabbing;
+    }
+    .fullscreen-image-wrap.zoomed img {
+      object-fit: none;
+      transform: scale(2.5);
+      transition: transform 0.2s ease;
+    }
+    .fullscreen-image-wrap.zoomed.dragging img {
+      transition: none;
     }
     .fullscreen-hint {
       position: absolute;
@@ -593,43 +654,49 @@ const breadcrumbSchema = {
       z-index: 10;
       white-space: nowrap;
       backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      transition: opacity 0.2s;
     }
     .fullscreen-close {
       position: absolute;
       top: 16px;
       right: 16px;
-      width: 36px;
-      height: 36px;
+      width: 44px;
+      height: 44px;
       border-radius: 50%;
       background: rgba(255,255,255,0.15);
       border: none;
       color: #fff;
-      font-size: 22px;
+      font-size: 24px;
       cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
       transition: background 0.2s;
       z-index: 11;
+      -webkit-tap-highlight-color: transparent;
     }
     .fullscreen-close:hover {
       background: rgba(255,255,255,0.3);
     }
+    .fullscreen-close:active {
+      background: rgba(255,255,255,0.4);
+    }
     .btn-glass-green {
-      background: rgba(162, 212, 10, 0.30);
+      background: rgba(162, 212, 10, 0.55);
       color: #ffffff;
     }
     .btn-glass-green:hover {
-      background: rgba(162, 212, 10, 0.50);
+      background: rgba(162, 212, 10, 0.70);
       border-color: rgba(255,255,255,0.18);
       transform: translateY(-1px);
     }
     .btn-glass-blue {
-      background: rgba(0, 31, 97, 0.30);
+      background: rgba(0, 31, 97, 0.55);
       color: #ffffff;
     }
     .btn-glass-blue:hover {
-      background: rgba(0, 31, 97, 0.50);
+      background: rgba(0, 31, 97, 0.70);
       border-color: rgba(255,255,255,0.18);
       transform: translateY(-1px);
     }
@@ -648,7 +715,10 @@ const breadcrumbSchema = {
       display: none;
     }
     .inquiry-modal-card {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.25);
       border-radius: 18px;
       width: calc(100% - 32px);
       max-width: 520px;
@@ -682,105 +752,265 @@ const breadcrumbSchema = {
 
 <script>
 (function() {
-  var state = 0;
-  var cards = document.querySelectorAll('.product-bg-card');
   var overlay = document.getElementById('product-fullscreen');
+  var imgWrap = document.getElementById('fullscreen-image-wrap');
   var fsImg = document.getElementById('fullscreen-image');
-  var isDesktop = function() { return window.innerWidth >= 1024; };
+  var hint = document.getElementById('fullscreen-hint');
+  var closeBtn = overlay && overlay.querySelector('.fullscreen-close');
+  var open = false;
+  var zoomed = false;
 
-  function setState(s) {
-    state = s;
-    cards.forEach(function(c) { c.classList.toggle('card-maximized', s === 1); });
-    overlay.classList.toggle('active', s === 2);
-    if (s === 2) {
-      var img = document.querySelector('.img-maximize img') || document.querySelector('.img-maximize picture img');
-      if (img) { fsImg.src = img.src; fsImg.alt = img.alt; }
+  function getActiveImage() {
+    var el = document.querySelector('.img-maximize img') || document.querySelector('.img-maximize picture img');
+    return el;
+  }
+
+  function openFullscreen(e) {
+    var img = getActiveImage();
+    if (img) { fsImg.src = img.dataset.src || img.src; fsImg.alt = img.alt; }
+    if (!open) {
+      overlay.classList.add('active');
+      open = true;
+      zoomed = false;
+      imgWrap.classList.remove('zoomed');
+      imgWrap.style.cursor = '';
+      resetDrag();
+      hint.textContent = '双击缩放查看细节';
     }
   }
 
+  function closeFullscreen() {
+    overlay.classList.remove('active');
+    zoomed = false;
+    imgWrap.classList.remove('zoomed', 'dragging');
+    imgWrap.style.cursor = '';
+    resetDrag();
+    open = false;
+  }
+
+  function toggleZoom(e) {
+    zoomed = !zoomed;
+    imgWrap.classList.toggle('zoomed', zoomed);
+    if (zoomed) {
+      var rect = fsImg.getBoundingClientRect();
+      var x = ((e.clientX - rect.left) / rect.width) * 100;
+      var y = ((e.clientY - rect.top) / rect.height) * 100;
+      fsImg.style.transformOrigin = x + '% ' + y + '%';
+      resetDrag();
+      hint.textContent = '拖拽平移查看';
+    } else {
+      fsImg.style.transformOrigin = '50% 50%';
+      resetDrag();
+      hint.textContent = '双击缩放查看细节';
+    }
+  }
+
+  var dragging = false, startX, startY, tx = 0, ty = 0;
+
+  function resetDrag() {
+    dragging = false;
+    tx = 0; ty = 0;
+    fsImg.style.translate = '';
+    fsImg.style.transition = '';
+  }
+
+  function onPointerDown(e) {
+    if (!zoomed) return;
+    dragging = true;
+    startX = e.clientX - tx;
+    startY = e.clientY - ty;
+    imgWrap.classList.add('dragging');
+    fsImg.style.transition = 'none';
+    e.preventDefault();
+  }
+
+  function onPointerMove(e) {
+    if (!dragging) return;
+    tx = e.clientX - startX;
+    ty = e.clientY - startY;
+    fsImg.style.translate = tx + 'px ' + ty + 'px';
+  }
+
+  function onPointerUp() {
+    dragging = false;
+    imgWrap.classList.remove('dragging');
+    fsImg.style.transition = '';
+  }
+
+  // Click on image wrapper: open or close fullscreen
   document.querySelectorAll('.img-maximize').forEach(function(el) {
     el.addEventListener('click', function(e) {
-      if (state === 0) {
-        setState(isDesktop() ? 1 : 2);
-      } else if (state === 1) {
-        setState(2);
-      } else {
-        setState(0);
+      if (el.contains(e.target) && !e.target.closest('.img-mobile-btn')) {
+        var src = el.querySelector('img');
+        if (src) { fsImg.src = src.dataset.src || src.src; fsImg.alt = src.alt; }
+        openFullscreen(e);
       }
-      e.stopPropagation();
     });
   });
 
-  if (overlay) {
-    overlay.addEventListener('click', function(e) {
-      if (e.target === overlay) setState(0);
+  // Mobile button opens fullscreen
+  document.querySelectorAll('.img-mobile-btn').forEach(function(btn) {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      openFullscreen(e);
     });
-    overlay.querySelector('.fullscreen-close').addEventListener('click', function(e) {
-      setState(0); e.stopPropagation();
+  });
+
+  // Double-click on image: toggle zoom
+  if (imgWrap) {
+    imgWrap.addEventListener('dblclick', function(e) {
+      toggleZoom(e);
     });
   }
 
-  document.addEventListener('click', function(e) {
-    if (state === 1 && !e.target.closest('.img-maximize') && !e.target.closest('.product-bg-card')) {
-      setState(0);
-    }
+  // Click on overlay background or close: exit
+  if (overlay) {
+    overlay.addEventListener('click', function(e) {
+      if (e.target === overlay || e.target === closeBtn || closeBtn.contains(e.target)) {
+        closeFullscreen();
+      }
+    });
+  }
+
+  // ESC key
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape' && open) closeFullscreen();
   });
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && state > 0) setState(0);
-  });
+  // Pointer events for drag
+  if (imgWrap) {
+    imgWrap.addEventListener('mousedown', onPointerDown);
+    document.addEventListener('mousemove', onPointerMove);
+    document.addEventListener('mouseup', onPointerUp);
+    imgWrap.addEventListener('touchstart', function(e) {
+      var t = e.touches[0];
+      onPointerDown({ clientX: t.clientX, clientY: t.clientY, preventDefault: function() { e.preventDefault(); } });
+    }, { passive: false });
+    document.addEventListener('touchmove', function(e) {
+      var t = e.touches[0];
+      onPointerMove({ clientX: t.clientX, clientY: t.clientY });
+    }, { passive: true });
+    document.addEventListener('touchend', onPointerUp);
+  }
 })();
 </script>
 
 </TailwindLayout>
 
 <script>
-  function openInquiryModal() {
-    document.getElementById('inquiry-modal').classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-  }
-  function closeInquiryModal() {
-    document.getElementById('inquiry-modal').classList.add('hidden');
-    document.body.style.overflow = '';
-  }
   document.addEventListener('DOMContentLoaded', function() {
     var modal = document.getElementById('inquiry-modal');
     var form = document.getElementById('inquiry-form');
     var status = document.getElementById('inquiry-form-status');
+    var triggers = document.querySelectorAll('.inquiry-trigger');
 
-    if (modal) {
-      modal.addEventListener('click', function(e) {
-        if (e.target === modal) closeInquiryModal();
+    triggers.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        modal.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      });
+    });
+
+    var closeBtn = document.querySelector('.inquiry-modal-close');
+    if (closeBtn) {
+      closeBtn.addEventListener('click', function() {
+        modal.classList.add('hidden');
+        document.body.style.overflow = '';
       });
     }
 
-    if (form) {
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        var fd = new FormData(form);
-        var name = String(fd.get('name') || '').trim();
-        var phone = String(fd.get('phone') || '').trim();
-        var msg = String(fd.get('message') || '').trim();
-        var product = String(fd.get('product') || '').trim();
-        var type = String(fd.get('type') || '').trim();
-        var email = String(fd.get('email') || '').trim();
-
-        if (!name || !phone || !msg) {
-          status.textContent = '请至少填写姓名、电话和需求说明。';
-          return;
+    if (modal) {
+      modal.addEventListener('click', function(e) {
+        if (e.target === modal) {
+          modal.classList.add('hidden');
+          document.body.style.overflow = '';
         }
+      });
+    }
 
-        var subject = '官网需求咨询 - ' + product + ' - ' + type + ' - ' + name;
-        var body = '产品：' + product + '\n'
-          + '姓名：' + name + '\n'
-          + '电话：' + phone + '\n'
-          + '邮箱：' + (email || '未填写') + '\n'
-          + '需求类型：' + type + '\n\n'
-          + '需求说明：\n' + msg + '\n\n'
-          + '来源：TTK 产品详情页';
+    var mailBtn = document.getElementById('inquiry-mail-btn');
+    var submitBtn = document.getElementById('inquiry-submit-btn');
 
-        status.textContent = '正在打开邮件客户端，请确认发送邮件。';
-        window.location.href = 'mailto:ttk@szttk.com.cn?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    function getFormData() {
+      var fd = new FormData(form);
+      return {
+        name: String(fd.get('name') || '').trim(),
+        phone: String(fd.get('phone') || '').trim(),
+        msg: String(fd.get('message') || '').trim(),
+        product: String(fd.get('product') || '').trim(),
+        type: String(fd.get('type') || '').trim(),
+        email: String(fd.get('email') || '').trim(),
+      };
+    }
+
+    function validate(data) {
+      if (!data.name || !data.phone || !data.msg) {
+        status.textContent = '请至少填写姓名、电话和需求说明。';
+        return false;
+      }
+      return true;
+    }
+
+    function buildMailTo(data) {
+      var subject = '官网需求咨询 - ' + data.product + ' - ' + data.type + ' - ' + data.name;
+      var body = '产品：' + data.product + '\n'
+        + '姓名：' + data.name + '\n'
+        + '电话：' + data.phone + '\n'
+        + '邮箱：' + (data.email || '未填写') + '\n'
+        + '需求类型：' + data.type + '\n\n'
+        + '需求说明：\n' + data.msg + '\n\n'
+        + '来源：TTK 产品详情页';
+      return 'mailto:ttk@szttk.com.cn?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    }
+
+    // 立即邮件联系
+    if (mailBtn) {
+      mailBtn.addEventListener('click', function() {
+        var data = getFormData();
+        if (!validate(data)) return;
+        window.location.href = buildMailTo(data);
+      });
+    }
+
+    // 提交到后台
+    if (submitBtn) {
+      submitBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        var data = getFormData();
+        if (!validate(data)) return;
+
+        status.textContent = '正在提交...';
+
+        var apiBody = '产品：' + data.product + '\n'
+          + '姓名：' + data.name + '\n'
+          + '电话：' + data.phone + '\n'
+          + '邮箱：' + (data.email || '未填写') + '\n'
+          + '需求类型：' + data.type + '\n\n'
+          + '需求说明：\n' + data.msg;
+
+        var cmsUrl = 'http://127.0.0.1:1337';
+
+        fetch('/api/inquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            name: data.name,
+            email: data.email || '',
+            phone: data.phone,
+            inquiry: apiBody,
+            locale: 'zh',
+          }),
+        }).then(function() {
+          status.textContent = '提交成功！';
+          status.style.color = '#a2d40a';
+          setTimeout(function() {
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+          }, 800);
+        }).catch(function() {
+          status.textContent = '提交失败，请尝试邮件联系。';
+          status.style.color = '#e53e3e';
+        });
       });
     }
   });
