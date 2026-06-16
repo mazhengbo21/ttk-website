@@ -186,14 +186,14 @@ const breadcrumbSchema = {
         <!-- Left: Background card + image (sticky) -->
         <div class="shrink-0 relative sticky top-28 self-start">
           <div class="bg-white rounded-[18px] product-bg-card" style="width: 896px; height: 627px;">
-            <div class="absolute overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize cursor-zoom-in group" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
+            <div class="absolute overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
               {fabricPreview ? (
                 <FabricPreview name={product.name} frontImage={fabricPreview.frontImage} backImage={fabricPreview.backImage} fallbackImage={fabricPreview.fallbackImage} locale="zh" />
               ) : (
-                <img class="w-full h-full object-cover" src={product.image} alt={product.name} loading="eager" />
+                <img class="w-full h-full object-cover zoom-image" src={product.image} alt={product.name} loading="eager" />
               )}
-              <div class="img-hover-label">查看面料细节</div>
             </div>
+            <p class="absolute" style="left: 63.5px; bottom: 24px; font-size: 14px; color: #6e6e73; user-select: none;">点击全屏显示</p>
           </div>
         </div>
 
@@ -285,12 +285,10 @@ const breadcrumbSchema = {
 
         <!-- Card + image -->
         <div class="bg-white rounded-[18px] product-bg-card w-full p-[7%]">
-          <div class="w-full aspect-square overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize cursor-zoom-in">
-            <img class="w-full h-full object-cover" src={product.image} alt={product.name} loading="eager" />
-            <button class="img-mobile-btn" aria-label="查看面料细节">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></svg>
-            </button>
+          <div class="w-full aspect-square overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize">
+            <img class="w-full h-full object-cover zoom-image" src={product.image} alt={product.name} loading="eager" />
           </div>
+          <p class="text-center text-[13px] text-[#6e6e73] mt-3 select-none">点击图片全屏显示</p>
         </div>
 
         <!-- Panel -->
@@ -447,51 +445,14 @@ const breadcrumbSchema = {
   </div>
 
   <style>
-    .cursor-zoom-in {
-      cursor: zoom-in;
+    .img-maximize {
+      overflow: hidden;
     }
-    .img-hover-label {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      padding: 6px 14px;
-      border-radius: 18px;
-      background: rgba(0,0,0,0.55);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      color: #fff;
-      font-size: 12px;
-      white-space: nowrap;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.2s ease;
-      z-index: 5;
+    .zoom-image {
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
-    .group:hover .img-hover-label {
-      opacity: 1;
-    }
-    .img-mobile-btn {
-      position: absolute;
-      bottom: 12px;
-      right: 12px;
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      background: rgba(0,0,0,0.5);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: none;
-      color: #fff;
-      padding: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 5;
-      transition: background 0.2s;
-      -webkit-tap-highlight-color: transparent;
-    }
-    .img-mobile-btn:active {
-      background: rgba(0,0,0,0.7);
+    .img-maximize:hover .zoom-image {
+      transform: scale(1.3);
     }
     .btn-glass-detail {
       border: 1px solid rgba(0, 31, 97, 0.12);
@@ -611,34 +572,17 @@ const breadcrumbSchema = {
     .fullscreen-image-wrap {
       width: 100%;
       height: 100%;
-      overflow: hidden;
-      cursor: default;
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      display: flex;
+      align-items: center;
+      justify-content: center;
     }
     .fullscreen-image-wrap img {
-      width: 100%;
-      height: 100%;
+      max-width: 100%;
+      max-height: 100%;
+      display: block;
       object-fit: contain;
-      opacity: 0;
-      transform: scale(0.9);
-      transition: opacity 0.3s ease, transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    }
-    .fullscreen-overlay.active .fullscreen-image-wrap img {
-      opacity: 1;
-      transform: scale(1);
-    }
-    .fullscreen-image-wrap.zoomed {
-      cursor: grab;
-    }
-    .fullscreen-image-wrap.zoomed:active {
-      cursor: grabbing;
-    }
-    .fullscreen-image-wrap.zoomed img {
-      object-fit: none;
-      transform: scale(2.5);
-      transition: transform 0.2s ease;
-    }
-    .fullscreen-image-wrap.zoomed.dragging img {
-      transition: none;
     }
     .fullscreen-hint {
       position: absolute;
@@ -683,20 +627,20 @@ const breadcrumbSchema = {
       background: rgba(255,255,255,0.4);
     }
     .btn-glass-green {
-      background: rgba(162, 212, 10, 0.55);
+      background: rgba(162, 212, 10, 0.70);
       color: #ffffff;
     }
     .btn-glass-green:hover {
-      background: rgba(162, 212, 10, 0.70);
+      background: rgba(162, 212, 10, 0.90);
       border-color: rgba(255,255,255,0.18);
       transform: translateY(-1px);
     }
     .btn-glass-blue {
-      background: rgba(0, 31, 97, 0.55);
+      background: rgba(0, 31, 97, 0.70);
       color: #ffffff;
     }
     .btn-glass-blue:hover {
-      background: rgba(0, 31, 97, 0.70);
+      background: rgba(0, 31, 97, 0.90);
       border-color: rgba(255,255,255,0.18);
       transform: translateY(-1px);
     }
@@ -753,145 +697,41 @@ const breadcrumbSchema = {
 <script>
 (function() {
   var overlay = document.getElementById('product-fullscreen');
-  var imgWrap = document.getElementById('fullscreen-image-wrap');
   var fsImg = document.getElementById('fullscreen-image');
   var hint = document.getElementById('fullscreen-hint');
   var closeBtn = overlay && overlay.querySelector('.fullscreen-close');
   var open = false;
-  var zoomed = false;
 
-  function getActiveImage() {
-    var el = document.querySelector('.img-maximize img') || document.querySelector('.img-maximize picture img');
-    return el;
-  }
+  function isMobile() { return window.innerWidth < 1024; }
 
-  function openFullscreen(e) {
-    var img = getActiveImage();
+  function openFullscreen() {
+    var img = document.querySelector('.img-maximize img') || document.querySelector('.img-maximize picture img');
     if (img) { fsImg.src = img.dataset.src || img.src; fsImg.alt = img.alt; }
     if (!open) {
       overlay.classList.add('active');
       open = true;
-      zoomed = false;
-      imgWrap.classList.remove('zoomed');
-      imgWrap.style.cursor = '';
-      resetDrag();
-      hint.textContent = '双击缩放查看细节';
+      hint.textContent = isMobile() ? '双指放大图片 点击返回' : '点击返回';
     }
   }
 
   function closeFullscreen() {
     overlay.classList.remove('active');
-    zoomed = false;
-    imgWrap.classList.remove('zoomed', 'dragging');
-    imgWrap.style.cursor = '';
-    resetDrag();
     open = false;
   }
 
-  function toggleZoom(e) {
-    zoomed = !zoomed;
-    imgWrap.classList.toggle('zoomed', zoomed);
-    if (zoomed) {
-      var rect = fsImg.getBoundingClientRect();
-      var x = ((e.clientX - rect.left) / rect.width) * 100;
-      var y = ((e.clientY - rect.top) / rect.height) * 100;
-      fsImg.style.transformOrigin = x + '% ' + y + '%';
-      resetDrag();
-      hint.textContent = '拖拽平移查看';
-    } else {
-      fsImg.style.transformOrigin = '50% 50%';
-      resetDrag();
-      hint.textContent = '双击缩放查看细节';
-    }
-  }
-
-  var dragging = false, startX, startY, tx = 0, ty = 0;
-
-  function resetDrag() {
-    dragging = false;
-    tx = 0; ty = 0;
-    fsImg.style.translate = '';
-    fsImg.style.transition = '';
-  }
-
-  function onPointerDown(e) {
-    if (!zoomed) return;
-    dragging = true;
-    startX = e.clientX - tx;
-    startY = e.clientY - ty;
-    imgWrap.classList.add('dragging');
-    fsImg.style.transition = 'none';
-    e.preventDefault();
-  }
-
-  function onPointerMove(e) {
-    if (!dragging) return;
-    tx = e.clientX - startX;
-    ty = e.clientY - startY;
-    fsImg.style.translate = tx + 'px ' + ty + 'px';
-  }
-
-  function onPointerUp() {
-    dragging = false;
-    imgWrap.classList.remove('dragging');
-    fsImg.style.transition = '';
-  }
-
-  // Click on image wrapper: open or close fullscreen
   document.querySelectorAll('.img-maximize').forEach(function(el) {
-    el.addEventListener('click', function(e) {
-      if (el.contains(e.target) && !e.target.closest('.img-mobile-btn')) {
-        var src = el.querySelector('img');
-        if (src) { fsImg.src = src.dataset.src || src.src; fsImg.alt = src.alt; }
-        openFullscreen(e);
-      }
-    });
+    el.addEventListener('click', function() { openFullscreen(); });
   });
 
-  // Mobile button opens fullscreen
-  document.querySelectorAll('.img-mobile-btn').forEach(function(btn) {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      openFullscreen(e);
-    });
-  });
-
-  // Double-click on image: toggle zoom
-  if (imgWrap) {
-    imgWrap.addEventListener('dblclick', function(e) {
-      toggleZoom(e);
-    });
-  }
-
-  // Click on overlay background or close: exit
   if (overlay) {
     overlay.addEventListener('click', function(e) {
-      if (e.target === overlay || e.target === closeBtn || closeBtn.contains(e.target)) {
-        closeFullscreen();
-      }
+      if (e.target === overlay || closeBtn.contains(e.target)) closeFullscreen();
     });
   }
 
-  // ESC key
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && open) closeFullscreen();
   });
-
-  // Pointer events for drag
-  if (imgWrap) {
-    imgWrap.addEventListener('mousedown', onPointerDown);
-    document.addEventListener('mousemove', onPointerMove);
-    document.addEventListener('mouseup', onPointerUp);
-    imgWrap.addEventListener('touchstart', function(e) {
-      var t = e.touches[0];
-      onPointerDown({ clientX: t.clientX, clientY: t.clientY, preventDefault: function() { e.preventDefault(); } });
-    }, { passive: false });
-    document.addEventListener('touchmove', function(e) {
-      var t = e.touches[0];
-      onPointerMove({ clientX: t.clientX, clientY: t.clientY });
-    }, { passive: true });
-    document.addEventListener('touchend', onPointerUp);
-  }
 })();
 </script>
 
