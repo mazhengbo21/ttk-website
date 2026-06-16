@@ -2,7 +2,7 @@
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import FabricPreview from "@/components/FabricPreview.astro";
 import Style3DPreview from "@/components/Style3DPreview.astro";
-import { getProductFaqs } from "@/lib/cms";
+import { getProductFaqs, getProductQAs } from "@/lib/cms";
 import { getEnProducts } from "@/lib/en-page-data";
 
 const products = await getEnProducts();
@@ -294,6 +294,37 @@ const breadcrumbSchema = {
 
   <section class="bg-[#f5f7fb] py-16 md:py-20">
     <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+
+      <!-- Product Selection Q&A -->
+      {
+        (async () => {
+          const qas = await getProductQAs();
+          return qas.length > 0 ? (
+            <Fragment>
+              <div class="mb-10">
+                <p class="ttk-eyebrow mb-2">PRODUCT SELECTION</p>
+                <h2 class="text-3xl font-black md:text-4xl">Find Your Fabric</h2>
+                <p class="mt-2 text-sm text-[#6e6e73]">Not sure which product fits? Answer a few questions to narrow down.</p>
+              </div>
+              <div class="grid gap-6 md:grid-cols-3 mb-16">
+                {qas.map((qa) => (
+                  <article class="ttk-card p-6">
+                    <p class="text-lg font-semibold text-[#1d1d1f] mb-3">{qa.questionEn || qa.questionZh}</p>
+                    <div class="flex flex-wrap gap-2">
+                      {qa.options?.map((opt: any) => (
+                        <span class="inline-block rounded-full border border-[#d2d2d7] bg-[#f5f5f7] px-3 py-1.5 text-xs text-[#1d1d1f] hover:border-[#a2d40a] cursor-pointer transition-colors">
+                          {opt.labelEn || opt.labelZh}
+                        </span>
+                      ))}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </Fragment>
+          ) : null;
+        })()
+      }
+
       <div class="mb-10">
         <p class="ttk-eyebrow mb-2">PRODUCT FAQ</p>
         <h2 class="text-3xl font-black md:text-4xl">Product Selection FAQ</h2>
