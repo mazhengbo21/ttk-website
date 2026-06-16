@@ -50,8 +50,8 @@ const cmsTimeoutMs = Number(import.meta.env.CMS_TIMEOUT_MS || 3000);
 const cmsCacheTtlMs = Number(import.meta.env.CMS_CACHE_TTL_MS || 0);
 
 const endpoints = {
-  products: import.meta.env.CMS_PRODUCTS_ENDPOINT || "/api/products?populate=*",
-  quickProducts: import.meta.env.CMS_QUICK_PRODUCTS_ENDPOINT || "/api/quick-products?populate=*",
+  products: import.meta.env.CMS_PRODUCTS_ENDPOINT || "/api/products?populate=*&pagination[pageSize]=200",
+  quickProducts: import.meta.env.CMS_QUICK_PRODUCTS_ENDPOINT || "/api/quick-products?populate=*&pagination[pageSize]=200",
   processes: import.meta.env.CMS_PROCESSES_ENDPOINT || "/api/processes?populate=*",
   resourceCategories:
     import.meta.env.CMS_RESOURCE_CATEGORIES_ENDPOINT || "/api/resource-categories?populate=*",
@@ -72,7 +72,10 @@ const endpoints = {
     "/api/product-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true",
   processFaqs:
     import.meta.env.CMS_PROCESS_FAQS_ENDPOINT ||
-    "/api/process-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true"
+    "/api/process-faqs?pagination[pageSize]=50&sort=sortOrder:asc&filters[isActive][$eq]=true",
+  productSeries:
+    import.meta.env.CMS_PRODUCT_SERIES_ENDPOINT ||
+    "/api/product-series-list?populate=*&pagination[pageSize]=4&sort=sortOrder:asc&filters[isActive][$eq]=true",
 };
 
 const cache = new Map<string, { expiresAt: number; request: Promise<unknown> }>();
@@ -399,6 +402,7 @@ export function mapProduct(entry: Record<string, unknown>, fallback?: LocalProdu
     summaryZh,
     summaryEn,
     style3dUrl: asString(entry.style3dUrl, fallback?.style3dUrl),
+    showOnHomepage: entry.showOnHomepage === true || entry.show_on_homepage === true || false,
   } as LocalProduct;
 
   if (!product.slug && product.nameZh) product.slug = slugify(product.nameEn || product.nameZh);
@@ -684,6 +688,11 @@ export async function getHomeFaqs(locale: "zh" | "en", fallback: HomeFaq[]) {
   return cmsFaqs.length ? cmsFaqs : fallback;
 }
 
+export async function getProductQAs(): Promise<any[]> {
+  const raw = await fetchCollection("/api/product-qas?populate[options][populate][recommendedProducts][populate]=image&pagination[pageSize]=20&sort=sortOrder:asc", "productQAs");
+  return raw.map(normalizeEntry).filter((item: any) => Boolean(item.questionZh));
+}
+
 export async function getProductFaqs(slug: string, locale: "zh" | "en", fallback: HomeFaq[]) {
   const raw = await fetchCollection(
     `${endpoints.productFaqs}&filters[productSlug][$eq]=${encodeURIComponent(slug)}&filters[faqLocale][$eq]=${locale}`,
@@ -709,6 +718,36 @@ export async function getProcessFaqs(slug: string, locale: "zh" | "en", fallback
 }
 
 export { seriesLabels };
+
+// Product Series types and functions
+export type ProductSeries = {
+  code: string;
+  nameZh: string;
+  nameEn: string;
+  textZh: string;
+  textEn: string;
+  image: string;
+};
+
+function mapSeries(entry: Record<string, unknown>): ProductSeries | null {
+  const name = asString(entry.name);
+  if (!name) return null;
+  return {
+    code: asString(entry.nameEn, name),
+    nameZh: name,
+    nameEn: asString(entry.nameEn, name),
+    textZh: asString(entry.description, ""),
+    textEn: asString(entry.descriptionEn, asString(entry.description, "")),
+    image: imageUrl(entry.image as never, "/og-image.jpg"),
+  };
+}
+
+export async function getSeries(): Promise<ProductSeries[]> {
+  const raw = await fetchCollection(endpoints.productSeries, "productSeries");
+  return raw
+    .map((entry) => mapSeries(normalizeEntry(entry)))
+    .filter((item): item is ProductSeries => Boolean(item));
+}
 
 // Navigation functions
 type CmsNavItem = {

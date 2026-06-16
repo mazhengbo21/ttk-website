@@ -185,8 +185,8 @@ const breadcrumbSchema = {
 
         <!-- Left: Background card + image (sticky) -->
         <div class="shrink-0 relative sticky top-28 self-start">
-          <div class="bg-white rounded-[18px] product-bg-card" style="width: 896px; height: 627px;">
-            <div class="absolute overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
+          <div class="bg-white rounded-[18px] product-bg-card overflow-hidden" style="width: 896px; height: 627px;">
+            <div class="absolute bg-[#f5f5f7] serrated-edge img-maximize" style="width: 500px; height: 500px; left: 63.5px; top: 63.5px;">
               {fabricPreview ? (
                 <FabricPreview name={product.name} frontImage={fabricPreview.frontImage} backImage={fabricPreview.backImage} fallbackImage={fabricPreview.fallbackImage} locale="zh" />
               ) : (
@@ -284,8 +284,8 @@ const breadcrumbSchema = {
       <div class="space-y-6">
 
         <!-- Card + image -->
-        <div class="bg-white rounded-[18px] product-bg-card w-full p-[7%]">
-          <div class="w-full aspect-square overflow-hidden bg-[#f5f5f7] serrated-edge img-maximize">
+        <div class="bg-white rounded-[18px] product-bg-card w-full p-[7%] overflow-hidden">
+          <div class="w-full aspect-square bg-[#f5f5f7] serrated-edge img-maximize">
             <img class="w-full h-full object-cover zoom-image" src={product.image} alt={product.name} loading="eager" />
           </div>
           <p class="text-center text-[13px] text-[#6e6e73] mt-3 select-none">点击图片全屏显示</p>
@@ -451,8 +451,33 @@ const breadcrumbSchema = {
     .zoom-image {
       transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
+    .img-maximize:hover {
+      left: 0 !important;
+      top: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      clip-path: none !important;
+      overflow: auto !important;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      cursor: grab;
+    }
+    .img-maximize:hover::-webkit-scrollbar {
+      display: none;
+    }
     .img-maximize:hover .zoom-image {
-      transform: scale(1.3);
+      object-fit: none;
+      width: auto;
+      height: auto;
+      max-width: none;
+      max-height: none;
+      transform: none;
+    }
+    .img-maximize {
+      transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    }
+    .img-maximize .zoom-image {
+      transition: transform 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     }
     .btn-glass-detail {
       border: 1px solid rgba(0, 31, 97, 0.12);
@@ -572,17 +597,33 @@ const breadcrumbSchema = {
     .fullscreen-image-wrap {
       width: 100%;
       height: 100%;
-      overflow: auto;
-      -webkit-overflow-scrolling: touch;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      overflow: hidden;
+      cursor: grab;
+      position: relative;
     }
     .fullscreen-image-wrap img {
-      max-width: 100%;
-      max-height: 100%;
       display: block;
-      object-fit: contain;
+    }
+    .fullscreen-image-wrap.dragging {
+      cursor: grabbing;
+    }
+    .fullscreen-image-wrap.dragging img {
+      transition: none;
+    }
+    @media (max-width: 1023px) {
+      .fullscreen-image-wrap {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+      .fullscreen-image-wrap img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+        position: static;
+      }
     }
     .fullscreen-hint {
       position: absolute;
@@ -697,20 +738,31 @@ const breadcrumbSchema = {
 <script>
 (function() {
   var overlay = document.getElementById('product-fullscreen');
+  var fsWrap = document.getElementById('fullscreen-image-wrap');
   var fsImg = document.getElementById('fullscreen-image');
   var hint = document.getElementById('fullscreen-hint');
   var closeBtn = overlay && overlay.querySelector('.fullscreen-close');
   var open = false;
+  var isPanning = false, startX, startY, startLeft, startTop;
 
   function isMobile() { return window.innerWidth < 1024; }
 
   function openFullscreen() {
     var img = document.querySelector('.img-maximize img') || document.querySelector('.img-maximize picture img');
-    if (img) { fsImg.src = img.dataset.src || img.src; fsImg.alt = img.alt; }
+    if (img) { 
+      fsImg.src = img.dataset.src || img.src; 
+      fsImg.alt = img.alt;
+      if (!isMobile()) {
+        fsImg.style.width = '';
+        fsImg.style.height = '';
+        fsImg.style.left = '0';
+        fsImg.style.top = '0';
+      }
+    }
     if (!open) {
       overlay.classList.add('active');
       open = true;
-      hint.textContent = isMobile() ? '双指放大图片 点击返回' : '点击返回';
+      hint.textContent = isMobile() ? '双指放大图片 点击返回' : '拖动查看细节 点击返回';
     }
   }
 
@@ -732,6 +784,31 @@ const breadcrumbSchema = {
   document.addEventListener('keydown', function(e) {
     if (e.key === 'Escape' && open) closeFullscreen();
   });
+
+  // Desktop drag-to-pan
+  if (fsWrap) {
+    fsWrap.addEventListener('mousedown', function(e) {
+      if (isMobile()) return;
+      isPanning = true;
+      fsWrap.classList.add('dragging');
+      startX = e.clientX;
+      startY = e.clientY;
+      startLeft = parseInt(fsImg.style.left) || 0;
+      startTop = parseInt(fsImg.style.top) || 0;
+      e.preventDefault();
+    });
+
+    document.addEventListener('mousemove', function(e) {
+      if (!isPanning) return;
+      fsImg.style.left = (startLeft + e.clientX - startX) + 'px';
+      fsImg.style.top = (startTop + e.clientY - startY) + 'px';
+    });
+
+    document.addEventListener('mouseup', function() {
+      isPanning = false;
+      if (fsWrap) fsWrap.classList.remove('dragging');
+    });
+  }
 })();
 </script>
 

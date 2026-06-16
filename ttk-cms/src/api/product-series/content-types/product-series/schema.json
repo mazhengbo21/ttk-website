@@ -1,0 +1,45 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_series",
+  "info": {
+    "singularName": "product-series",
+    "pluralName": "product-series-list",
+    "displayName": "产品系列",
+    "description": "首页「核心业务与产品系列」卡片，中英双语，支持图片上传。"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "nameZh": {
+      "type": "string",
+      "required": true
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "textZh": {
+      "type": "text"
+    },
+    "textEn": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

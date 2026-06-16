@@ -3,7 +3,13 @@ import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import ProductMiniIcons from "@/components/ProductMiniIcons.astro";
 import { getEnProducts, productSeries } from "@/lib/en-page-data";
 
-const products = await getEnProducts();
+const allProducts = await getEnProducts();
+
+// Pagination
+const pageSize = 20;
+const currentPage = parseInt(Astro.url.searchParams.get("page") || "1") || 1;
+const totalPages = Math.ceil(allProducts.length / pageSize);
+const products = allProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
 
 const productMiniIconItems = (product: (typeof products)[number]) =>
   [
@@ -59,21 +65,76 @@ const productMiniIconItems = (product: (typeof products)[number]) =>
         </div>
         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => (
-            <a href={`/en/products/${product.slug}/`} class="ttk-tech-card group overflow-hidden">
-              <img class="h-56 w-full object-cover transition duration-500 group-hover:scale-105" src={product.image} alt={product.name} />
-              <div class="p-6">
+            <a href={`/en/products/${product.slug}/`} class="ttk-tech-card group flex h-[480px] flex-col overflow-hidden rounded-[18px] border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5">
+              <div class="shrink-0 px-7 pt-7">
                 <div class="mb-3 flex items-center justify-between gap-4">
                   <span class="ttk-chip">{product.series}</span>
                   <span class="font-mono text-xs text-[#5a6874]">{product.code}</span>
                 </div>
-                <h3 class="mb-3 text-xl font-black">{product.name}</h3>
+                <h3 class="mb-3 text-lg font-semibold text-[#1e2a3a]">{product.name}</h3>
                 <p class="mb-4 text-sm leading-relaxed text-[#4a5568]">{product.summary}</p>
                 <ProductMiniIcons items={productMiniIconItems(product)} locale="en" />
+              </div>
+              <div class="flex-1 px-7 pb-7 min-h-0">
+                <div class="zigzag-wrap h-full w-full overflow-hidden">
+                  <img class="h-full w-full object-cover" src={product.image} alt={product.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+                </div>
               </div>
             </a>
           ))}
         </div>
+
+        {totalPages > 1 && (
+          <div class="mt-12 flex items-center justify-center gap-2">
+            {currentPage > 1 && (
+              <a href={`/en/products/?page=${currentPage - 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+                ← Previous
+              </a>
+            )}
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+              <a
+                href={`/en/products/?page=${page}`}
+                class={`rounded-lg border px-3 py-2 text-sm font-semibold transition-all ${
+                  page === currentPage
+                    ? "border-[#001f61] bg-[#001f61] text-white"
+                    : "border-[#e2e8f0] bg-white text-[#5a6874] hover:border-[#001f61] hover:text-[#001f61]"
+                }`}
+              >
+                {page}
+              </a>
+            ))}
+            {currentPage < totalPages && (
+              <a href={`/en/products/?page=${currentPage + 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+                Next →
+              </a>
+            )}
+            <span class="ml-4 text-xs text-[#8a96a3]">{allProducts.length} products, {totalPages} pages</span>
+          </div>
+        )}
       </div>
     </div>
   </section>
 </TailwindLayout>
+
+<style>
+  .zigzag-wrap {
+    clip-path: polygon(
+      0% 4%, 3% 0%, 6% 4%, 9% 0%, 12% 4%, 15% 0%, 18% 4%, 21% 0%, 24% 4%, 27% 0%,
+      30% 4%, 33% 0%, 36% 4%, 39% 0%, 42% 4%, 45% 0%, 48% 4%, 51% 0%, 54% 4%, 57% 0%,
+      60% 4%, 63% 0%, 66% 4%, 69% 0%, 72% 4%, 75% 0%, 78% 4%, 81% 0%, 84% 4%, 87% 0%,
+      90% 4%, 93% 0%, 96% 4%, 99% 0%, 100% 4%,
+      96% 7%, 100% 10%, 96% 13%, 100% 16%, 96% 19%, 100% 22%, 96% 25%, 100% 28%,
+      96% 31%, 100% 34%, 96% 37%, 100% 40%, 96% 43%, 100% 46%, 96% 49%, 100% 52%,
+      96% 55%, 100% 58%, 96% 61%, 100% 64%, 96% 67%, 100% 70%, 96% 73%, 100% 76%,
+      96% 79%, 100% 82%, 96% 85%, 100% 88%, 96% 91%, 100% 94%, 96% 97%,
+      93% 100%, 90% 96%, 87% 100%, 84% 96%, 81% 100%, 78% 96%, 75% 100%, 72% 96%,
+      69% 100%, 66% 96%, 63% 100%, 60% 96%, 57% 100%, 54% 96%, 51% 100%, 48% 96%,
+      45% 100%, 42% 96%, 39% 100%, 36% 96%, 33% 100%, 30% 96%, 27% 100%, 24% 96%,
+      21% 100%, 18% 96%, 15% 100%, 12% 96%, 9% 100%, 6% 96%, 3% 100%, 0% 96%,
+      4% 93%, 0% 90%, 4% 87%, 0% 84%, 4% 81%, 0% 78%, 4% 75%, 0% 72%,
+      4% 69%, 0% 66%, 4% 63%, 0% 60%, 4% 57%, 0% 54%, 4% 51%, 0% 48%,
+      4% 45%, 0% 42%, 4% 39%, 0% 36%, 4% 33%, 0% 30%, 4% 27%, 0% 24%,
+      4% 21%, 0% 18%, 4% 15%, 0% 12%, 4% 9%, 0% 6%, 4% 3%
+    );
+  }
+</style>

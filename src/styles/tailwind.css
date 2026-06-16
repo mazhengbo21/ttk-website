@@ -33,7 +33,7 @@ html {
 body {
   font-family: var(--font-family-body);
   color: var(--color-on-surface);
-  background-color: var(--color-surface);
+  background-color: #f5f5f7;
   -webkit-font-smoothing: antialiased;
 }
 

@@ -147,15 +147,15 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
       </filter>
     </defs>
   </svg>
-  <div class="nav-glass relative rounded-[18px]" style="width:calc(100% - 2 * calc(100vw / 16));">
+  <div class="nav-glass relative rounded-[18px]" style="width:auto;">
     <div class="absolute inset-0 overflow-hidden rounded-[18px] pointer-events-none">
       <span class="glass-warp absolute inset-0" style="backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)"></span>
     </div>
     <span class="glass-border--screen absolute inset-0 pointer-events-none rounded-[18px]" style="mix-blend-mode:screen"></span>
     <span class="glass-border--overlay absolute inset-0 pointer-events-none rounded-[18px]" style="mix-blend-mode:overlay"></span>
-    <div class="nav-shell relative mx-auto flex h-[57px] items-center justify-center px-4">
+    <div class="nav-shell relative mx-auto flex h-[36px] items-center justify-center px-4">
     <a href={prefix + "/"} class="nav-logo flex shrink-0 items-center" aria-label={isZh ? "涂泰克首页" : "TTK Home"}>
-      <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="block h-[35px] w-auto" loading="eager" />
+      <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="block h-[22px] w-auto" loading="eager" />
     </a>
 
     <div class="nav-menu hidden items-center lg:flex">
@@ -164,7 +164,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
           <a
             href={item.href}
             class:list={[
-              "nav-link flex h-[57px] items-center px-2.5 text-[14px] font-medium transition-colors duration-150",
+              "nav-link flex h-[36px] items-center px-2.5 text-[12px] font-medium transition-colors duration-150",
               currentPage === item.key ? "is-active" : "",
             ]}
           >
@@ -172,7 +172,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
           </a>
 
           {item.children?.length ? (
-            <div class="mega-dropdown invisible fixed left-0 right-0 top-[64px] z-40 opacity-0 transition-all duration-200 ease-out">
+            <div class="mega-dropdown invisible fixed left-0 right-0 top-[42px] z-40 opacity-0 transition-all duration-200 ease-out">
               <div class="mega-surface">
                 <div class="mx-auto grid max-w-[900px] grid-cols-[1.1fr_1fr] gap-8 px-8 py-6">
                   <div>
@@ -206,12 +206,12 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
       <a href="mailto:ttk@szttk.com.cn" class="nav-icon-link flex items-center gap-1 transition-colors" title="ttk@szttk.com.cn">
         <span class="material-symbols-outlined text-[15px]">mail</span>
       </a>
-      <div class="flex items-center gap-1 text-[14px]">
+      <div class="flex items-center gap-1 text-[12px]">
         <a href="/zh/" class:list={["locale-link rounded px-1 py-0.5 transition-colors", currentLocale === "zh" ? "is-active" : ""]}>中</a>
         <span class="nav-divider">/</span>
         <a href="/en/" class:list={["locale-link rounded px-1 py-0.5 transition-colors", currentLocale === "en" ? "is-active" : ""]}>EN</a>
       </div>
-      <a href={prefix + "/contact/"} class="quote-link btn-glass btn-glass-primary flex items-center rounded-full px-3 py-1 text-[13px] font-semibold transition-all duration-150">
+      <a href={prefix + "/contact/"} class="quote-link btn-glass btn-glass-primary flex items-center rounded-full px-3 py-1 text-[11px] font-semibold transition-all duration-150">
         {isZh ? "获取报价" : "Get Quote"}
       </a>
     </div>
@@ -231,21 +231,21 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
   </div>
 </nav>
 
-{!isHomePage ? <div class="h-[57px]"></div> : null}
+{!isHomePage ? <div class="h-[42px]"></div> : null}
 
-<div id="mobile-menu" class="pointer-events-none fixed left-0 right-0 top-[69px] z-40 opacity-0 lg:hidden">
-  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 bottom-0 top-[69px]"></div>
+<div id="mobile-menu" class="pointer-events-none fixed left-0 right-0 top-[48px] z-40 opacity-0 lg:hidden">
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 bottom-0 top-[48px]"></div>
   <div class="mobile-panel relative w-full overflow-y-auto shadow-2xl">
     <div class="mobile-menu-list px-5 py-4">
       <div class="mobile-main-list">
         {navItems.map((item, index) => (
           <div class="mobile-reveal" style={`--i: ${index}`}>
             {item.children?.length ? (
-              <button class="mobile-accordion flex w-full items-center justify-between py-2.5 px-3 text-left text-[14px] font-semibold leading-tight tracking-[-0.02em] text-white transition-colors hover:text-white" data-key={item.key}>
+              <button class="mobile-accordion flex w-full items-center justify-between py-2.5 px-3 text-left text-[12px] font-semibold leading-tight tracking-[-0.02em] text-white transition-colors hover:text-white" data-key={item.key}>
                 {item.label}
               </button>
             ) : (
-              <a href={item.href} class="block py-2.5 px-3 text-[14px] font-semibold leading-tight tracking-[-0.02em] text-white transition-colors hover:text-white">{item.label}</a>
+              <a href={item.href} class="block py-2.5 px-3 text-[12px] font-semibold leading-tight tracking-[-0.02em] text-white transition-colors hover:text-white">{item.label}</a>
             )}
           </div>
         ))}
@@ -254,7 +254,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
         <div class="mobile-sub-list hidden" data-submenu={item.key}>
           <div class="mobile-back-btn flex items-center py-2 px-3 mb-1 cursor-pointer" data-back={item.key}>
             <span class="material-symbols-outlined text-[16px] text-white/70 mr-2">arrow_back</span>
-            <span class="text-[13px] text-white/60">{item.label}</span>
+            <span class="text-[11px] text-white/60">{item.label}</span>
           </div>
           {item.children?.map((child) => (
             <a href={child.href} class="block py-1.5 px-3 text-[10px] font-medium text-white/75 transition-colors hover:text-white rounded-full hover:bg-white/10">{child.label}</a>
@@ -262,7 +262,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
         </div>
       ))}
       <div class="mobile-reveal mt-3 border-t border-white/[0.12] pt-3" style={`--i: ${navItems.length}`}>
-        <a href={prefix + "/contact/"} class="quote-link btn-glass btn-glass-primary inline-flex items-center justify-center rounded-full px-4 py-2 text-[13px] font-semibold transition-all">
+        <a href={prefix + "/contact/"} class="quote-link btn-glass btn-glass-primary inline-flex items-center justify-center rounded-full px-4 py-2 text-[11px] font-semibold transition-all">
           {isZh ? "获取报价" : "Get Quote"}
         </a>
       </div>
@@ -508,7 +508,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
   }
 
   #mobile-menu .mobile-panel {
-    max-height: calc(100vh - 57px);
+    max-height: calc(100vh - 36px);
     background: rgba(0, 31, 97, 0.40);
     border: 1px solid rgba(255,255,255,0.15);
     border-radius: 18px;
@@ -656,7 +656,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
     backdrop-filter: blur(12px) saturate(180%);
     -webkit-backdrop-filter: blur(12px) saturate(180%);
     border: 1px solid rgba(255,255,255,0.15);
-    max-width: 1100px;
+    max-width: 1280px;
     width: calc(100% - 2 * calc(100vw / 16));
     margin: 0 auto;
     box-shadow: none;
@@ -822,6 +822,28 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
   }
 
   @media (max-width: 1023px) {
+    #main-nav .nav-glass {
+      width: 100% !important;
+      border-radius: 0;
+    }
+
+    #main-nav .nav-glass::before {
+      border-radius: 0;
+    }
+
+    #main-nav .nav-glass .glass-border--screen,
+    #main-nav .nav-glass .glass-border--overlay,
+    #main-nav .nav-glass > div:first-child {
+      border-radius: 0;
+    }
+
+    #mobile-menu .mobile-panel {
+      width: 100% !important;
+      border-radius: 0;
+      border-left: none;
+      border-right: none;
+    }
+
     #main-nav .nav-shell {
       display: grid;
       grid-template-columns: auto 1fr auto;

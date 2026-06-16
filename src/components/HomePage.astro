@@ -1,8 +1,8 @@
 ---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import type { Locale } from "@/data/site";
-import { getHomeFaqs } from "@/lib/cms";
-import type { HomeFaq } from "@/lib/cms";
+import { getHomeFaqs, getProducts, getSeries } from "@/lib/cms";
+import type { HomeFaq, ProductSeries } from "@/lib/cms";
 
 interface Props {
   locale: Locale;
@@ -10,6 +10,19 @@ interface Props {
 
 const { locale } = Astro.props;
 const isZh = locale === "zh";
+
+const allProducts = await getProducts();
+const featuredProducts = allProducts
+  .filter(p => p.image && p.showOnHomepage)
+  .slice(0, 4)
+  .map(p => ({
+    slug: p.slug,
+    series: isZh ? p.series : (p.series || ''),
+    name: isZh ? p.nameZh : p.nameEn,
+    text: isZh ? (p.summaryZh || '') : (p.summaryEn || ''),
+    image: p.image || '/og-image.jpg',
+    code: p.code,
+  }));
 
 const t = {
   title: isZh ? "苏州涂泰克纺织科技集团 - 为功能而生" : "TTK Tutaike | Born for Functional Fabric",
@@ -49,47 +62,56 @@ const stats = [
 ];
 
 const processes = [
-  { icon: "water_drop", zh: "干法涂层部", en: "Hydrophilic Coating Dept.", slug: "dry-coating", subtitle: isZh ? "亲水涂层工艺" : "Hydrophilic coating process" },
-  { icon: "opacity", zh: "湿法涂层部", en: "Microporous Coating Dept.", slug: "wet-coating", subtitle: isZh ? "微孔涂层工艺" : "Microporous coating process" },
-  { icon: "water", zh: "小湿法涂层部", en: "Small Microporous Coating Dept.", slug: "mini-wet-coating", subtitle: isZh ? "小批量微孔涂层" : "Small-batch microporous coating" },
-  { icon: "layers", zh: "贴膜复合部", en: "Lamination and Bonding Dept.", slug: "lamination", subtitle: isZh ? "贴膜与复合工艺" : "Lamination and bonding process" },
-  { icon: "swap_horiz", zh: "转移涂层部", en: "Transfer Coating Dept.", slug: "transfer-coating", subtitle: isZh ? "转移涂层工艺" : "Transfer coating process" },
-  { icon: "palette", zh: "滚涂印花部", en: "Roller Printing Dept.", slug: "roller-printing", subtitle: isZh ? "滚涂与印花工艺" : "Roller coating and printing" },
-  { icon: "auto_awesome", zh: "精品压光部", en: "Premium Calendering Dept.", slug: "calendering", subtitle: isZh ? "精品压光整理" : "Premium calendering finish" },
-  { icon: "biotech", zh: "检测中心", en: "Test Centre", slug: "test-centre", subtitle: isZh ? "专业检测实验室" : "Professional testing laboratory" },
-  { icon: "local_shipping", zh: "贸易部", en: "Trading Dept.", slug: "trading", subtitle: isZh ? "国际贸易服务" : "International trade service" },
+  { icon: "water_drop", zh: "干法涂层部", en: "Hydrophilic Coating Dept.", slug: "dry-coating", subtitle: isZh ? "亲水涂层工艺" : "Hydrophilic coating process", image: "/brand/processes/dry-coating.png" },
+  { icon: "opacity", zh: "湿法涂层部", en: "Microporous Coating Dept.", slug: "wet-coating", subtitle: isZh ? "微孔涂层工艺" : "Microporous coating process", image: "/brand/processes/wet-coating.png" },
+  { icon: "water", zh: "小湿法涂层部", en: "Small Microporous Coating Dept.", slug: "mini-wet-coating", subtitle: isZh ? "小批量微孔涂层" : "Small-batch microporous coating", image: "/brand/processes/mini-wet-coating.png" },
+  { icon: "layers", zh: "贴膜复合部", en: "Lamination and Bonding Dept.", slug: "lamination", subtitle: isZh ? "贴膜与复合工艺" : "Lamination and bonding process", image: "/brand/processes/lamination.png" },
+  { icon: "swap_horiz", zh: "转移涂层部", en: "Transfer Coating Dept.", slug: "transfer-coating", subtitle: isZh ? "转移涂层工艺" : "Transfer coating process", image: "/brand/processes/transfer-coating.png" },
+  { icon: "palette", zh: "滚涂印花部", en: "Roller Printing Dept.", slug: "roller-printing", subtitle: isZh ? "滚涂与印花工艺" : "Roller coating and printing", image: "/brand/processes/roller-printing.png" },
+  { icon: "auto_awesome", zh: "精品压光部", en: "Premium Calendering Dept.", slug: "calendering", subtitle: isZh ? "精品压光整理" : "Premium calendering finish", image: "/brand/processes/calendering.jpg" },
+  { icon: "biotech", zh: "检测中心", en: "Test Centre", slug: "test-centre", subtitle: isZh ? "专业检测实验室" : "Professional testing laboratory", image: "/brand/processes/test-centre.png" },
+  { icon: "local_shipping", zh: "贸易部", en: "Trading Dept.", slug: "trading", subtitle: isZh ? "国际贸易服务" : "International trade service", image: "/brand/processes/trading.png" },
+  { icon: "precision_manufacturing", zh: "功能新材料智造基地", en: "Functional New Materials Intelligent Manufacturing Base", slug: "new-materials", subtitle: isZh ? "新材料研发与智能制造" : "New materials R&D and smart manufacturing", image: "/brand/processes/new-materials.png" },
 ];
 
-const series = [
+const seriesFallback: ProductSeries[] = [
   {
     code: "WINDSTORM MOUNTAIN TREK",
-    zh: "风暴山行",
-    en: "Windstorm Mountain Trek",
+    nameZh: "风暴山行",
+    nameEn: "Windstorm Mountain Trek",
     textZh: "面向户外冲锋衣、软壳、骑行与徒步场景，强调防水、透湿、防风与弹力舒适。",
     textEn: "For outdoor shells, softshell, cycling and trekking applications with waterproof, breathable, windproof and stretch comfort.",
+    image: "",
   },
   {
     code: "FUNCTION MEMBRANE",
-    zh: "野行防透",
-    en: "Function Membrane",
+    nameZh: "野行防透",
+    nameEn: "Function Membrane",
     textZh: "以功能膜材和复合结构为核心，适合雨衣、户外外套和高指标防护面料。",
     textEn: "Membrane and laminated structures for rainwear, outdoor jackets and high-performance protective fabrics.",
+    image: "",
   },
   {
     code: "ECO-FABRIC",
-    zh: "源起自然",
-    en: "Eco-Fabric",
+    nameZh: "源起自然",
+    nameEn: "Eco-Fabric",
     textZh: "围绕再生纤维、环保整理与可持续供应链，服务品牌绿色产品线。",
     textEn: "Recycled fibers, responsible finishing and sustainable supply chain support for eco product lines.",
+    image: "",
   },
   {
     code: "TECH YARN",
-    zh: "特纱匠造",
-    en: "Tech Yarn",
+    nameZh: "特纱匠造",
+    nameEn: "Tech Yarn",
     textZh: "以特殊纱线、蓄热、羊毛混纺与质感开发为重点，提升穿着体验。",
     textEn: "Special yarn, heat-retention, wool blend and texture development for improved wearing experience.",
+    image: "",
   },
 ];
+
+const series: ProductSeries[] = await getSeries().then((items) =>
+  items.length >= 4 ? items : seriesFallback
+);
 
 const partners = [
   { name: "DUPONT", nameZh: "杜邦", desc: "全球领先化工", descEn: "Global chemical leader", image: "/brand/partners/dupont.png" },
@@ -173,37 +195,6 @@ const whyItems = [
   },
 ];
 
-const featuredProducts = [
-  {
-    slug: "50d-dull-double-warp-weft",
-    series: isZh ? "风暴山行" : "Windstorm",
-    name: isZh ? "50D 消光双经双纬" : "50D Dull Double Warp & Weft",
-    text: isZh ? "适用于骑行、徒步等户外场景的轻量功能面料，可根据目标功能进行防水、压光等后整理。" : "Lightweight outdoor fabric for cycling and trekking, with finishing options for waterproofing and calendering.",
-    image: "https://file.style3d.com/website/Company/30045374-36f2-4384-84fc-b6f2eb4cbd16/resource/fabric/models/20260114133348_3963_TTK2403489BF-08%E6%AD%A3/hdPreview.png",
-  },
-  {
-    slug: "ultra-elastic-softshell",
-    series: isZh ? "风暴山行" : "Windstorm",
-    name: isZh ? "超高弹软壳面料" : "Ultra Elastic Softshell",
-    text: isZh ? "面向软壳服装和户外运动开发，强调弹力、舒适性与防风防泼水表现。" : "Softshell fabric for outdoor sportswear with stretch, comfort, windproof and water-repellent performance.",
-    image: "https://images.unsplash.com/photo-1506629905607-d9c297dffc66?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    slug: "techskin-membrane-fabric",
-    series: isZh ? "野行防透" : "Function Membrane",
-    name: isZh ? "涂睿适功能膜面料" : "TURIS Membrane Fabric",
-    text: isZh ? "适合雨衣、户外外套等产品方向，可结合贴膜复合与湿法涂层形成防水透湿表现。" : "For rainwear and outdoor jackets, combining lamination and wet coating for waterproof breathable performance.",
-    image: "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1200&q=80",
-  },
-  {
-    slug: "heat-storage-tech-yarn",
-    series: isZh ? "特纱匠造" : "Tech Yarn",
-    name: isZh ? "蓄热特纱面料" : "Heat-Storage Tech Yarn",
-    text: isZh ? "围绕秋冬保暖与舒适穿着开发，可结合压光、转移涂层等工艺优化手感与外观。" : "For autumn/winter warmth and comfort, enhanced with calendering and transfer coating.",
-    image: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80",
-  },
-];
-
 const faqs = await getHomeFaqs(locale, [
   [isZh ? "TTK 提供哪些核心服务？" : "What core services does TTK offer?", isZh ? "TTK 涂泰克提供纺织后整理全流程服务，覆盖干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层和精品压光等核心工艺。" : "TTK provides full textile finishing services including dry coating, wet coating, lamination, transfer coating, roller printing and calendering.", "precision_manufacturing"],
   [isZh ? "什么是干法涂层？" : "What is dry coating?", isZh ? "干法涂层是将涂层剂溶解在溶剂中，通过刮刀或辊涂方式均匀涂覆在基布表面，再经烘箱干燥成膜的工艺。适合追求外观、手感和快速开发的综合调整。" : "Dry coating applies coating solution to base fabric via knife or roller, then dries in oven. Best for appearance, handfeel and fast development.", "format_paint"],
@@ -235,71 +226,9 @@ const faqSchema = {
 
 <TailwindLayout locale={locale} title={t.title} description={t.description} currentPage="home" structuredData={faqSchema}>
   <main class="overflow-x-hidden">
-    <!-- 1. Hero 轮播 -->
-    <section id="hero-carousel" class="relative min-h-[480px] overflow-hidden md:min-h-[792px]">
-      <div class="hero-slide active absolute inset-0">
-        <img src="/banner/slide-01.jpg" alt={isZh ? "苏州涂泰克纺织科技集团" : "TTK Tutaike"} class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.88) 0%, rgba(0,31,97,0.55) 40%, rgba(0,31,97,0.15) 65%, transparent 100%);"></div>
-        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
-          <div class="max-w-3xl">
-            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">BORN FOR FUNCTIONAL FABRIC</p>
-            <h1 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{t.heroTitle}</h1>
-            <p class="mb-3 max-w-xl text-lg leading-relaxed text-white/80">{t.heroLead}</p>
-            <p class="mb-10 max-w-xl text-base leading-relaxed text-white/70">{t.heroText}</p>
-            <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/about/company/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "了解涂泰克" : "About TTK"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
-              </a>
-              <a href={`/${locale}/contact/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "获取报价" : "Get a Quote"}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
-        <img src="/banner/slide-02.jpg" alt={isZh ? "七大核心工艺" : "Seven Core Processes"} class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div>
-        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
-          <div class="max-w-3xl">
-            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">MULTI-PROCESS CAPABILITY</p>
-            <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "七大核心工艺" : "Seven Core Processes"}</h2>
-            <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "干法涂层、湿法涂层、贴膜复合、转移涂层、滚涂印花、小湿法涂层、精品压光——一站式后整理服务能力。" : "Dry coating, wet coating, lamination, transfer coating, roller printing, mini wet coating and calendering."}</p>
-            <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/processes/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "了解工艺中心" : "Process Center"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
-              </a>
-              <a href={`/${locale}/processes/compare/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "工艺对比" : "Compare"}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="hero-slide absolute inset-0 opacity-0 transition-opacity duration-700">
-        <img src="/banner/slide-03.jpg" alt={isZh ? "涂睿特膜材" : "TURIGHT Membrane"} class="absolute inset-0 h-full w-full object-cover" />
-        <div class="absolute inset-0" style="background: linear-gradient(90deg, rgba(0,31,97,0.85) 0%, rgba(0,31,97,0.5) 40%, rgba(0,31,97,0.1) 65%, transparent 100%);"></div>
-        <div class="relative mx-auto flex h-full max-w-[1280px] items-center px-6 lg:px-16">
-          <div class="max-w-3xl">
-            <p class="mb-4 text-sm font-semibold tracking-[0.2em] text-[#a2d40a] uppercase">TURIGHT® MEMBRANE</p>
-            <h2 class="text-fluid-hero mb-6 font-semibold leading-[1.1] text-white">{isZh ? "涂睿特®膜材" : "TURIGHT® Membrane"}</h2>
-            <p class="mb-10 max-w-xl text-lg leading-relaxed text-white/80">{isZh ? "城市舒适科技膜材，面向防水透湿、防风、户外防护和耐久复合项目。" : "Urban comfort tech membrane for waterproof breathable, windproof and durable lamination projects."}</p>
-            <div class="flex flex-wrap gap-4">
-              <a href={`/${locale}/membranes/turight/`} class="btn-glass btn-glass-primary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "了解涂睿特®" : "About TURIGHT®"} <span class="material-symbols-outlined text-lg">arrow_forward</span>
-              </a>
-              <a href={`/${locale}/membranes/`} class="btn-glass btn-glass-secondary inline-flex items-center gap-2 rounded-xl px-10 py-5 text-sm font-bold">
-                {isZh ? "所有膜材" : "All Membranes"}
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 gap-3">
-        <button class="hero-dot h-2 w-8 rounded-full bg-[#a2d40a] transition-all" data-index="0" aria-label="Slide 1"></button>
-        <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="1" aria-label="Slide 2"></button>
-        <button class="hero-dot h-2 w-2 rounded-full bg-white/40 transition-all hover:bg-white/60" data-index="2" aria-label="Slide 3"></button>
-      </div>
+    <!-- 1. Hero Banner -->
+    <section class="relative overflow-hidden">
+      <img src="/banner/tolrite-membrane.png" alt={isZh ? "涂睿特膜材系统" : "TURIGHT Membrane System"} class="h-auto w-full object-cover" />
     </section>
 
     <!-- 2. 统计数据条 -->
@@ -572,18 +501,15 @@ const faqSchema = {
               <div class="rf-cards-scroller-content dp-scroll" id="dp-scroll" style="overflow-x: scroll; scroll-snap-type: x mandatory;">
                 <div class="rf-cards-scroller-platter inline-flex" role="list">
                   {processes.map((item, index) => (
-                    <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
+                    <div class="snap-start shrink-0" style="width:calc(480px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <a href={`/${locale}/processes/${item.slug}/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-                          <div class="px-7 pt-7">
-                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
-                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.en}</p>
-                            <p class="text-xs text-[#6e6e73] mt-1">{item.subtitle}</p>
-                          </div>
-                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
-                            <span class="flex h-20 w-20 items-center justify-center rounded-full bg-[#001f61] text-[#a2d40a] transition-colors group-hover:bg-[#a2d40a] group-hover:text-[#001f61]">
-                              <span class="material-symbols-outlined text-4xl">{item.icon}</span>
-                            </span>
+                        <a href={`/${locale}/processes/${item.slug === 'new-materials' ? '' : item.slug + '/'}`} class="card-item group relative flex h-[320px] w-[480px] shrink-0 flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+                          <img class="absolute inset-0 h-full w-full object-cover" src={item.image} alt={item.zh} loading="lazy" />
+                          <div class="absolute inset-0 z-0" style="background: linear-gradient(225deg, rgba(0,0,0,0.8) 0%, transparent 65%);"></div>
+                          <div class="absolute top-0 left-0 z-10 p-7">
+                            <h3 class="text-[28px] font-semibold text-white leading-tight" style="text-shadow:0 0 12px rgba(0,0,0,0.9),0 2px 4px rgba(0,0,0,0.8)">{isZh ? item.zh : item.en}</h3>
+                            <p class="text-sm font-semibold text-[#a2d40a] mt-1" style="text-shadow:0 0 12px rgba(0,0,0,0.9),0 2px 4px rgba(0,0,0,0.8)">{item.en}</p>
+                            <p class="text-sm text-white/80 mt-1" style="text-shadow:0 0 12px rgba(0,0,0,0.9),0 2px 4px rgba(0,0,0,0.8)">{item.subtitle}</p>
                           </div>
                         </a>
                       </div>
@@ -615,15 +541,27 @@ const faqSchema = {
                   {series.map((item, index) => (
                     <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
-                        <a href={`/${locale}/products/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-                          <div class="px-7 pt-7">
-                            <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{isZh ? item.zh : item.en}</h3>
-                            <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.code}</p>
-                            <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.textZh : item.textEn}</p>
-                          </div>
-                          <div class="flex flex-1 items-end justify-center px-7 pb-7 min-h-0">
-                            <span class="text-sm font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? "了解更多" : "Learn more"} →</span>
-                          </div>
+                        <a href={`/${locale}/products/`} class="card-item group relative flex h-[500px] w-[400px] shrink-0 flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+                          {item.image ? (
+                            <>
+                              <img class="absolute inset-0 h-full w-full object-cover" src={item.image} alt={item.nameZh} loading="lazy" />
+                              <div class="absolute inset-0 z-0" style="background: linear-gradient(225deg, rgba(0,0,0,0.4) 0%, transparent 55%);"></div>
+                              <div class="absolute top-0 left-0 z-10 p-7">
+                                <h3 class="text-[28px] font-semibold text-white leading-tight">{isZh ? item.nameZh : item.nameEn}</h3>
+                                <p class="text-sm font-semibold text-[#a2d40a] mt-1">{item.code}</p>
+                                <p class="text-sm text-white/80 mt-1">{isZh ? item.textZh : item.textEn}</p>
+                              </div>
+                            </>
+                          ) : (
+                            <div class="flex h-full flex-col justify-center px-7 py-7">
+                              <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{isZh ? item.nameZh : item.nameEn}</h3>
+                              <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.code}</p>
+                              <p class="text-xs text-[#6e6e73] mt-1">{isZh ? item.textZh : item.textEn}</p>
+                              <div class="flex-1 flex items-end justify-center">
+                                <span class="text-sm font-semibold text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{isZh ? "了解更多" : "Learn more"} →</span>
+                              </div>
+                            </div>
+                          )}
                         </a>
                       </div>
                     </div>
@@ -655,13 +593,15 @@ const faqSchema = {
                     <div class="snap-start shrink-0" style="width:calc(400px + 16px)" role="listitem">
                       <div class="rf-cards-scroller-itemview">
                         <a href={`/${locale}/products/${item.slug}/`} class="card-item group flex h-[500px] w-[400px] shrink-0 flex-col rounded-[18px] bg-white overflow-hidden transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-                          <div class="px-7 pt-7">
+                          <div class="px-7 pt-7 shrink-0">
                             <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{item.name}</h3>
                             <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider mt-0.5">{item.series}</p>
                             <p class="text-xs text-[#6e6e73] mt-1">{item.text}</p>
                           </div>
-                          <div class="flex flex-1 items-center justify-center px-7 pb-7 min-h-0">
-                            <img class="max-w-[200px] max-h-[150px] w-auto h-auto object-contain" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+                          <div class="flex-1 p-7 min-h-0">
+                            <div class="featured-zigzag-wrap h-full w-full overflow-hidden">
+                              <img class="h-full w-full object-cover" src={item.image} alt={item.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+                            </div>
                           </div>
                         </a>
                       </div>
@@ -720,31 +660,6 @@ const faqSchema = {
   </main>
 
   <script>
-    (function () {
-      let current = 0;
-      const slides = document.querySelectorAll(".hero-slide");
-      const dots = document.querySelectorAll(".hero-dot");
-      const total = slides.length;
-      if (!total) return;
-
-      function go(index) {
-        slides[current].classList.remove("active");
-        slides[current].classList.add("opacity-0");
-        dots[current].classList.remove("bg-[#a2d40a]", "w-8");
-        dots[current].classList.add("bg-white/40", "w-2");
-        current = index;
-        slides[current].classList.add("active");
-        slides[current].classList.remove("opacity-0");
-        dots[current].classList.add("bg-[#a2d40a]", "w-8");
-        dots[current].classList.remove("bg-white/40", "w-2");
-      }
-
-      dots.forEach((dot) => {
-        dot.addEventListener("click", () => go(Number(dot.getAttribute("data-index")) || 0));
-      });
-      setInterval(() => go((current + 1) % total), 5000);
-    })();
-
     function animateStat(stat) {
       if (stat.dataset.animated === "true") return;
       stat.dataset.animated = "true";
@@ -823,6 +738,43 @@ const faqSchema = {
   </script>
 
   <style>
+    .featured-zigzag-wrap {
+      clip-path: polygon(
+        /* top: x step 3%, zigzag 12px deep */
+        0px 12px, 3% 0px, 6% 12px, 9% 0px, 12% 12px, 15% 0px, 18% 12px, 21% 0px,
+        24% 12px, 27% 0px, 30% 12px, 33% 0px, 36% 12px, 39% 0px, 42% 12px, 45% 0px,
+        48% 12px, 51% 0px, 54% 12px, 57% 0px, 60% 12px, 63% 0px, 66% 12px, 69% 0px,
+        72% 12px, 75% 0px, 78% 12px, 81% 0px, 84% 12px, 87% 0px, 90% 12px, 93% 0px,
+        96% 12px, 99% 0px, 100% 12px,
+        /* right: y step 3%, x alternates calc(100%-12px) / 100% */
+        calc(100% - 12px) 7%, 100% 10%, calc(100% - 12px) 13%, 100% 16%,
+        calc(100% - 12px) 19%, 100% 22%, calc(100% - 12px) 25%, 100% 28%,
+        calc(100% - 12px) 31%, 100% 34%, calc(100% - 12px) 37%, 100% 40%,
+        calc(100% - 12px) 43%, 100% 46%, calc(100% - 12px) 49%, 100% 52%,
+        calc(100% - 12px) 55%, 100% 58%, calc(100% - 12px) 61%, 100% 64%,
+        calc(100% - 12px) 67%, 100% 70%, calc(100% - 12px) 73%, 100% 76%,
+        calc(100% - 12px) 79%, 100% 82%, calc(100% - 12px) 85%, 100% 88%,
+        calc(100% - 12px) 91%, 100% 94%, calc(100% - 12px) 97%,
+        /* bottom: right to left, x step 3%, y alternates calc(100%-12px) / 100% */
+        97% 100%, 94% calc(100% - 12px), 91% 100%, 88% calc(100% - 12px),
+        85% 100%, 82% calc(100% - 12px), 79% 100%, 76% calc(100% - 12px),
+        73% 100%, 70% calc(100% - 12px), 67% 100%, 64% calc(100% - 12px),
+        61% 100%, 58% calc(100% - 12px), 55% 100%, 52% calc(100% - 12px),
+        49% 100%, 46% calc(100% - 12px), 43% 100%, 40% calc(100% - 12px),
+        37% 100%, 34% calc(100% - 12px), 31% 100%, 28% calc(100% - 12px),
+        25% 100%, 22% calc(100% - 12px), 19% 100%, 16% calc(100% - 12px),
+        13% 100%, 10% calc(100% - 12px), 7% 100%, 4% calc(100% - 12px),
+        1% 100%, 0% calc(100% - 12px),
+        /* left: bottom to top, y step 3%, x alternates 12px / 0px */
+        12px 97%, 0px 94%, 12px 91%, 0px 88%, 12px 85%, 0px 82%,
+        12px 79%, 0px 76%, 12px 73%, 0px 70%, 12px 67%, 0px 64%,
+        12px 61%, 0px 58%, 12px 55%, 0px 52%, 12px 49%, 0px 46%,
+        12px 43%, 0px 40%, 12px 37%, 0px 34%, 12px 31%, 0px 28%,
+        12px 25%, 0px 22%, 12px 19%, 0px 16%, 12px 13%, 0px 10%,
+        12px 7%, 0px 4%, 12px 1%
+      );
+    }
+
     .material-symbols-outlined {
       display: inline-flex;
       width: 1em;
