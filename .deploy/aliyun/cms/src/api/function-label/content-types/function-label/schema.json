@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "function_labels",
+  "info": {
+    "singularName": "function-label",
+    "pluralName": "function-labels",
+    "displayName": "功能标签",
+    "description": "产品功能标签（防水、防风、透气等），中英文名称+图标"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "nameZh": { "type": "string", "required": true },
+    "nameEn": { "type": "string" },
+    "icon": { "type": "string", "required": true },
+    "sortOrder": { "type": "integer", "default": 0 },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

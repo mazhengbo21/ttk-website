@@ -1,0 +1,29 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_qas",
+  "info": {
+    "singularName": "product-qa",
+    "pluralName": "product-qas",
+    "displayName": "产品选型问答",
+    "description": "产品详情页底部的引导式选型问答，问题→选项→推荐产品"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "questionZh": {
+      "type": "string",
+      "required": true
+    },
+    "questionEn": {
+      "type": "string"
+    },
+    "options": {
+      "type": "component",
+      "repeatable": true,
+      "component": "qa.qa-option"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

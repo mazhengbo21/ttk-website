@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_qa_qa_options",
+  "info": {
+    "displayName": "问答选项",
+    "description": "产品选型问答的单个选项，可关联推荐产品"
+  },
+  "attributes": {
+    "labelZh": {
+      "type": "string",
+      "required": true
+    },
+    "labelEn": {
+      "type": "string"
+    },
+    "recommendedProducts": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::product.product"
+    }
+  }
+}

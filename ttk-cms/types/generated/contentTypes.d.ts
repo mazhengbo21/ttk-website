@@ -786,6 +786,43 @@ export interface ApiProductFaqProductFaq extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiProductSeriesProductSeries
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'product_series';
+  info: {
+    description: '\u9996\u9875\u300C\u6838\u5FC3\u4E1A\u52A1\u4E0E\u4EA7\u54C1\u7CFB\u5217\u300D\u5361\u7247\uFF0C\u4E2D\u82F1\u53CC\u8BED\uFF0C\u652F\u6301\u56FE\u7247\u4E0A\u4F20\u3002';
+    displayName: '\u4EA7\u54C1\u7CFB\u5217';
+    pluralName: 'product-series-list';
+    singularName: 'product-series';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    code: Schema.Attribute.String & Schema.Attribute.Required;
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    image: Schema.Attribute.Media<'images'>;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-series.product-series'
+    > &
+      Schema.Attribute.Private;
+    nameEn: Schema.Attribute.String;
+    nameZh: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
+    textEn: Schema.Attribute.Text;
+    textZh: Schema.Attribute.Text;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   collectionName: 'products';
   info: {
@@ -1451,6 +1488,7 @@ declare module '@strapi/strapi' {
       'api::process-faq.process-faq': ApiProcessFaqProcessFaq;
       'api::process.process': ApiProcessProcess;
       'api::product-faq.product-faq': ApiProductFaqProductFaq;
+      'api::product-series.product-series': ApiProductSeriesProductSeries;
       'api::product.product': ApiProductProduct;
       'api::quick-product.quick-product': ApiQuickProductQuickProduct;
       'api::resource-category.resource-category': ApiResourceCategoryResourceCategory;

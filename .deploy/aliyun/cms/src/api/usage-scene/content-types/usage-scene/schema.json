@@ -1,0 +1,22 @@
+{
+  "kind": "collectionType",
+  "collectionName": "usage_scenes",
+  "info": {
+    "singularName": "usage-scene",
+    "pluralName": "usage-scenes",
+    "displayName": "适用场景",
+    "description": "产品适用场景（户外、骑行、通勤等），中英文名称+图标"
+  },
+  "options": { "draftAndPublish": true },
+  "attributes": {
+    "nameZh": { "type": "string", "required": true },
+    "nameEn": { "type": "string" },
+    "icon": { "type": "string", "required": true },
+    "sortOrder": { "type": "integer", "default": 0 },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    }
+  }
+}

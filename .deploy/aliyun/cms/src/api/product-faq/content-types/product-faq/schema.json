@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "product_faqs",
+  "info": {
+    "singularName": "product-faq",
+    "pluralName": "product-faqs",
+    "displayName": "产品详情 FAQ",
+    "description": "管理产品详情页 FAQ 内容，用于页面展示、FAQPage 结构化数据和 AI 引用摘要。"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "productSlug": {
+      "type": "string",
+      "required": true
+    },
+    "faqLocale": {
+      "type": "enumeration",
+      "required": true,
+      "enum": ["zh", "en"],
+      "default": "zh"
+    },
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "answer": {
+      "type": "text",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

@@ -1,0 +1,37 @@
+{
+  "collectionName": "components_product_usage_icons",
+  "info": {
+    "displayName": "场景图标",
+    "description": "产品详情页使用场景图标，可选择户外、骑行、跑步、软壳等"
+  },
+  "attributes": {
+    "labelZh": {
+      "type": "string",
+      "required": true
+    },
+    "labelEn": {
+      "type": "string"
+    },
+    "icon": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "户外",
+        "骑行",
+        "跑步",
+        "徒步",
+        "软壳",
+        "雨衣",
+        "环保服装",
+        "通勤",
+        "保暖服装",
+        "休闲"
+      ],
+      "default": "户外"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0
+    }
+  }
+}

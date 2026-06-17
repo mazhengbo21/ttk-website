@@ -1,0 +1,62 @@
+{
+  "kind": "collectionType",
+  "collectionName": "homepage_banners",
+  "info": {
+    "singularName": "homepage-banner",
+    "pluralName": "homepage-banners",
+    "displayName": "首页 Banner 轮播",
+    "description": "管理官网首页顶部轮播图：图片、标题、说明和按钮链接。中英文内容在同一条里维护。"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "homeLocale": {
+      "type": "enumeration",
+      "required": true,
+      "enum": ["zh", "en"],
+      "default": "zh"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "eyebrow": {
+      "type": "string"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
+    "imageUrl": {
+      "type": "string"
+    },
+    "primaryLabel": {
+      "type": "string"
+    },
+    "primaryHref": {
+      "type": "string"
+    },
+    "secondaryLabel": {
+      "type": "string"
+    },
+    "secondaryHref": {
+      "type": "string"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

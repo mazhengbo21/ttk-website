@@ -1,0 +1,41 @@
+{
+  "kind": "collectionType",
+  "collectionName": "process_faqs",
+  "info": {
+    "singularName": "process-faq",
+    "pluralName": "process-faqs",
+    "displayName": "工艺详情 FAQ",
+    "description": "管理工艺详情页 FAQ 内容，用于页面展示、FAQPage 结构化数据和 AI 引用摘要。"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "processSlug": {
+      "type": "string",
+      "required": true
+    },
+    "faqLocale": {
+      "type": "enumeration",
+      "required": true,
+      "enum": ["zh", "en"],
+      "default": "zh"
+    },
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "answer": {
+      "type": "text",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    }
+  }
+}

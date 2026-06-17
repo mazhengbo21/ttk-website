@@ -1,0 +1,98 @@
+{
+  "kind": "collectionType",
+  "collectionName": "products",
+  "info": {
+    "singularName": "product",
+    "pluralName": "products",
+    "displayName": "产品管理",
+    "description": "完整产品资料库，支持中英文双语。"
+  },
+  "pluginOptions": {
+    "content-manager": {
+      "visible": true
+    },
+    "content-type-builder": {
+      "visible": true
+    }
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": {
+      "type": "uid",
+      "targetField": "nameZh",
+      "required": true
+    },
+    "series": {
+      "type": "string",
+      "required": true
+    },
+    "nameZh": {
+      "type": "string",
+      "required": true
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "code": {
+      "type": "string"
+    },
+    "composition": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "yarn": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string"
+    },
+    "functions": {
+      "type": "json"
+    },
+    "usages": {
+      "type": "json"
+    },
+    "processes": {
+      "type": "json"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "functionLabels": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::function-label.function-label"
+    },
+    "usageScenes": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::usage-scene.usage-scene"
+    },
+    "processRelations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::process.process"
+    },
+    "summaryZh": {
+      "type": "text"
+    },
+    "summaryEn": {
+      "type": "text"
+    },
+    "showOnHomepage": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}

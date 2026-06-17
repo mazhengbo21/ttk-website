@@ -1,0 +1,31 @@
+{
+  "kind": "collectionType",
+  "collectionName": "articles",
+  "info": {
+    "singularName": "article",
+    "pluralName": "articles",
+    "displayName": "文章/新闻",
+    "description": "发布公司新闻、行业资讯、产品知识和产品手册"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "slug": { "type": "uid", "targetField": "titleZh", "required": true },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::resource-category.resource-category"
+    },
+    "date": { "type": "date" },
+    "titleZh": { "type": "string", "required": true },
+    "titleEn": { "type": "string" },
+    "summaryZh": { "type": "text" },
+    "summaryEn": { "type": "text" },
+    "heroImage": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "bodyZh": { "type": "text" },
+    "bodyEn": { "type": "text" },
+    "tagsZh": { "type": "text" },
+    "tagsEn": { "type": "text" }
+  }
+}

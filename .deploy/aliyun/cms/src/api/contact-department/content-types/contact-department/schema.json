@@ -1,0 +1,54 @@
+{
+  "kind": "collectionType",
+  "collectionName": "contact_departments",
+  "info": {
+    "singularName": "contact-department",
+    "pluralName": "contact-departments",
+    "displayName": "部门联系方式",
+    "description": "管理联系我们页面中的部门、联系人、手机、电话、传真和邮箱"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "departmentZh": {
+      "type": "string",
+      "required": true
+    },
+    "departmentEn": {
+      "type": "string"
+    },
+    "personZh": {
+      "type": "string"
+    },
+    "personEn": {
+      "type": "string"
+    },
+    "mobile": {
+      "type": "string"
+    },
+    "phone": {
+      "type": "string"
+    },
+    "fax": {
+      "type": "string"
+    },
+    "email": {
+      "type": "email"
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "noteZh": {
+      "type": "text"
+    },
+    "noteEn": {
+      "type": "text"
+    }
+  }
+}

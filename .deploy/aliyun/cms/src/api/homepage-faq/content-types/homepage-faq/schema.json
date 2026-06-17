@@ -1,0 +1,40 @@
+{
+  "kind": "collectionType",
+  "collectionName": "homepage_faqs",
+  "info": {
+    "singularName": "homepage-faq",
+    "pluralName": "homepage-faqs",
+    "displayName": "首页常见问题",
+    "description": "管理官网首页 FAQ 区域和 FAQPage 结构化数据。中英文分别创建，便于排序和发布。"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "homeLocale": {
+      "type": "enumeration",
+      "required": true,
+      "enum": ["zh", "en"],
+      "default": "zh"
+    },
+    "question": {
+      "type": "string",
+      "required": true
+    },
+    "answer": {
+      "type": "text",
+      "required": true
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 100
+    },
+    "isActive": {
+      "type": "boolean",
+      "default": true
+    },
+    "icon": {
+      "type": "string"
+    }
+  }
+}

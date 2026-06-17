@@ -1,0 +1,111 @@
+﻿{
+  "kind": "collectionType",
+  "collectionName": "quick_products",
+  "info": {
+    "singularName": "quick-product",
+    "pluralName": "quick-products",
+    "displayName": "产品（中英双语）",
+    "description": "日常产品发布入口：一个产品同时维护中文站和英文站内容，像电商上架一样填写产品名称、编号、系列、图片、卖点、用途和规格。"
+  },
+  "pluginOptions": {
+    "content-manager": {
+      "visible": false
+    }
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "nameEn": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "name",
+      "required": true
+    },
+    "code": {
+      "type": "string",
+      "required": true
+    },
+    "series": {
+      "type": "enumeration",
+      "required": true,
+      "enum": [
+        "A_风暴山行",
+        "B_野行防透",
+        "C_源起自然",
+        "D_特纱匠造"
+      ],
+      "default": "A_风暴山行"
+    },
+    "composition": {
+      "type": "string"
+    },
+    "weight": {
+      "type": "string"
+    },
+    "functions": {
+      "type": "text"
+    },
+    "functionsEn": {
+      "type": "text"
+    },
+    "functionIcons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.function-icon"
+    },
+    "usages": {
+      "type": "text"
+    },
+    "usagesEn": {
+      "type": "text"
+    },
+    "usageIcons": {
+      "type": "component",
+      "repeatable": true,
+      "component": "product.usage-icon"
+    },
+    "processes": {
+      "type": "text"
+    },
+    "processesEn": {
+      "type": "text"
+    },
+    "yarn": {
+      "type": "string"
+    },
+    "width": {
+      "type": "string"
+    },
+    "density": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "text"
+    },
+    "summaryEn": {
+      "type": "text"
+    },
+    "image": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "style3dUrl": {
+      "type": "string",
+      "description": "Style3D 3D 面料预览链接（从 Style3D 平台复制分享链接或 iframe 地址）"
+    },
+    "style3dFabricId": {
+      "type": "string",
+      "description": "Style3D 面料 ID（可选，用于 API 自动获取 3D 预览地址）"
+    }
+  }
+}

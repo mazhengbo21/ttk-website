@@ -1,0 +1,35 @@
+{
+  "kind": "collectionType",
+  "collectionName": "inquiries",
+  "info": {
+    "singularName": "inquiry",
+    "pluralName": "inquiries",
+    "displayName": "客户询盘",
+    "description": "管理官网联系表单提交的客户需求，包括姓名、邮箱、电话和需求描述。"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "email": {
+      "type": "email",
+      "required": true
+    },
+    "phone": {
+      "type": "string"
+    },
+    "inquiry": {
+      "type": "text",
+      "required": true
+    },
+    "locale": {
+      "type": "enumeration",
+      "enum": ["zh", "en"],
+      "default": "zh"
+    }
+  }
+}
