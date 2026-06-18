@@ -1,0 +1,79 @@
+---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getProducts, getSeries } from "@/lib/cms";
+
+const seriesSlug = Astro.params.series || "";
+const allProducts = await getProducts();
+const allSeries = await getSeries();
+
+const series = allSeries.find(s => s.code === seriesSlug);
+const name = series?.nameZh || seriesSlug;
+const products = allProducts.filter(p => p.series === series?.nameZh || p.series === series?.code);
+const isZh = true;
+
+if (!series && products.length === 0) {
+  return Astro.redirect("/zh/products/");
+}
+
+const title = series?.nameZh || name;
+const desc = series?.textZh || `TTK 涂泰克 ${title} 系列功能性面料。`;
+const image = series?.image || "/og-image.jpg";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  "name": `${title} - TTK 涂泰克`,
+  "description": desc,
+  "url": `https://www.szttk.com.cn/zh/products/series/${seriesSlug}/`,
+};
+---
+
+<TailwindLayout locale="zh" title={`${title} - TTK 涂泰克`} description={desc} currentPage="products" structuredData={[schema]}>
+  <!-- Hero -->
+  <section class="relative flex items-end overflow-hidden -mt-[56px] pt-[56px] h-[500px] text-white">
+    <img class="absolute inset-0 h-full w-full object-cover" src={image} alt={title} />
+    <div class="absolute inset-0 bg-[#001f61]/60"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-16 pb-4 mb-[50px]">
+      <p class="ttk-eyebrow mb-2">PRODUCT SERIES</p>
+      <h1 class="text-fluid-h1 mb-4 font-black">{title}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">{desc}</p>
+    </div>
+  </section>
+
+  <!-- Products -->
+  <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="text-sm text-[#6e6e73] mb-2">{products.length} 个产品</p>
+      
+      <div id="product-grid" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {products.map((product, idx) => (
+          <a
+            href={`/zh/products/${product.slug}/`}
+            class={`product-card reveal group flex h-[500px] flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1 reveal-delay-${Math.floor(idx / 3) + 1}`}
+          >
+            <div class="shrink-0 px-7 pt-7">
+              <div class="mb-2 flex items-center justify-between">
+                <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider">{product.series}</p>
+                <span class="font-mono text-[11px] text-[#6e6e73]">{product.code}</span>
+              </div>
+              <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{product.name}</h3>
+              <p class="text-xs text-[#6e6e73] mt-1">{product.summary}</p>
+            </div>
+            <div class="flex-1 p-7 min-h-0">
+              <div class="zigzag-wrap h-full w-full overflow-hidden">
+                <img class="h-full w-full object-cover" src={product.image} alt={product.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+
+      {products.length === 0 && (
+        <div class="text-center py-20 text-[#6e6e73]">
+          <p class="text-lg">该系列暂无产品</p>
+          <a href="/zh/products/" class="mt-4 inline-block text-[#001f61] font-semibold hover:text-[#a2d40a]">← 返回产品中心</a>
+        </div>
+      )}
+    </div>
+  </section>
+</TailwindLayout>

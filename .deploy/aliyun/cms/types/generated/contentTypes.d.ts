@@ -670,6 +670,42 @@ export interface ApiInquiryInquiry extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiMilestoneMilestone extends Struct.CollectionTypeSchema {
+  collectionName: 'milestones';
+  info: {
+    description: '\u9996\u9875\u53D1\u5C55\u5386\u7A0B\u65F6\u95F4\u7EBF\uFF0C\u652F\u6301\u4E2D\u82F1\u6587\u3001\u5E74\u4EFD\u3001\u56FE\u6807\u548C\u56FE\u7247';
+    displayName: '\u53D1\u5C55\u5386\u7A0B';
+    pluralName: 'milestones';
+    singularName: 'milestone';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    descriptionEn: Schema.Attribute.Text;
+    descriptionZh: Schema.Attribute.Text;
+    icon: Schema.Attribute.String;
+    image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::milestone.milestone'
+    > &
+      Schema.Attribute.Private;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    titleEn: Schema.Attribute.String;
+    titleZh: Schema.Attribute.String & Schema.Attribute.Required;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    year: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface ApiNavigationNavigation extends Struct.CollectionTypeSchema {
   collectionName: 'navigations';
   info: {
@@ -939,6 +975,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     >;
     publishedAt: Schema.Attribute.DateTime;
     series: Schema.Attribute.String & Schema.Attribute.Required;
+    seriesRelation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-series.product-series'
+    >;
     showOnHomepage: Schema.Attribute.Boolean &
       Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'nameZh'> & Schema.Attribute.Required;
@@ -1606,6 +1646,7 @@ declare module '@strapi/strapi' {
       'api::homepage-banner.homepage-banner': ApiHomepageBannerHomepageBanner;
       'api::homepage-faq.homepage-faq': ApiHomepageFaqHomepageFaq;
       'api::inquiry.inquiry': ApiInquiryInquiry;
+      'api::milestone.milestone': ApiMilestoneMilestone;
       'api::navigation.navigation': ApiNavigationNavigation;
       'api::process-faq.process-faq': ApiProcessFaqProcessFaq;
       'api::process.process': ApiProcessProcess;

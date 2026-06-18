@@ -676,6 +676,11 @@ export async function getHomeBanners(locale: "zh" | "en", fallback: HomeBanner[]
   return cmsBanners.length ? cmsBanners : fallback;
 }
 
+export async function getMilestones(): Promise<any[]> {
+  const raw = await fetchCollection("/api/milestones?populate[image]=true&pagination[pageSize]=20&sort=sortOrder:asc", "milestones");
+  return raw.map(normalizeEntry).filter((item: any) => Boolean(item.year));
+}
+
 export async function getHomeFaqs(locale: "zh" | "en", fallback: HomeFaq[]) {
   const raw = await fetchCollection(
     `${endpoints.homeFaqs}&filters[homeLocale][$eq]=${locale}`,
@@ -733,7 +738,7 @@ function mapSeries(entry: Record<string, unknown>): ProductSeries | null {
   const name = asString(entry.name);
   if (!name) return null;
   return {
-    code: asString(entry.nameEn, name),
+    code: asString(entry.slug, asString(entry.nameEn, name)?.replace(/[^a-zA-Z0-9\s-]/g,'').replace(/\s+/g,'-').toLowerCase()),
     nameZh: name,
     nameEn: asString(entry.nameEn, name),
     textZh: asString(entry.description, ""),

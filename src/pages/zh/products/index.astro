@@ -1,11 +1,12 @@
 ---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
-import { getZhProducts, productSeries } from "@/lib/zh-page-data";
+import { getZhProducts } from "@/lib/zh-page-data";
 
 const allProducts = await getZhProducts();
+const productSeries = [...new Set(allProducts.map(p => p.series))].filter(Boolean).map(name => ({ name, slug: name }));
 
 // Pagination
-const pageSize = 20;
+const pageSize = 21;
 const currentPage = parseInt(Astro.url.searchParams.get("page") || "1") || 1;
 const totalPages = Math.ceil(allProducts.length / pageSize);
 const products = allProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
@@ -16,32 +17,32 @@ const allUsages = [...new Set(allProducts.flatMap(p => p.usageIcons.map(u => u.l
 ---
 
 <TailwindLayout locale="zh" title="产品中心 - TTK 涂泰克" description="TTK 涂泰克产品中心：风暴山行、野行防透、源起自然、特纱匠造等功能性面料系列。" currentPage="products">
-  <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
-    <img class="absolute inset-0 h-full w-full object-cover opacity-35" src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80" alt="产品中心" />
-    <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
-      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PRODUCT CENTER</p>
+  <section class="ttk-industrial-hero relative flex items-end overflow-hidden -mt-[56px] pt-[56px] h-[500px] text-white">
+    <img class="absolute inset-0 h-full w-full object-cover" src="/banner/products-hero.png" alt="产品中心" />
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-16 pb-4 mb-[50px]">
+      <p class="ttk-eyebrow mb-2">PRODUCT CENTER</p>
       <h1 class="text-fluid-h1 mb-4 font-black">产品中心</h1>
       <p class="max-w-2xl text-lg leading-relaxed text-gray-300">按应用场景、面料功能和后整理工艺组织产品系列，帮助品牌、采购与开发团队快速锁定方向。</p>
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-20">
+  <section class="bg-[#f5f5f7] py-16 md:py-20">
     <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
 
       <!-- Filter bar -->
-      <div id="filter-bar" class="mb-10 rounded-lg border border-[#e2e8f0] bg-[#f5f7fb] p-6">
+      <div id="filter-bar" class="mb-10 rounded-[18px] bg-white p-6 shadow-sm transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)]">
         <div class="mb-4 flex flex-wrap items-center gap-3">
           <span class="text-sm font-bold text-[#001f61]">筛选：</span>
-          <button data-filter="all" class="filter-btn active rounded-full border border-[#001f61] bg-[#001f61] px-4 py-1.5 text-xs font-semibold text-white transition-all hover:bg-[#001a4d]">全部</button>
+          <button data-filter="all" class="filter-btn active btn-glass btn-glass-primary rounded-full px-4 py-1.5 text-xs font-semibold text-[#001f61] transition-all duration-300">全部</button>
           {productSeries.map((s) => (
-            <button data-filter={`series:${s.name}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-4 py-1.5 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#001f61] hover:text-[#001f61]">{s.name}</button>
+            <button data-filter={`series:${s.name}`} class="filter-btn btn-glass rounded-full px-4 py-1.5 text-xs font-semibold text-[#5a6874] transition-all duration-300 hover:bg-[#a2d40a]/10 hover:text-[#001f61] hover:shadow-md">{s.name}</button>
           ))}
         </div>
         {allFunctions.length > 0 && (
           <div class="mb-3 flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-[#5a6874]">功能：</span>
             {allFunctions.map((fn) => (
-              <button data-filter={`func:${fn}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#a2d40a] hover:text-[#001f61]">{fn}</button>
+              <button data-filter={`func:${fn}`} class="filter-btn btn-glass rounded-full px-3 py-1 text-xs font-semibold text-[#5a6874] backdrop-blur transition-all duration-300 hover:bg-[#a2d40a]/10 hover:text-[#001f61] hover:shadow-md">{fn}</button>
             ))}
           </div>
         )}
@@ -49,7 +50,7 @@ const allUsages = [...new Set(allProducts.flatMap(p => p.usageIcons.map(u => u.l
           <div class="flex flex-wrap items-center gap-2">
             <span class="text-xs font-bold text-[#5a6874]">场景：</span>
             {allUsages.map((u) => (
-              <button data-filter={`usage:${u}`} class="filter-btn rounded-full border border-[#e2e8f0] bg-white px-3 py-1 text-xs font-semibold text-[#5a6874] transition-all hover:border-[#a2d40a] hover:text-[#001f61]">{u}</button>
+              <button data-filter={`usage:${u}`} class="filter-btn btn-glass rounded-full px-3 py-1 text-xs font-semibold text-[#5a6874] backdrop-blur transition-all duration-300 hover:bg-[#a2d40a]/10 hover:text-[#001f61] hover:shadow-md">{u}</button>
             ))}
           </div>
         )}
@@ -61,31 +62,23 @@ const allUsages = [...new Set(allProducts.flatMap(p => p.usageIcons.map(u => u.l
 
       <!-- Product grid -->
       <div id="product-grid" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-        {products.map((product) => (
+        {products.map((product, idx) => (
           <a
             href={`/zh/products/${product.slug}/`}
-            class="product-card group flex h-[480px] flex-col overflow-hidden rounded-[18px] border border-[#e2e8f0] bg-white transition-all hover:shadow-lg hover:shadow-[#001f61]/5"
+            class={`product-card reveal group flex h-[500px] flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1 reveal-delay-${Math.floor(idx / 3) + 1}`}
             data-series={product.series}
             data-functions={product.functionIcons.map(f => f.label).join(',')}
             data-usages={product.usageIcons.map(u => u.label).join(',')}
           >
             <div class="shrink-0 px-7 pt-7">
-              <div class="mb-3 flex items-center justify-between gap-4">
-                <span class="rounded bg-[#f5f7fb] px-2 py-0.5 text-xs font-semibold text-[#001f61]">{product.series}</span>
-                <span class="font-mono text-xs text-[#5a6874]">{product.code}</span>
+              <div class="mb-2 flex items-center justify-between">
+                <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider">{product.series}</p>
+                <span class="font-mono text-[11px] text-[#6e6e73]">{product.code}</span>
               </div>
-              <h3 class="text-lg font-semibold text-[#1e2a3a]">{product.name}</h3>
-              <p class="mt-2 text-sm leading-relaxed text-[#5a6874]">{product.summary}</p>
-              <div class="mb-4 mt-3 flex flex-wrap gap-1.5">
-                {product.functionIcons.slice(0, 3).map((f) => (
-                  <span class="rounded-full bg-[#f5f7fb] px-2.5 py-0.5 text-[11px] font-semibold text-[#001f61]">{f.label}</span>
-                ))}
-                {product.usageIcons.slice(0, 2).map((u) => (
-                  <span class="rounded-full bg-[#e8f5e9] px-2.5 py-0.5 text-[11px] font-semibold text-[#2e7d32]">{u.label}</span>
-                ))}
-              </div>
+              <h3 class="text-lg font-semibold text-[#001f61] leading-tight transition-colors group-hover:text-[#a2d40a]">{product.name}</h3>
+              <p class="text-xs text-[#6e6e73] mt-1">{product.summary}</p>
             </div>
-            <div class="flex-1 px-7 pb-7 min-h-0">
+            <div class="flex-1 p-7 min-h-0">
               <div class="zigzag-wrap h-full w-full overflow-hidden">
                 <img class="h-full w-full object-cover" src={product.image} alt={product.name} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
               </div>
@@ -97,7 +90,7 @@ const allUsages = [...new Set(allProducts.flatMap(p => p.usageIcons.map(u => u.l
       {totalPages > 1 && (
         <div class="mt-12 flex items-center justify-center gap-2">
           {currentPage > 1 && (
-            <a href={`/zh/products/?page=${currentPage - 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+            <a href={`/zh/products/?page=${currentPage - 1}`} class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
               ← 上一页
             </a>
           )}
@@ -114,7 +107,7 @@ const allUsages = [...new Set(allProducts.flatMap(p => p.usageIcons.map(u => u.l
             </a>
           ))}
           {currentPage < totalPages && (
-            <a href={`/zh/products/?page=${currentPage + 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+            <a href={`/zh/products/?page=${currentPage + 1}`} class="rounded-lg bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
               下一页 →
             </a>
           )}

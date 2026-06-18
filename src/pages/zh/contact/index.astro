@@ -41,18 +41,20 @@ const contactSchema = {
 ---
 
 <TailwindLayout locale="zh" title="联系我们 - 苏州涂泰克纺织科技集团" description="联系苏州涂泰克纺织科技集团有限公司，获取功能性面料、涂层、复合、压光等业务咨询。" currentPage="contact" structuredData={contactSchema}>
-  <section class="ttk-industrial-hero bg-[#001f61] py-20 text-white md:py-28">
-    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
-      <p class="ttk-eyebrow mb-2 text-[#a2d40a]">CONTACT TTK</p>
-      <h1 class="mb-4 text-4xl font-black md:text-6xl">联系我们</h1>
-      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">提交你的面料需求、应用场景与目标功能，我们会协助评估产品方向、工艺路线和报价。</p>
+  <section class="relative flex items-end overflow-hidden -mt-[56px] pt-[56px] h-[500px] text-white">
+    <img src="/brand/contact-hero.png" alt="" class="absolute inset-0 h-full w-full object-cover" loading="eager" />
+    <div class="absolute inset-0 bg-[#001f61]/60"></div>
+    <div class="relative w-full max-w-[1440px] mx-auto px-4 md:px-6 lg:px-16 pb-4 mb-[50px]">
+      <p class="ttk-eyebrow mb-2 !text-[#a2d40a]">CONTACT TTK</p>
+      <h1 class="text-fluid-h1 mb-4 font-black">联系我们</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-white/70">提交你的面料需求、应用场景与目标功能，我们会协助评估产品方向、工艺路线和报价。</p>
     </div>
   </section>
 
-  <section class="bg-white py-16 md:py-20">
+  <section class="bg-[#f5f5f7] py-16 md:py-20">
     <div class="mx-auto grid max-w-[1440px] gap-10 px-4 md:px-6 lg:grid-cols-[0.9fr_1.1fr] lg:px-16">
       <div class="space-y-6">
-        <div class="ttk-card bg-[#f5f7fb] p-6">
+        <div class="glass-card rounded-[18px] p-6">
           <p class="ttk-eyebrow mb-2">COMPANY</p>
           <h2 class="mb-4 text-2xl font-black">公司信息</h2>
           <div class="space-y-3 text-sm text-gray-600">
@@ -64,33 +66,40 @@ const contactSchema = {
           </div>
         </div>
         <div class="grid grid-cols-2 gap-4">
-          {["总部办公室", "研发检测中心", "生产工厂", "业务服务中心"].map((item) => (
-            <div class="ttk-tech-card p-5">
+          {[
+            { name: "总部办公室", addr: "江苏吴江盛泽南三环1599号" },
+            { name: "研发检测中心", addr: "江苏吴江盛泽南三环1599号" },
+            { name: "生产工厂", addr: "江苏吴江盛泽南三环1599号" },
+            { name: "业务服务中心", addr: "江苏吴江盛泽南三环1599号" },
+            { name: "复合新厂", addr: "江苏吴江盛泽誉球大厦C幢4楼" },
+            { name: "精品压光厂", addr: "江苏吴江盛泽吴中路533号" },
+          ].map((item) => (
+            <div class="glass-card rounded-[18px] p-5">
               <span class="material-symbols-outlined mb-3 text-3xl text-[#001f61]">location_on</span>
-              <h3 class="font-bold">{item}</h3>
-              <p class="mt-2 text-xs leading-relaxed text-[#4a5568]">江苏吴江盛泽南三环1599号</p>
+              <h3 class="font-bold">{item.name}</h3>
+              <p class="mt-2 text-xs leading-relaxed text-[#4a5568]">{item.addr}</p>
             </div>
           ))}
         </div>
       </div>
 
-      <form id="contact-form" class="ttk-card bg-[#f5f7fb] p-6 md:p-8">
+      <form id="contact-form" class="glass-card rounded-[18px] p-6 md:p-8">
         <p class="ttk-eyebrow mb-2">INQUIRY</p>
         <h2 class="mb-6 text-2xl font-black">提交需求</h2>
         <div class="grid gap-4 md:grid-cols-2">
-          <label class="block text-sm font-semibold">姓名<input name="name" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入姓名" /></label>
-          <label class="block text-sm font-semibold">电话<input name="phone" required class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入电话" /></label>
-          <label class="block text-sm font-semibold md:col-span-2">邮箱<input name="email" type="email" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入邮箱" /></label>
-          <label class="block text-sm font-semibold md:col-span-2">需求类型<select name="type" class="mt-2 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]"><option>产品咨询</option><option>工艺打样</option><option>报价需求</option><option>其他合作</option></select></label>
-          <label class="block text-sm font-semibold md:col-span-2">需求说明<textarea name="message" required class="mt-2 min-h-36 w-full rounded border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请描述基布、应用场景、目标功能、数量或交期"></textarea></label>
+          <label class="block text-sm font-semibold">姓名<input name="name" required class="mt-2 w-full rounded-lg border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入姓名" /></label>
+          <label class="block text-sm font-semibold">电话<input name="phone" required class="mt-2 w-full rounded-lg border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入电话" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">邮箱<input name="email" type="email" class="mt-2 w-full rounded-lg border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请输入邮箱" /></label>
+          <label class="block text-sm font-semibold md:col-span-2">需求类型<select name="type" class="mt-2 w-full rounded-lg border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]"><option>产品咨询</option><option>工艺打样</option><option>报价需求</option><option>其他合作</option></select></label>
+          <label class="block text-sm font-semibold md:col-span-2">需求说明<textarea name="message" required class="mt-2 min-h-36 w-full rounded-lg border border-[#e2e8f0] bg-white px-4 py-3 outline-none focus:border-[#001f61]" placeholder="请描述基布、应用场景、目标功能、数量或交期"></textarea></label>
         </div>
-        <button type="submit" class="mt-6 rounded-full bg-[#001f61] px-6 py-3 text-sm font-semibold text-white transition-all duration-150 hover:bg-[#00164d]">提交需求</button>
+        <button type="submit" class="mt-6 rounded-full bg-[#a2d40a] px-6 py-3 text-sm font-bold text-[#0a1628] transition-all duration-150 hover:bg-[#b8e624] hover:shadow-[0_0_20px_rgba(162,212,10,0.3)]">提交需求</button>
         <p id="contact-form-status" class="mt-3 text-sm text-[#4a5568]">提交后会打开邮件客户端，请确认发送给 ttk@szttk.com.cn。</p>
       </form>
     </div>
   </section>
 
-  <section class="bg-[#f5f7fb] py-16 md:py-20">
+  <section class="bg-[#f5f5f7] py-16 md:py-20">
     <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
       <div class="mb-10">
         <p class="ttk-eyebrow mb-2">DEPARTMENT CONTACTS</p>
@@ -98,7 +107,7 @@ const contactSchema = {
       </div>
       <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-4">
         {contacts.map((contact) => (
-          <article class="ttk-tech-card p-6">
+          <article class="glass-card rounded-[18px] p-6">
             <p class="ttk-eyebrow mb-2">{contact.department}</p>
             <h3 class="mb-4 text-xl font-black">{contact.name || contact.department}</h3>
             <div class="space-y-2 text-sm text-gray-600">

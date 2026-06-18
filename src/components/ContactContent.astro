@@ -168,11 +168,6 @@ const submitMsg = isZh ? "我们会尽快与您取得联系。" : "We will get b
 </main>
 
 <script>
-  const CMS_API_URL = /** @type {string} */ (import.meta.env.CMS_API_URL || "");
-  const INQUIRY_ENDPOINT = CMS_API_URL
-    ? CMS_API_URL.replace(/\/+$/, "") + "/api/inquiries"
-    : "";
-
   document.querySelectorAll<HTMLFormElement>("[data-contact-form]").forEach((form) => {
     const status = form.querySelector<HTMLElement>("[data-contact-status]");
     const submitBtn = form.querySelector<HTMLButtonElement>("[data-contact-submit]");
@@ -186,13 +181,17 @@ const submitMsg = isZh ? "我们会尽快与您取得联系。" : "We will get b
     }
 
     async function submitToCms(data: { name: string; email: string; phone: string; inquiry: string; locale: string }) {
-      const response = await fetch(INQUIRY_ENDPOINT, {
+      const response = await fetch("/api/inquiry", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ data }),
+        body: JSON.stringify(data),
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      return response.json();
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        const message = Array.isArray(result.errors) ? result.errors.join(" ") : `HTTP ${response.status}`;
+        throw new Error(message);
+      }
+      return result;
     }
 
     async function submitHandler(event: Event) {
@@ -211,27 +210,23 @@ const submitMsg = isZh ? "我们会尽快与您取得联系。" : "We will get b
         return;
       }
 
-      // Try Strapi API
-      if (INQUIRY_ENDPOINT) {
-        if (submitBtn) {
-          submitBtn.disabled = true;
-          submitBtn.textContent = locale === "zh" ? "提交中..." : "Submitting...";
-        }
-        setStatus(locale === "zh" ? "正在提交..." : "Submitting...");
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = locale === "zh" ? "提交中..." : "Submitting...";
+      }
+      setStatus(locale === "zh" ? "正在提交..." : "Submitting...");
 
-        try {
-          await submitToCms({ name, email, phone, inquiry, locale });
-          form.reset();
-          setStatus(locale === "zh" ? "提交成功！我们会尽快与您联系。" : "Submitted successfully! We'll get back to you shortly.");
-          if (submitBtn) {
-            submitBtn.disabled = false;
-            submitBtn.textContent = locale === "zh" ? "提交" : "Submit";
-          }
-          return;
-        } catch (err) {
-          console.warn("[contact] CMS submit failed, falling back to mailto:", err);
-          // Fall through to mailto
+      try {
+        await submitToCms({ name, email, phone, inquiry, locale });
+        form.reset();
+        setStatus(locale === "zh" ? "提交成功！我们会尽快与您联系。" : "Submitted successfully! We'll get back to you shortly.");
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = locale === "zh" ? "提交" : "Submit";
         }
+        return;
+      } catch (err) {
+        console.warn("[contact] inquiry submit failed, falling back to mailto:", err);
       }
 
       // Fallback: mailto

@@ -865,6 +865,10 @@ const breadcrumbSchema = {
         status.textContent = '请至少填写姓名、电话和需求说明。';
         return false;
       }
+      if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
+        status.textContent = '邮箱格式不正确。';
+        return false;
+      }
       return true;
     }
 
@@ -905,8 +909,6 @@ const breadcrumbSchema = {
           + '需求类型：' + data.type + '\n\n'
           + '需求说明：\n' + data.msg;
 
-        var cmsUrl = 'http://127.0.0.1:1337';
-
         fetch('/api/inquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -917,6 +919,14 @@ const breadcrumbSchema = {
             inquiry: apiBody,
             locale: 'zh',
           }),
+        }).then(function(response) {
+          return response.json().catch(function() { return {}; }).then(function(result) {
+            if (!response.ok) {
+              var message = result && Array.isArray(result.errors) ? result.errors.join(' ') : '提交失败，请尝试邮件联系。';
+              throw new Error(message);
+            }
+            return result;
+          });
         }).then(function() {
           status.textContent = '提交成功！';
           status.style.color = '#a2d40a';
@@ -924,8 +934,8 @@ const breadcrumbSchema = {
             modal.classList.add('hidden');
             document.body.style.overflow = '';
           }, 800);
-        }).catch(function() {
-          status.textContent = '提交失败，请尝试邮件联系。';
+        }).catch(function(error) {
+          status.textContent = error && error.message ? error.message : '提交失败，请尝试邮件联系。';
           status.style.color = '#e53e3e';
         });
       });

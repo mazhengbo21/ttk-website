@@ -169,13 +169,15 @@ export const articles = [
 ] as const;
 
 export const contacts = [
-  { department: "总经理", name: "张宏卫", mobile: "13901558866", phone: "+86.0512-63522565", email: "zhw@szttk.com.cn" },
-  { department: "成品部", name: "黄越", mobile: "13862192555", phone: "+86.0512-88884070", email: "percy@szttk.com.cn" },
-  { department: "干法涂层部", name: "钱卫新", mobile: "13306250535", phone: "+86.0512-63602555", email: "13306250535@szttk.com.cn" },
-  { department: "复合部", name: "石磊", mobile: "13306255899", phone: "+86.0512-81872805", email: "13306255899@szttk.com.cn" },
+  { department: "总经理", name: "张宏卫", mobile: "13901558866", phone: "", email: "zhw@szttk.com.cn" },
+  { department: "贸易部", name: "黄越", mobile: "13862192555", phone: "", email: "percy@szttk.com.cn" },
+  { department: "干法涂层部", name: "钱卫新", mobile: "13306250535", phone: "", email: "13306250535@szttk.com.cn" },
+  { department: "复合部", name: "石磊", mobile: "13306255899", phone: "", email: "13306255899@szttk.com.cn" },
   { department: "湿法涂层部", name: "戴杏英", mobile: "18962665288", phone: "", email: "SFdg@szttk.com.cn" },
   { department: "转移涂层部", name: "俞勇", mobile: "13773177770", phone: "", email: "zhangyang@szttk.com.cn" },
   { department: "精品压光部", name: "王承", mobile: "15962213555", phone: "+86.0512-89578820", email: "" },
-  { department: "业务联系", name: "张燕文", mobile: "15162512333", phone: "", email: "evonzhang@szttk.com.cn" },
+  { department: "外贸部", name: "张燕文", mobile: "15162512333", phone: "", email: "evonzhang@szttk.com.cn" },
+  { department: "精品烫膜部", name: "左其军", mobile: "13961727758", phone: "", email: "zqj@szttk.com.cn" },
+  { department: "小湿法部", name: "张定", mobile: "18762929968", phone: "", email: "" },
 ] as const;
 

@@ -28,6 +28,11 @@
       "type": "string",
       "required": true
     },
+    "seriesRelation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-series.product-series"
+    },
     "nameZh": {
       "type": "string",
       "required": true

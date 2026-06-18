@@ -26,11 +26,11 @@ const fallbackNavItems = [
     label: isZh ? "产品中心" : "Products",
     href: `${prefix}/products/`,
     children: [
-      { label: isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK", href: `${prefix}/products/` },
-      { label: isZh ? "野行防护" : "FUNCTION MEMBRANE", href: `${prefix}/products/` },
-      { label: isZh ? "源起自然" : "ECO-FABRIC", href: `${prefix}/products/` },
-      { label: isZh ? "特纱匠造" : "TECH YARN", href: `${prefix}/products/` },
-      { label: isZh ? "产品系列对比" : "Product Comparison", href: `${prefix}/products/compare/` },
+      { label: isZh ? "风暴山行" : "WINDSTORM MOUNTAIN TREK", href: `${prefix}/products/series/windstorm-mountain-trek/` },
+      { label: isZh ? "野行防透" : "FUNCTION MEMBRANE", href: `${prefix}/products/series/function-membrane/` },
+      { label: isZh ? "源起自然" : "ECO-FABRIC", href: `${prefix}/products/series/eco-fabric/` },
+      { label: isZh ? "特纱匠造" : "TECH YARN", href: `${prefix}/products/series/tech-yarn/` },
+      { label: isZh ? "对比选型" : "Compare", href: `${prefix}/products/compare/` },
     ],
   },
   {
@@ -103,19 +103,13 @@ function normalizeNavItems(value: unknown): NavItem[] {
 
 function mergeNavItems(defaultItems: NavItem[], cmsItems: NavItem[]): NavItem[] {
   if (!cmsItems.length) return defaultItems;
-  const defaultByKeyOrHref = new Map<string, NavItem>();
-  defaultItems.forEach((item) => {
-    if (item.key) defaultByKeyOrHref.set(item.key, item);
-    defaultByKeyOrHref.set(item.href, item);
-  });
-  return cmsItems.map((cmsItem) => {
-    const defaultItem = defaultByKeyOrHref.get(cmsItem.key || "") || defaultByKeyOrHref.get(cmsItem.href);
-    if (!defaultItem) return cmsItem;
+  // CMS items only override labels, keep default hrefs
+  return defaultItems.map((defaultItem, i) => {
+    const cmsItem = cmsItems[i] || cmsItems.find(ci => ci.key === defaultItem.key);
     return {
-      ...cmsItem,
-      children: cmsItem.children?.length
-        ? mergeNavItems(defaultItem.children || [], cmsItem.children)
-        : defaultItem.children,
+      ...defaultItem,
+      label: cmsItem?.label || defaultItem.label,
+      children: defaultItem.children,
     };
   });
 }
@@ -124,7 +118,7 @@ const cmsNav = await getNavigation(currentLocale);
 const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
 ---
 
-<nav id="main-nav" class:list={["fixed left-0 right-0 top-0 z-50 flex justify-center pt-1.5", isHomePage ? "is-home is-top" : "is-scrolled"]}>
+<nav id="main-nav" class:list={["fixed left-0 right-0 top-0 z-50 flex justify-center", "is-top"]}>
   <svg style="position:absolute; width:0; height:0; pointer-events:none" aria-hidden="true">
     <defs>
       <filter id="nav-lg" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB">
@@ -147,15 +141,15 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
       </filter>
     </defs>
   </svg>
-  <div class="nav-glass relative rounded-[18px]" style="width:auto;">
-    <div class="absolute inset-0 overflow-hidden rounded-[18px] pointer-events-none">
+  <div class="nav-glass relative" style="width:100%;">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" style="display:none">
       <span class="glass-warp absolute inset-0" style="backdrop-filter:blur(12px) saturate(180%);-webkit-backdrop-filter:blur(12px) saturate(180%)"></span>
     </div>
-    <span class="glass-border--screen absolute inset-0 pointer-events-none rounded-[18px]" style="mix-blend-mode:screen"></span>
-    <span class="glass-border--overlay absolute inset-0 pointer-events-none rounded-[18px]" style="mix-blend-mode:overlay"></span>
-    <div class="nav-shell relative mx-auto flex h-[36px] items-center justify-center px-4">
+    <span class="glass-border--screen absolute inset-0 pointer-events-none" style="display:none"></span>
+    <span class="glass-border--overlay absolute inset-0 pointer-events-none" style="display:none"></span>
+    <div class="nav-shell relative mx-auto flex h-[56px] items-center justify-between px-4 md:px-6 lg:px-16 max-w-[1440px]">
     <a href={prefix + "/"} class="nav-logo flex shrink-0 items-center" aria-label={isZh ? "涂泰克首页" : "TTK Home"}>
-      <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="block h-[22px] w-auto" loading="eager" />
+      <img src="/brand/logos/ttk-group-logo-on-dark.svg" alt="TTK Tutaike Group" class="block h-[28px] w-auto" loading="eager" />
     </a>
 
     <div class="nav-menu hidden items-center lg:flex">
@@ -164,7 +158,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
           <a
             href={item.href}
             class:list={[
-              "nav-link flex h-[36px] items-center px-2.5 text-[12px] font-medium transition-colors duration-150",
+              "nav-link relative flex h-[56px] items-center px-2.5 text-[14px] font-medium transition-colors duration-150",
               currentPage === item.key ? "is-active" : "",
             ]}
           >
@@ -172,7 +166,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
           </a>
 
           {item.children?.length ? (
-            <div class="mega-dropdown invisible fixed left-0 right-0 top-[42px] z-40 opacity-0 transition-all duration-200 ease-out">
+            <div class="mega-dropdown invisible fixed left-0 right-0 top-[56px] z-30 opacity-0 transition-all duration-200 ease-out">
               <div class="mega-surface">
                 <div class="mx-auto grid max-w-[900px] grid-cols-[1.1fr_1fr] gap-8 px-8 py-6">
                   <div>
@@ -231,10 +225,10 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
   </div>
 </nav>
 
-{!isHomePage ? <div class="h-[42px]"></div> : null}
+{null}
 
-<div id="mobile-menu" class="pointer-events-none fixed left-0 right-0 top-[48px] z-40 opacity-0 lg:hidden">
-  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 bottom-0 top-[48px]"></div>
+<div id="mobile-menu" class="pointer-events-none fixed left-0 right-0 top-[56px] z-30 opacity-0 lg:hidden">
+  <div id="mobile-menu-backdrop" class="mobile-menu-backdrop fixed inset-x-0 bottom-0 top-[56px]"></div>
   <div class="mobile-panel relative w-full overflow-y-auto shadow-2xl">
     <div class="mobile-menu-list px-5 py-4">
       <div class="mobile-main-list">
@@ -272,11 +266,8 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
 
 <style>
   #main-nav .nav-glass {
-    border: 1px solid rgba(255,255,255,0.15);
-    box-shadow: none;
-    background: rgba(0, 31, 97, 0.40);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+    background: #001f61;
   }
 
   #main-nav .glass-warp {
@@ -301,7 +292,6 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
     background: linear-gradient(90deg, transparent 5%, rgba(255,255,255,0.5) 25%, rgba(255,255,255,0.7) 50%, rgba(255,255,255,0.5) 75%, transparent 95%);
     pointer-events: none;
     z-index: 1;
-    border-radius: 18px 18px 0 0;
   }
 
   #main-nav .nav-glass::after {
@@ -318,15 +308,25 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
     border-radius: 18px;
   }
 
-  #main-nav.is-scrolled .nav-glass,
   #main-nav:not(.is-home) .nav-glass,
   #main-nav:has(.nav-group.is-open) .nav-glass,
   #main-nav:has(.nav-group:hover) .nav-glass {
-    border: 1px solid rgba(255,255,255,0.15);
+    background: #001f61;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+  }
+
+  #main-nav.is-top .nav-glass {
+    background: rgba(0, 31, 97, 0.25);
     box-shadow: none;
-    background: rgba(0, 31, 97, 0.40);
-    backdrop-filter: blur(12px) saturate(180%);
-    -webkit-backdrop-filter: blur(12px) saturate(180%);
+  }
+
+  #main-nav.is-scrolled .nav-glass,
+  #main-nav:has(.nav-group.is-open) .nav-glass,
+  #main-nav:has(.nav-group:hover) .nav-glass {
+    background: rgba(0, 31, 97, 0.85);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    box-shadow: 0 2px 12px rgba(0,0,0,0.15);
   }
 
   #main-nav .nav-logo img {
@@ -925,7 +925,7 @@ const navItems = mergeNavItems(fallbackNavItems, normalizeNavItems(cmsNav));
   });
 
   const nav = document.getElementById("main-nav");
-  if (nav?.classList.contains("is-home")) {
+  if (nav) {
     const updateNavState = () => {
       const isScrolled = window.scrollY > 12;
       nav.classList.toggle("is-scrolled", isScrolled);
