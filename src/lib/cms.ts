@@ -43,8 +43,9 @@ export type HomeBanner = {
 
 export type HomeFaq = [question: string, answer: string];
 
-const cmsBaseUrl = import.meta.env.CMS_API_URL || "";
-const cmsToken = import.meta.env.CMS_API_TOKEN || "";
+const cmsBaseUrl = "http://127.0.0.1:1337";
+// const cmsBaseUrl = import.meta.env.CMS_API_URL || "";
+const cmsToken = "";
 const isCmsEnabled = Boolean(cmsBaseUrl);
 const cmsTimeoutMs = Number(import.meta.env.CMS_TIMEOUT_MS || 3000);
 const cmsCacheTtlMs = Number(import.meta.env.CMS_CACHE_TTL_MS || 0);
@@ -148,21 +149,8 @@ export function slugify(value: string) {
 }
 
 export function seriesSlug(value: string) {
-  const map: Record<string, keyof typeof seriesLabels> = {
-    A_风暴山行: 'windstorm',
-    B_野行防透: 'function-membrane',
-    C_源起自然: 'eco-fabric',
-    D_特纱匠造: 'tech-yarn',
-    windstorm: 'windstorm',
-    'function-membrane': 'function-membrane',
-    'eco-fabric': 'eco-fabric',
-    'tech-yarn': 'tech-yarn',
-    风暴山行: 'windstorm',
-    野行防透: 'function-membrane',
-    源起自然: 'eco-fabric',
-    特纱匠造: 'tech-yarn',
-  };
-  return map[value] || value;
+  // Keep original series value as-is
+  return value;
 }
 
 export function categorySlug(value: string) {
