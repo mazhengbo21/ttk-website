@@ -5,27 +5,28 @@
     "singularName": "product-series",
     "pluralName": "product-series-list",
     "displayName": "产品系列",
-    "description": "首页「核心业务与产品系列」卡片，中英双语，支持图片上传。"
+    "description": "首页与产品中心使用的产品系列卡片：户外防护、功能膜材、环保再生、特殊纱线等"
   },
   "options": {
     "draftAndPublish": true
   },
+  "pluginOptions": {},
   "attributes": {
-    "code": {
-      "type": "string",
-      "required": true
-    },
-    "nameZh": {
+    "name": {
       "type": "string",
       "required": true
     },
     "nameEn": {
       "type": "string"
     },
-    "textZh": {
+    "slug": {
+      "type": "uid",
+      "targetField": "name"
+    },
+    "description": {
       "type": "text"
     },
-    "textEn": {
+    "descriptionEn": {
       "type": "text"
     },
     "image": {
@@ -33,13 +34,20 @@
       "multiple": false,
       "allowedTypes": ["images"]
     },
+    "linkUrl": {
+      "type": "string",
+      "required": true
+    },
+    "linkUrlEn": {
+      "type": "string"
+    },
     "sortOrder": {
       "type": "integer",
-      "default": 100
+      "default": 0
     },
     "isActive": {
       "type": "boolean",
-      "default": true
+      "default": false
     }
   }
 }

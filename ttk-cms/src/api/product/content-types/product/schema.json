@@ -4,15 +4,15 @@
   "info": {
     "singularName": "product",
     "pluralName": "products",
-    "displayName": "系统产品资料库",
-    "description": "历史导入和高级结构化资料库，普通后台菜单已隐藏；日常发布统一使用“产品”。"
+    "displayName": "产品管理",
+    "description": "完整产品资料库，支持中英文双语。"
   },
   "pluginOptions": {
     "content-manager": {
-      "visible": false
+      "visible": true
     },
     "content-type-builder": {
-      "visible": false
+      "visible": true
     }
   },
   "options": {
@@ -27,6 +27,11 @@
     "series": {
       "type": "string",
       "required": true
+    },
+    "seriesRelation": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::product-series.product-series"
     },
     "nameZh": {
       "type": "string",
@@ -69,11 +74,30 @@
         "images"
       ]
     },
+    "functionLabels": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::function-label.function-label"
+    },
+    "usageScenes": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::usage-scene.usage-scene"
+    },
+    "processRelations": {
+      "type": "relation",
+      "relation": "manyToMany",
+      "target": "api::process.process"
+    },
     "summaryZh": {
       "type": "text"
     },
     "summaryEn": {
       "type": "text"
+    },
+    "showOnHomepage": {
+      "type": "boolean",
+      "default": false
     }
   }
 }

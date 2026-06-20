@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TTK CMS 健康检查报告</title>
+<style>
+  :root {
+    --ok: #16a34a; --ok-bg: #dcfce7;
+    --warn: #d97706; --warn-bg: #fef3c7;
+    --fail: #dc2626; --fail-bg: #fee2e2;
+    --border: #e2e8f0; --muted: #64748b;
+    --bg: #f8fafc; --card: #ffffff; --ink: #0f172a;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.6; padding: 24px; }
+  .wrap { max-width: 980px; margin: 0 auto; }
+  h1 { font-size: 24px; margin-bottom: 4px; }
+  .sub { color: var(--muted); font-size: 13px; margin-bottom: 20px; }
+  .meta { display: flex; gap: 20px; flex-wrap: wrap; background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px 18px; margin-bottom: 20px; font-size: 13px; }
+  .meta b { color: var(--muted); font-weight: 500; margin-right: 6px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 24px; }
+  .stat { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; text-align: center; }
+  .stat .n { font-size: 28px; font-weight: 700; line-height: 1; }
+  .stat .l { font-size: 12px; color: var(--muted); margin-top: 6px; }
+  .stat.ok .n { color: var(--ok); } .stat.warn .n { color: var(--warn); } .stat.fail .n { color: var(--fail); }
+  section { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 18px 20px; margin-bottom: 18px; }
+  h2 { font-size: 16px; margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
+  h2 .dot { width: 8px; height: 8px; border-radius: 50%; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 500; padding: 8px 10px; border-bottom: 2px solid var(--border); }
+  td { padding: 8px 10px; border-bottom: 1px solid var(--border); }
+  tr:last-child td { border-bottom: none; }
+  .badge { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
+  .b-ok { background: var(--ok-bg); color: var(--ok); }
+  .b-warn { background: var(--warn-bg); color: var(--warn); }
+  .b-fail { background: var(--fail-bg); color: var(--fail); }
+  .root-box { background: #fffbeb; border-left: 3px solid var(--warn); padding: 12px 16px; border-radius: 6px; font-size: 13px; }
+  .root-box code { background: #f1f5f9; padding: 1px 5px; border-radius: 3px; font-size: 12px; }
+  .actions { list-style: none; counter-reset: step; }
+  .actions li { padding: 8px 0 8px 32px; position: relative; font-size: 13px; }
+  .actions li::before { counter-increment: step; content: counter(step); position: absolute; left: 0; top: 8px; width: 22px; height: 22px; background: var(--ink); color: #fff; border-radius: 50%; font-size: 12px; display: flex; align-items: center; justify-content: center; font-weight: 600; }
+  .actions li.urgent::before { background: var(--fail); }
+  .foot { text-align: center; color: var(--muted); font-size: 12px; margin-top: 8px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>TTK CMS (Strapi 5) 健康检查报告</h1>
+  <div class="sub">生成时间：2026-06-19 23:06 · 检查工具：cms-health-check.mjs</div>
+
+  <div class="meta">
+    <span><b>CMS 地址:</b> http://127.0.0.1:1337</span>
+    <span><b>数据库:</b> SQLite (.tmp/data.db)</span>
+    <span><b>Token:</b> 未配置（公开访问）</span>
+    <span><b>超时:</b> 8000ms</span>
+    <span><b>线上代理:</b> www.ttkmed.com</span>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><div class="n">18</div><div class="l">总检查项</div></div>
+    <div class="stat ok"><div class="n">11</div><div class="l">通过</div></div>
+    <div class="stat warn"><div class="n">2</div><div class="l">告警</div></div>
+    <div class="stat fail"><div class="n">5</div><div class="l">失败</div></div>
+  </div>
+
+  <section>
+    <h2><span class="dot" style="background:var(--ok)"></span>1. Strapi 进程存活</h2>
+    <table>
+      <tr><th>检查项</th><th>状态</th><th>耗时</th><th>说明</th></tr>
+      <tr><td>/_health</td><td><span class="badge b-ok">204</span></td><td>67ms</td><td>进程存活</td></tr>
+      <tr><td>根路径 /</td><td><span class="badge b-ok">200</span></td><td>38ms</td><td>服务响应正常</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="dot" style="background:var(--fail)"></span>2. 集合 API 端点（14 个）</h2>
+    <table>
+      <tr><th>集合</th><th>状态</th><th>耗时</th><th>条数</th><th>说明</th></tr>
+      <tr><td>products</td><td><span class="badge b-ok">200</span></td><td>63ms</td><td>30</td><td>正常</td></tr>
+      <tr><td>quick-products</td><td><span class="badge b-ok">200</span></td><td>27ms</td><td>2</td><td>正常</td></tr>
+      <tr><td>processes</td><td><span class="badge b-ok">200</span></td><td>20ms</td><td>7</td><td>正常</td></tr>
+      <tr><td>resource-categories</td><td><span class="badge b-ok">200</span></td><td>27ms</td><td>4</td><td>正常</td></tr>
+      <tr><td>articles</td><td><span class="badge b-ok">200</span></td><td>41ms</td><td>2</td><td>正常</td></tr>
+      <tr><td>contact-departments</td><td><span class="badge b-ok">200</span></td><td>27ms</td><td>9</td><td>正常</td></tr>
+      <tr><td>homepage-banners</td><td><span class="badge b-ok">200</span></td><td>38ms</td><td>6</td><td>正常</td></tr>
+      <tr><td>homepage-faqs</td><td><span class="badge b-ok">200</span></td><td>23ms</td><td>12</td><td>正常</td></tr>
+      <tr><td>navigations</td><td><span class="badge b-ok">200</span></td><td>33ms</td><td>2</td><td>正常</td></tr>
+      <tr><td>product-faqs</td><td><span class="badge b-warn">200</span></td><td>15ms</td><td>0</td><td>空集合</td></tr>
+      <tr><td>process-faqs</td><td><span class="badge b-warn">200</span></td><td>25ms</td><td>0</td><td>空集合</td></tr>
+      <tr><td>product-series-list</td><td><span class="badge b-fail">500</span></td><td>23ms</td><td>-</td><td>Internal Server Error</td></tr>
+      <tr><td>milestones</td><td><span class="badge b-fail">500</span></td><td>26ms</td><td>-</td><td>Internal Server Error</td></tr>
+      <tr><td>product-qas</td><td><span class="badge b-fail">500</span></td><td>8ms</td><td>-</td><td>Internal Server Error</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2><span class="dot" style="background:var(--warn)"></span>3. 500 错误根因分析</h2>
+    <div class="root-box">
+      <p><b>异常特征：</b>三个端点即使最简查询（无 populate 参数）也返回 500，而非 404。</p>
+      <p style="margin-top:8px"><b>已排除项：</b></p>
+      <p>✓ 表结构完整 — <code>milestones</code> / <code>product_qas</code> / <code>product_series</code> 三张表的列与 schema.json 完全对应</p>
+      <p>✓ schema 文件齐全 — 内容类型与组件 <code>qa.qa-option</code> 均存在</p>
+      <p>✓ 路由已注册 — 返回 500 而非 404，说明 Strapi 识别了这些内容类型</p>
+      <p style="margin-top:8px"><b>关键线索：</b></p>
+      <p>• 这三个是 <b>6/18 新建</b>的内容类型（milestone / product-qa / product-series）</p>
+      <p>• 今天 <b>21:55 执行过 product 去重</b>操作（备份文件 <code>data-before-product-dedupe-20260619-215548.db</code>）</p>
+      <p>• 三张表均为 <b>0 行</b>，空表却 500 属于反常行为</p>
+      <p style="margin-top:8px"><b>最可能根因：</b>Strapi 运行进程的内存 schema 映射与磁盘 schema / 数据库不同步——进程在新建内容类型后未重启，ORM 查询这三张表时抛出运行时异常。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span class="dot" style="background:var(--fail)"></span>4. 线上 Apache 反向代理</h2>
+    <table>
+      <tr><th>检查项</th><th>状态</th><th>耗时</th><th>说明</th></tr>
+      <tr><td>站点首页 /</td><td><span class="badge b-ok">200</span></td><td>1.64s</td><td>响应偏慢（61.7KB）</td></tr>
+      <tr><td>/zh/products/</td><td><span class="badge b-fail">404</span></td><td>642ms</td><td>线上返回 404 页面</td></tr>
+      <tr><td>/api/products</td><td><span class="badge b-fail">404</span></td><td>305ms</td><td>CMS API 未对外暴露</td></tr>
+    </table>
+    <p style="font-size:13px;color:var(--muted);margin-top:10px">
+      <b>/zh/products/ 404 根因：</b>本地代码存在 <code>src/pages/zh/products/index.astro</code> 路由，但线上部署版本落后于本地代码，未包含此路由。<br>
+      <b>/api/products 404：</b>Strapi API 未通过 Apache 反向代理对外暴露，属正常安全策略（前台通过 SSR 取数）。
+    </p>
+  </section>
+
+  <section>
+    <h2><span class="dot" style="background:var(--ink)"></span>5. 修复建议</h2>
+    <ol class="actions">
+      <li class="urgent"><b>重启本地 Strapi 进程</b>（PID 2076）— 验证 3 个 500 是否消失。这是首要操作，能确认是否为 schema 不同步。</li>
+      <li>若重启后仍 500，查看 Strapi 控制台日志的具体堆栈，重点检查 i18n 插件在空集合上的行为。</li>
+      <li>在 Strapi 后台为 <code>product-faqs</code> / <code>process-faqs</code> 补充数据，或确认前端是否已启用对应模块。</li>
+      <li><b>重新部署最新版本到阿里云</b>，修复线上 <code>/zh/products/</code> 404 问题。</li>
+      <li>线上首页响应 1.64s 偏慢，建议排查 Apache 缓存与资源加载。</li>
+    </ol>
+  </section>
+
+  <div class="foot">检查脚本：cms-health-check.mjs · 可随时运行 <code>node cms-health-check.mjs</code> 重新检查</div>
+</div>
+</body>
+</html>

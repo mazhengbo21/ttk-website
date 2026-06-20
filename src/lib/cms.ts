@@ -5,7 +5,7 @@ import {
   resourceCategories as localResourceCategories,
   type ResourceArticle
 } from "@/data/resources";
-import { contacts as localContacts } from "@/data/ttk";
+import { contacts as localContacts, productSeries as localProductSeries } from "@/data/ttk";
 
 type LocalProduct = (typeof localProducts)[number];
 type LocalProcess = (typeof localProcesses)[number];
@@ -43,9 +43,8 @@ export type HomeBanner = {
 
 export type HomeFaq = [question: string, answer: string];
 
-const cmsBaseUrl = "http://127.0.0.1:1337";
-// const cmsBaseUrl = import.meta.env.CMS_API_URL || "";
-const cmsToken = "";
+const cmsBaseUrl = (import.meta.env.CMS_API_URL || "").trim();
+const cmsToken = (import.meta.env.CMS_API_TOKEN || "").trim();
 const isCmsEnabled = Boolean(cmsBaseUrl);
 const cmsTimeoutMs = Number(import.meta.env.CMS_TIMEOUT_MS || 3000);
 const cmsCacheTtlMs = Number(import.meta.env.CMS_CACHE_TTL_MS || 0);
@@ -83,6 +82,7 @@ const cache = new Map<string, { expiresAt: number; request: Promise<unknown> }>(
 
 export function toAbsoluteUrl(pathOrUrl: string) {
   if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  if (!cmsBaseUrl) return pathOrUrl;
   return `${cmsBaseUrl.replace(/\/$/, "")}/${pathOrUrl.replace(/^\//, "")}`;
 }
 
@@ -149,8 +149,22 @@ export function slugify(value: string) {
 }
 
 export function seriesSlug(value: string) {
-  // Keep original series value as-is
-  return value;
+  const normalized = value.trim();
+  if (!normalized) return normalized;
+
+  const stripped = normalized.replace(/^[A-Z]_[\s-]*/i, "").trim();
+  const aliases: Record<string, string> = {};
+
+  for (const [slug, label] of Object.entries(seriesLabels)) {
+    aliases[slug] = slug;
+    aliases[slug.toLowerCase()] = slug;
+    aliases[label.zh] = slug;
+    aliases[label.en] = slug;
+    aliases[label.en.toLowerCase()] = slug;
+    aliases[label.en.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "")] = slug;
+  }
+
+  return aliases[stripped] || aliases[stripped.toLowerCase()] || stripped;
 }
 
 export function categorySlug(value: string) {
@@ -723,23 +737,36 @@ export type ProductSeries = {
 };
 
 function mapSeries(entry: Record<string, unknown>): ProductSeries | null {
-  const name = asString(entry.name);
+  const name = asString(entry.name ?? entry.nameZh ?? entry.titleZh);
   if (!name) return null;
+  const nameEn = asString(entry.nameEn ?? entry.en ?? entry.titleEn, name);
+  const rawCode = asString(entry.slug ?? entry.code, nameEn || name);
+  const code = seriesSlug(rawCode) || rawCode.trim().toLowerCase().replace(/[^a-z0-9\s-]/g, "").replace(/\s+/g, "-");
   return {
-    code: asString(entry.slug, asString(entry.nameEn, name)?.replace(/[^a-zA-Z0-9\s-]/g,'').replace(/\s+/g,'-').toLowerCase()),
+    code,
     nameZh: name,
-    nameEn: asString(entry.nameEn, name),
-    textZh: asString(entry.description, ""),
-    textEn: asString(entry.descriptionEn, asString(entry.description, "")),
+    nameEn,
+    textZh: asString(entry.description ?? entry.textZh, ""),
+    textEn: asString(entry.descriptionEn ?? entry.textEn, asString(entry.description ?? entry.textZh, "")),
     image: imageUrl(entry.image as never, "/og-image.jpg"),
   };
 }
 
 export async function getSeries(): Promise<ProductSeries[]> {
   const raw = await fetchCollection(endpoints.productSeries, "productSeries");
-  return raw
+  const cmsSeries = raw
     .map((entry) => mapSeries(normalizeEntry(entry)))
     .filter((item): item is ProductSeries => Boolean(item));
+  const localSeries = localProductSeries
+    .map((entry) => mapSeries(normalizeEntry(entry)))
+    .filter((item): item is ProductSeries => Boolean(item));
+
+  if (!cmsSeries.length) return localSeries;
+
+  const merged = new Map<string, ProductSeries>();
+  localSeries.forEach((item) => merged.set(item.code, item));
+  cmsSeries.forEach((item) => merged.set(item.code, item));
+  return Array.from(merged.values());
 }
 
 // Navigation functions

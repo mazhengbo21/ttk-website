@@ -1,8 +1,8 @@
 ---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
-import { getProducts, getSeries } from "@/lib/cms";
+import { getProducts, getSeries, seriesSlug as normalizeSeriesSlug } from "@/lib/cms";
 
-const seriesSlug = Astro.params.series || "";
+const seriesSlug = normalizeSeriesSlug(Astro.params.series || "");
 const allProducts = await getProducts();
 const allSeries = await getSeries();
 

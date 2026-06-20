@@ -105,6 +105,22 @@ export interface ProductUsageIcon extends Struct.ComponentSchema {
   };
 }
 
+export interface QaQaOption extends Struct.ComponentSchema {
+  collectionName: 'components_qa_qa_options';
+  info: {
+    description: '\u4EA7\u54C1\u9009\u578B\u95EE\u7B54\u7684\u5355\u4E2A\u9009\u9879\uFF0C\u53EF\u5173\u8054\u63A8\u8350\u4EA7\u54C1';
+    displayName: '\u95EE\u7B54\u9009\u9879';
+  };
+  attributes: {
+    labelEn: Schema.Attribute.String;
+    labelZh: Schema.Attribute.String & Schema.Attribute.Required;
+    recommendedProducts: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product.product'
+    >;
+  };
+}
+
 declare module '@strapi/strapi' {
   export module Public {
     export interface ComponentSchemas {
@@ -113,6 +129,7 @@ declare module '@strapi/strapi' {
       'navigation.third-menu-item': NavigationThirdMenuItem;
       'product.function-icon': ProductFunctionIcon;
       'product.usage-icon': ProductUsageIcon;
+      'qa.qa-option': QaQaOption;
     }
   }
 }

@@ -1,3 +1,2 @@
 import { factories } from '@strapi/strapi';
-
-export default factories.createCoreController('api::milestone.milestone' as never);
+export default factories.createCoreController('api::milestone.milestone');

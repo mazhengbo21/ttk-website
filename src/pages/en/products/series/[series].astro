@@ -1,0 +1,91 @@
+---
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import { getProducts, getSeries, seriesSlug as normalizeSeriesSlug } from "@/lib/cms";
+
+const seriesSlug = normalizeSeriesSlug(Astro.params.series || "");
+const allProducts = await getProducts();
+const allSeries = await getSeries();
+
+const series = allSeries.find((item) => item.code === seriesSlug);
+const products = allProducts.filter((product) => product.series === seriesSlug);
+
+if (!series && products.length === 0) {
+  return Astro.redirect("/en/products/", 302);
+}
+
+const title = series?.nameEn || seriesSlug;
+const description = series?.textEn || `TTK ${title} functional fabric series.`;
+const image = series?.image || "/og-image.jpg";
+
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "CollectionPage",
+  name: `${title} - TTK Tutaike`,
+  description,
+  url: `https://www.szttk.com.cn/en/products/series/${seriesSlug}/`,
+};
+---
+
+<TailwindLayout locale="en" title={`${title} - TTK Tutaike`} description={description} currentPage="products" structuredData={[schema]}>
+  <section class="relative flex h-[500px] items-end overflow-hidden -mt-[56px] pt-[56px] text-white">
+    <img class="absolute inset-0 h-full w-full object-cover" src={image} alt={title} />
+    <div class="absolute inset-0 bg-[#001f61]/60"></div>
+    <div class="relative mx-auto mb-[50px] w-full max-w-[1440px] px-4 pb-4 md:px-6 lg:px-16">
+      <p class="ttk-eyebrow mb-2">PRODUCT SERIES</p>
+      <h1 class="text-fluid-h1 mb-4 font-black">{title}</h1>
+      <p class="max-w-2xl text-lg leading-relaxed text-gray-300">{description}</p>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f5f7] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm text-[#6e6e73]">{products.length} products</p>
+
+      <div id="product-grid" class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+        {products.map((product, index) => (
+          <a
+            href={`/en/products/${product.slug}/`}
+            class={`product-card reveal group flex h-[500px] flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] reveal-delay-${Math.floor(index / 3) + 1}`}
+          >
+            <div class="shrink-0 px-7 pt-7">
+              <div class="mb-2 flex items-center justify-between">
+                <p class="text-xs font-semibold uppercase tracking-wider text-[#a2d40a]">{series?.nameEn || product.series}</p>
+                <span class="font-mono text-[11px] text-[#6e6e73]">{product.code}</span>
+              </div>
+              <h3 class="text-lg font-semibold leading-tight text-[#001f61] transition-colors group-hover:text-[#a2d40a]">{product.nameEn}</h3>
+              <p class="mt-1 text-xs text-[#6e6e73]">{product.summaryEn}</p>
+            </div>
+            <div class="min-h-0 flex-1 p-7">
+              <div class="zigzag-wrap h-full w-full overflow-hidden">
+                <img class="h-full w-full object-cover" src={product.image} alt={product.nameEn} onerror="this.onerror=null;this.src='/og-image.jpg';" loading="lazy" />
+              </div>
+            </div>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+</TailwindLayout>
+
+<style>
+  .zigzag-wrap {
+    clip-path: polygon(
+      0% 4%, 3% 0%, 6% 4%, 9% 0%, 12% 4%, 15% 0%, 18% 4%, 21% 0%, 24% 4%, 27% 0%,
+      30% 4%, 33% 0%, 36% 4%, 39% 0%, 42% 4%, 45% 0%, 48% 4%, 51% 0%, 54% 4%, 57% 0%,
+      60% 4%, 63% 0%, 66% 4%, 69% 0%, 72% 4%, 75% 0%, 78% 4%, 81% 0%, 84% 4%, 87% 0%,
+      90% 4%, 93% 0%, 96% 4%, 99% 0%, 100% 4%,
+      96% 7%, 100% 10%, 96% 13%, 100% 16%, 96% 19%, 100% 22%, 96% 25%, 100% 28%,
+      96% 31%, 100% 34%, 96% 37%, 100% 40%, 96% 43%, 100% 46%, 96% 49%, 100% 52%,
+      96% 55%, 100% 58%, 96% 61%, 100% 64%, 96% 67%, 100% 70%, 96% 73%, 100% 76%,
+      96% 79%, 100% 82%, 96% 85%, 100% 88%, 96% 91%, 100% 94%, 96% 97%,
+      93% 100%, 90% 96%, 87% 100%, 84% 96%, 81% 100%, 78% 96%, 75% 100%, 72% 96%,
+      69% 100%, 66% 96%, 63% 100%, 60% 96%, 57% 100%, 54% 96%, 51% 100%, 48% 96%,
+      45% 100%, 42% 96%, 39% 100%, 36% 96%, 33% 100%, 30% 96%, 27% 100%, 24% 96%,
+      21% 100%, 18% 96%, 15% 100%, 12% 96%, 9% 100%, 6% 96%, 3% 100%, 0% 96%,
+      4% 93%, 0% 90%, 4% 87%, 0% 84%, 4% 81%, 0% 78%, 4% 75%, 0% 72%,
+      4% 69%, 0% 66%, 4% 63%, 0% 60%, 4% 57%, 0% 54%, 4% 51%, 0% 48%,
+      4% 45%, 0% 42%, 4% 39%, 0% 36%, 4% 33%, 0% 30%, 4% 27%, 0% 24%,
+      4% 21%, 0% 18%, 4% 15%, 0% 12%, 4% 9%, 0% 6%, 4% 3%
+    );
+  }
+</style>

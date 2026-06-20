@@ -7,38 +7,15 @@
     "displayName": "发展历程",
     "description": "首页发展历程时间线，支持中英文、年份、图标和图片"
   },
-  "options": {
-    "draftAndPublish": true
-  },
+  "options": { "draftAndPublish": true },
   "attributes": {
-    "year": {
-      "type": "string",
-      "required": true
-    },
-    "titleZh": {
-      "type": "string",
-      "required": true
-    },
-    "titleEn": {
-      "type": "string"
-    },
-    "descriptionZh": {
-      "type": "text"
-    },
-    "descriptionEn": {
-      "type": "text"
-    },
-    "icon": {
-      "type": "string"
-    },
-    "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": ["images"]
-    },
-    "sortOrder": {
-      "type": "integer",
-      "default": 0
-    }
+    "year": { "type": "string", "required": true },
+    "titleZh": { "type": "string", "required": true },
+    "titleEn": { "type": "string" },
+    "descriptionZh": { "type": "text" },
+    "descriptionEn": { "type": "text" },
+    "icon": { "type": "string" },
+    "image": { "type": "media", "multiple": false, "allowedTypes": ["images"] },
+    "sortOrder": { "type": "integer", "default": 0 }
   }
 }

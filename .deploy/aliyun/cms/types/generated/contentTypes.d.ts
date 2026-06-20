@@ -621,7 +621,6 @@ export interface ApiHomepageFaqHomepageFaq extends Struct.CollectionTypeSchema {
     homeLocale: Schema.Attribute.Enumeration<['zh', 'en']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'zh'>;
-    icon: Schema.Attribute.String;
     isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -653,7 +652,7 @@ export interface ApiInquiryInquiry extends Struct.CollectionTypeSchema {
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
-    email: Schema.Attribute.Email & Schema.Attribute.Required;
+    email: Schema.Attribute.Email;
     inquiry: Schema.Attribute.Text & Schema.Attribute.Required;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
@@ -1009,11 +1008,6 @@ export interface ApiQuickProductQuickProduct
   };
   options: {
     draftAndPublish: true;
-  };
-  pluginOptions: {
-    'content-manager': {
-      visible: false;
-    };
   };
   attributes: {
     code: Schema.Attribute.String & Schema.Attribute.Required;

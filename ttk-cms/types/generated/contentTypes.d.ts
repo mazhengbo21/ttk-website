@@ -524,6 +524,40 @@ export interface ApiContactDepartmentContactDepartment
   };
 }
 
+export interface ApiFunctionLabelFunctionLabel
+  extends Struct.CollectionTypeSchema {
+  collectionName: 'function_labels';
+  info: {
+    description: '\u4EA7\u54C1\u529F\u80FD\u6807\u7B7E\uFF08\u9632\u6C34\u3001\u9632\u98CE\u3001\u900F\u6C14\u7B49\uFF09\uFF0C\u4E2D\u82F1\u6587\u540D\u79F0+\u56FE\u6807';
+    displayName: '\u529F\u80FD\u6807\u7B7E';
+    pluralName: 'function-labels';
+    singularName: 'function-label';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    icon: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::function-label.function-label'
+    > &
+      Schema.Attribute.Private;
+    nameEn: Schema.Attribute.String;
+    nameZh: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiHomepageBannerHomepageBanner
   extends Struct.CollectionTypeSchema {
   collectionName: 'homepage_banners';
@@ -822,11 +856,43 @@ export interface ApiProductFaqProductFaq extends Struct.CollectionTypeSchema {
   };
 }
 
+export interface ApiProductQaProductQa extends Struct.CollectionTypeSchema {
+  collectionName: 'product_qas';
+  info: {
+    description: '\u4EA7\u54C1\u8BE6\u60C5\u9875\u5E95\u90E8\u7684\u5F15\u5BFC\u5F0F\u9009\u578B\u95EE\u7B54\uFF0C\u95EE\u9898\u2192\u9009\u9879\u2192\u63A8\u8350\u4EA7\u54C1';
+    displayName: '\u4EA7\u54C1\u9009\u578B\u95EE\u7B54';
+    pluralName: 'product-qas';
+    singularName: 'product-qa';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::product-qa.product-qa'
+    > &
+      Schema.Attribute.Private;
+    options: Schema.Attribute.Component<'qa.qa-option', true>;
+    publishedAt: Schema.Attribute.DateTime;
+    questionEn: Schema.Attribute.String;
+    questionZh: Schema.Attribute.String & Schema.Attribute.Required;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+  };
+}
+
 export interface ApiProductSeriesProductSeries
   extends Struct.CollectionTypeSchema {
   collectionName: 'product_series';
   info: {
-    description: '\u9996\u9875\u300C\u6838\u5FC3\u4E1A\u52A1\u4E0E\u4EA7\u54C1\u7CFB\u5217\u300D\u5361\u7247\uFF0C\u4E2D\u82F1\u53CC\u8BED\uFF0C\u652F\u6301\u56FE\u7247\u4E0A\u4F20\u3002';
+    description: '\u9996\u9875\u4E0E\u4EA7\u54C1\u4E2D\u5FC3\u4F7F\u7528\u7684\u4EA7\u54C1\u7CFB\u5217\u5361\u7247\uFF1A\u6237\u5916\u9632\u62A4\u3001\u529F\u80FD\u819C\u6750\u3001\u73AF\u4FDD\u518D\u751F\u3001\u7279\u6B8A\u7EB1\u7EBF\u7B49';
     displayName: '\u4EA7\u54C1\u7CFB\u5217';
     pluralName: 'product-series-list';
     singularName: 'product-series';
@@ -835,24 +901,26 @@ export interface ApiProductSeriesProductSeries
     draftAndPublish: true;
   };
   attributes: {
-    code: Schema.Attribute.String & Schema.Attribute.Required;
     createdAt: Schema.Attribute.DateTime;
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
+    description: Schema.Attribute.Text;
+    descriptionEn: Schema.Attribute.Text;
     image: Schema.Attribute.Media<'images'>;
-    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
+    isActive: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    linkUrl: Schema.Attribute.String & Schema.Attribute.Required;
+    linkUrlEn: Schema.Attribute.String;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
     localizations: Schema.Attribute.Relation<
       'oneToMany',
       'api::product-series.product-series'
     > &
       Schema.Attribute.Private;
+    name: Schema.Attribute.String & Schema.Attribute.Required;
     nameEn: Schema.Attribute.String;
-    nameZh: Schema.Attribute.String & Schema.Attribute.Required;
     publishedAt: Schema.Attribute.DateTime;
-    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<100>;
-    textEn: Schema.Attribute.Text;
-    textZh: Schema.Attribute.Text;
+    slug: Schema.Attribute.UID<'name'>;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
     updatedAt: Schema.Attribute.DateTime;
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
@@ -862,8 +930,8 @@ export interface ApiProductSeriesProductSeries
 export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   collectionName: 'products';
   info: {
-    description: '\u5386\u53F2\u5BFC\u5165\u548C\u9AD8\u7EA7\u7ED3\u6784\u5316\u8D44\u6599\u5E93\uFF0C\u666E\u901A\u540E\u53F0\u83DC\u5355\u5DF2\u9690\u85CF\uFF1B\u65E5\u5E38\u53D1\u5E03\u7EDF\u4E00\u4F7F\u7528\u201C\u4EA7\u54C1\u201D\u3002';
-    displayName: '\u7CFB\u7EDF\u4EA7\u54C1\u8D44\u6599\u5E93';
+    description: '\u5B8C\u6574\u4EA7\u54C1\u8D44\u6599\u5E93\uFF0C\u652F\u6301\u4E2D\u82F1\u6587\u53CC\u8BED\u3002';
+    displayName: '\u4EA7\u54C1\u7BA1\u7406';
     pluralName: 'products';
     singularName: 'product';
   };
@@ -872,10 +940,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
   };
   pluginOptions: {
     'content-manager': {
-      visible: false;
+      visible: true;
     };
     'content-type-builder': {
-      visible: false;
+      visible: true;
     };
   };
   attributes: {
@@ -885,6 +953,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     density: Schema.Attribute.String;
+    functionLabels: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::function-label.function-label'
+    >;
     functions: Schema.Attribute.JSON;
     image: Schema.Attribute.Media<'images'>;
     locale: Schema.Attribute.String & Schema.Attribute.Private;
@@ -896,8 +968,18 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     nameEn: Schema.Attribute.String;
     nameZh: Schema.Attribute.String & Schema.Attribute.Required;
     processes: Schema.Attribute.JSON;
+    processRelations: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::process.process'
+    >;
     publishedAt: Schema.Attribute.DateTime;
     series: Schema.Attribute.String & Schema.Attribute.Required;
+    seriesRelation: Schema.Attribute.Relation<
+      'manyToOne',
+      'api::product-series.product-series'
+    >;
+    showOnHomepage: Schema.Attribute.Boolean &
+      Schema.Attribute.DefaultTo<false>;
     slug: Schema.Attribute.UID<'nameZh'> & Schema.Attribute.Required;
     summaryEn: Schema.Attribute.Text;
     summaryZh: Schema.Attribute.Text;
@@ -905,6 +987,10 @@ export interface ApiProductProduct extends Struct.CollectionTypeSchema {
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     usages: Schema.Attribute.JSON;
+    usageScenes: Schema.Attribute.Relation<
+      'manyToMany',
+      'api::usage-scene.usage-scene'
+    >;
     weight: Schema.Attribute.String;
     width: Schema.Attribute.String;
     yarn: Schema.Attribute.String;
@@ -1001,6 +1087,39 @@ export interface ApiResourceCategoryResourceCategory
     updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
       Schema.Attribute.Private;
     zh: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface ApiUsageSceneUsageScene extends Struct.CollectionTypeSchema {
+  collectionName: 'usage_scenes';
+  info: {
+    description: '\u4EA7\u54C1\u9002\u7528\u573A\u666F\uFF08\u6237\u5916\u3001\u9A91\u884C\u3001\u901A\u52E4\u7B49\uFF09\uFF0C\u4E2D\u82F1\u6587\u540D\u79F0+\u56FE\u6807';
+    displayName: '\u9002\u7528\u573A\u666F';
+    pluralName: 'usage-scenes';
+    singularName: 'usage-scene';
+  };
+  options: {
+    draftAndPublish: true;
+  };
+  attributes: {
+    createdAt: Schema.Attribute.DateTime;
+    createdBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
+    icon: Schema.Attribute.String & Schema.Attribute.Required;
+    image: Schema.Attribute.Media<'images'>;
+    locale: Schema.Attribute.String & Schema.Attribute.Private;
+    localizations: Schema.Attribute.Relation<
+      'oneToMany',
+      'api::usage-scene.usage-scene'
+    > &
+      Schema.Attribute.Private;
+    nameEn: Schema.Attribute.String;
+    nameZh: Schema.Attribute.String & Schema.Attribute.Required;
+    publishedAt: Schema.Attribute.DateTime;
+    sortOrder: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<0>;
+    updatedAt: Schema.Attribute.DateTime;
+    updatedBy: Schema.Attribute.Relation<'oneToOne', 'admin::user'> &
+      Schema.Attribute.Private;
   };
 }
 
@@ -1517,6 +1636,7 @@ declare module '@strapi/strapi' {
       'admin::user': AdminUser;
       'api::article.article': ApiArticleArticle;
       'api::contact-department.contact-department': ApiContactDepartmentContactDepartment;
+      'api::function-label.function-label': ApiFunctionLabelFunctionLabel;
       'api::homepage-banner.homepage-banner': ApiHomepageBannerHomepageBanner;
       'api::homepage-faq.homepage-faq': ApiHomepageFaqHomepageFaq;
       'api::inquiry.inquiry': ApiInquiryInquiry;
@@ -1525,10 +1645,12 @@ declare module '@strapi/strapi' {
       'api::process-faq.process-faq': ApiProcessFaqProcessFaq;
       'api::process.process': ApiProcessProcess;
       'api::product-faq.product-faq': ApiProductFaqProductFaq;
+      'api::product-qa.product-qa': ApiProductQaProductQa;
       'api::product-series.product-series': ApiProductSeriesProductSeries;
       'api::product.product': ApiProductProduct;
       'api::quick-product.quick-product': ApiQuickProductQuickProduct;
       'api::resource-category.resource-category': ApiResourceCategoryResourceCategory;
+      'api::usage-scene.usage-scene': ApiUsageSceneUsageScene;
       'plugin::content-releases.release': PluginContentReleasesRelease;
       'plugin::content-releases.release-action': PluginContentReleasesReleaseAction;
       'plugin::i18n.locale': PluginI18NLocale;
