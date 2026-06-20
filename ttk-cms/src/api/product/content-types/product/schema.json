@@ -22,7 +22,8 @@
     "slug": {
       "type": "uid",
       "targetField": "nameZh",
-      "required": true
+      "required": true,
+      "unique": true
     },
     "series": {
       "type": "string",
