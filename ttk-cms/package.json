@@ -15,8 +15,8 @@
     "upgrade:dry": "npx @strapi/upgrade latest --dry"
   },
   "dependencies": {
-    "@strapi/plugin-users-permissions": "5.47.1",
-    "@strapi/strapi": "5.47.1",
+    "@strapi/plugin-users-permissions": "^5.48.1",
+    "@strapi/strapi": "^5.48.1",
     "better-sqlite3": "^12.10.0",
     "mysql2": "^3.12.0",
     "react": "^18.0.0",
