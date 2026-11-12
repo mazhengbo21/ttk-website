@@ -29,6 +29,7 @@ export interface ProcessDetail {
   en: string;
   summaryZh: string;
   summaryEn: string;
+  oneLineZh?: string;
   heroImage: string;
   applicationsZh: string[];
   applicationsEn: string[];
@@ -52,6 +53,7 @@ export const processes = [
     en: 'Dry Coating',
     summaryZh: '通过涂层整理赋予面料防水、防风、手感、外观等功能表现，适用于多类功能性面料开发。',
     summaryEn: 'Dry coating enhances fabrics with water repellency, wind resistance, handfeel and surface appearance for functional textile development.',
+    oneLineZh: '干法涂层是在基布表面连续施加涂层剂、经烘干固化形成功能层的后整理工艺，管的是表面功能，不是基布组织结构。',
     heroImage: 'https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['户外服装', '软壳面料', '轻量功能面料'],
     applicationsEn: ['Outdoor apparel', 'Softshell fabrics', 'Lightweight functional fabrics'],
@@ -117,6 +119,7 @@ export const processes = [
     en: 'Wet Coating',
     summaryZh: '适用于透湿、防水、防风等功能需求，可服务功能膜类和户外类产品开发。',
     summaryEn: 'Wet coating supports breathable, waterproof and windproof performance for membrane and outdoor fabric applications.',
+    oneLineZh: '湿法涂层是以水或溶剂体系施加涂层剂、经凝固浴成膜的后整理工艺，做的是功能膜层，不是单纯表面涂覆。',
     heroImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['功能膜面料', '雨衣面料', '户外外套'],
     applicationsEn: ['Membrane fabrics', 'Rainwear fabrics', 'Outdoor shells'],
@@ -182,6 +185,7 @@ export const processes = [
     en: 'Lamination',
     summaryZh: '将功能膜、里布或其他材料与基布复合，形成复合型功能面料结构。',
     summaryEn: 'Lamination bonds functional membranes, linings or other materials with base fabrics to create composite functional textiles.',
+    oneLineZh: '复合（贴合）是用胶或热熔方式把两层及以上材料结合为一体，做的是层间结合，不是单一面料整理。',
     heroImage: 'https://images.unsplash.com/photo-1534269222346-5a896154c41d?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['防水透湿外套', '软壳', '复合功能面料'],
     applicationsEn: ['Waterproof breathable jackets', 'Softshell', 'Composite functional fabrics'],
@@ -247,6 +251,7 @@ export const processes = [
     en: 'Transfer Coating',
     summaryZh: '通过转移方式实现表面效果与功能整理，适合对外观、触感和性能有复合要求的面料。',
     summaryEn: 'Transfer coating creates surface effects and functional finishes for fabrics requiring both appearance and performance.',
+    oneLineZh: '转移涂层是先在离型辊上成膜、再转移到基布上的涂层方式，做的是膜层转移，不是直接刮涂。',
     heroImage: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['功能时装', '仿皮效果', '户外休闲'],
     applicationsEn: ['Functional fashion', 'Leather-like effects', 'Outdoor casualwear'],
@@ -312,6 +317,7 @@ export const processes = [
     en: 'Roller Printing',
     summaryZh: '适合连续化表面整理与印花效果，可用于功能图案、视觉效果与表面处理。',
     summaryEn: 'Roller printing supports continuous surface finishing and visual effects for functional patterns and treatments.',
+    oneLineZh: '辊筒印花是用雕刻辊把色浆或功能浆料印到面料上的加工方式，做的是图案与局部功能，不是满幅整理。',
     heroImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['涂层印花', '反光印花', '功能图案'],
     applicationsEn: ['Coating print', 'Reflective print', 'Functional patterns'],
@@ -377,6 +383,7 @@ export const processes = [
     en: 'Mini Wet Coating',
     summaryZh: '适合样品开发、小批量验证和特定工艺测试，帮助缩短开发周期。',
     summaryEn: 'Mini wet coating supports sampling, small-batch validation and process testing to shorten development cycles.',
+    oneLineZh: '小湿法是小批量湿法涂层试验，做的是工艺验证与打样，不是量产。',
     heroImage: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['打样开发', '小批量测试', '功能验证'],
     applicationsEn: ['Sampling', 'Small-batch testing', 'Function validation'],
@@ -442,6 +449,7 @@ export const processes = [
     en: 'Calendering',
     summaryZh: '通过压光改善面料表面光泽、密实度、手感和部分防绒、防风表现。',
     summaryEn: 'Calendering improves surface sheen, density, handfeel and selected downproof or wind-resistant performance.',
+    oneLineZh: '压光（轧光）是用辊筒对织物施加压力与温度以改变表面光泽、手感与平整度，做的是物理整理，不是化学涂层。',
     heroImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1800&q=80',
     applicationsZh: ['防绒面料', '轻薄外套', '功能表面处理'],
     applicationsEn: ['Downproof fabrics', 'Lightweight jackets', 'Functional surface finishing'],
