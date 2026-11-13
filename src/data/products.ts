@@ -43,7 +43,7 @@ export const products = [
       { zh: '软壳', en: 'SOFTSHELL', icon: 'jacket' }
     ],
     processes: ['lamination', 'dry-coating'],
-    image: 'https://images.unsplash.com/photo-1506629905607-d9c297dffc66?auto=format&fit=crop&w=1200&q=80',
+    image: '/assets/img/product-windstorm-nw.jpg',
     summaryZh: '面向软壳服装和户外运动开发，强调弹力、舒适性与防风防泼水表现。',
     summaryEn: 'Designed for softshell and outdoor apparel, balancing stretch, comfort, wind resistance and water repellency.'
   },
@@ -68,7 +68,7 @@ export const products = [
       { zh: '户外', en: 'OUTDOOR', icon: 'mountain' }
     ],
     processes: ['lamination', 'wet-coating'],
-    image: 'https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/unsplash-1516826957135-700dedea698c.jpg',
     summaryZh: '适合雨衣、户外外套等产品方向，可结合贴膜复合与湿法涂层形成防水透湿表现。',
     summaryEn: 'Suitable for rainwear and outdoor shells, combining lamination and wet coating for waterproof breathable performance.'
   },
@@ -92,7 +92,7 @@ export const products = [
       { zh: '通勤', en: 'URBAN', icon: 'city' }
     ],
     processes: ['dry-coating', 'roller-printing'],
-    image: 'https://images.unsplash.com/photo-1598550476439-6847785fcea6?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/unsplash-1598550476439-6847785fcea6.jpg',
     summaryZh: '面向环保再生系列开发，适合品牌可持续产品线与轻量通勤服装。',
     summaryEn: 'Developed for sustainable product lines and lightweight urban functional apparel.'
   },
@@ -117,7 +117,7 @@ export const products = [
       { zh: '休闲', en: 'CASUAL', icon: 'casual' }
     ],
     processes: ['calendering', 'transfer-coating'],
-    image: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1200&q=80',
+    image: '/images/stock/unsplash-1558618666-fcd25c85cd64.jpg',
     summaryZh: '围绕秋冬保暖与舒适穿着开发，可结合压光、转移涂层等工艺优化手感与外观。',
     summaryEn: 'A thermal comfort fabric for autumn and winter apparel, compatible with calendering and transfer coating.'
   }
@@ -126,20 +126,34 @@ export const products = [
 export type Product = (typeof products)[number];
 
 export const seriesLabels = {
-  windstorm: {
-    zh: '风暴山行',
-    en: 'WINDSTORM MOUNTAIN TREK'
-  },
-  'function-membrane': {
-    zh: '野行防透',
-    en: 'FUNCTION MEMBRANE'
-  },
-  'eco-fabric': {
-    zh: '源起自然',
-    en: 'ECO-FABRIC'
-  },
-  'tech-yarn': {
-    zh: '特纱匠造',
-    en: 'TECH YARN'
-  }
+  windstorm: { zh: '风暴山行', en: 'WINDSTORM MOUNTAIN TREK' },
+  'function-membrane': { zh: '野行防透', en: 'FUNCTION MEMBRANE' },
+  'eco-fabric': { zh: '源起自然', en: 'ECO-FABRIC' },
+  'tech-yarn': { zh: '特纱匠造', en: 'TECH YARN' },
+  softshell: { zh: '软壳', en: 'Softshell' },
+  'super-stretch': { zh: '超高弹', en: 'Super Stretch' },
+  turight: { zh: '涂睿特', en: 'TURIGHT' },
+  t66: { zh: 'T66', en: 'T66' },
+  'heat-storage': { zh: '蓄热', en: 'Heat Storage' },
+  'vibrant-color': { zh: '炫彩', en: 'Vibrant Color' },
+  'eco-friendly': { zh: '环保', en: 'Eco-Friendly' },
+  'ultra-light-shell': { zh: '超轻壳类', en: 'Ultra-Light Shell' },
+  wool: { zh: '羊毛', en: 'Wool' },
+  'industrial-workwear': { zh: '工装工业', en: 'Industrial Workwear' },
+  'bluesign-certified': { zh: '全链条蓝标认证', en: 'Bluesign Certified' },
+  bao: { zh: 'BAO', en: 'BAO' },
+  silk: { zh: 'SILK', en: 'SILK' },
+  'ultra-light-down': { zh: '超轻羽绒', en: 'Ultra-Light Down' },
+  nt: { zh: 'NT', en: 'NT' },
+  rt: { zh: 'RT', en: 'RT' },
+  zr: { zh: 'ZR', en: 'ZR' },
+  z: { zh: 'Z', en: 'Z' },
+  turishi: { zh: '涂睿仕', en: 'Turishi' },
+  's-series': { zh: 'S系列', en: 'S-Series' },
+  'taitan-si': { zh: '泰坦丝', en: 'Taitan Si' },
+  'h-series': { zh: 'H系列', en: 'H-Series' },
+  'boom-series': { zh: 'Boom系列', en: 'Boom Series' },
+  'z-q-zai': { zh: 'Z-Q仔', en: 'Z-Qzai' },
+  'kaodula-series': { zh: '考杜拉系列', en: 'Kaodula Series' },
+  tongdaobu: { zh: '通道布', en: 'Tongdaobu' },
 } as const;

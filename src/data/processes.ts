@@ -54,7 +54,7 @@ export const processes = [
     summaryZh: '通过涂层整理赋予面料防水、防风、手感、外观等功能表现，适用于多类功能性面料开发。',
     summaryEn: 'Dry coating enhances fabrics with water repellency, wind resistance, handfeel and surface appearance for functional textile development.',
     oneLineZh: '干法涂层是在基布表面连续施加涂层剂、经烘干固化形成功能层的后整理工艺，管的是表面功能，不是基布组织结构。',
-    heroImage: 'https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1516826957135-700dedea698c.jpg',
     applicationsZh: ['户外服装', '软壳面料', '轻量功能面料'],
     applicationsEn: ['Outdoor apparel', 'Softshell fabrics', 'Lightweight functional fabrics'],
     introZh: [
@@ -120,7 +120,7 @@ export const processes = [
     summaryZh: '适用于透湿、防水、防风等功能需求，可服务功能膜类和户外类产品开发。',
     summaryEn: 'Wet coating supports breathable, waterproof and windproof performance for membrane and outdoor fabric applications.',
     oneLineZh: '湿法涂层是以水或溶剂体系施加涂层剂、经凝固浴成膜的后整理工艺，做的是功能膜层，不是单纯表面涂覆。',
-    heroImage: 'https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1500530855697-b586d89ba3ee.jpg',
     applicationsZh: ['功能膜面料', '雨衣面料', '户外外套'],
     applicationsEn: ['Membrane fabrics', 'Rainwear fabrics', 'Outdoor shells'],
     introZh: [
@@ -186,7 +186,7 @@ export const processes = [
     summaryZh: '将功能膜、里布或其他材料与基布复合，形成复合型功能面料结构。',
     summaryEn: 'Lamination bonds functional membranes, linings or other materials with base fabrics to create composite functional textiles.',
     oneLineZh: '复合（贴合）是用胶或热熔方式把两层及以上材料结合为一体，做的是层间结合，不是单一面料整理。',
-    heroImage: 'https://images.unsplash.com/photo-1534269222346-5a896154c41d?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1534269222346-5a896154c41d.jpg',
     applicationsZh: ['防水透湿外套', '软壳', '复合功能面料'],
     applicationsEn: ['Waterproof breathable jackets', 'Softshell', 'Composite functional fabrics'],
     introZh: [
@@ -232,7 +232,7 @@ export const processes = [
     flowZh: ['材料匹配', '胶型选择', '复合贴合', '冷却稳定', '剥离测试', '成品复核'],
     flowEn: ['Material matching', 'Adhesive selection', 'Bonding', 'Cooling and stabilization', 'Peel testing', 'Final review'],
     capabilities: [
-      { labelZh: '结构方向', labelEn: 'Structure', valueZh: '2L / 2.5L / 3L 复合', valueEn: '2L / 2.5L / 3L composite structures' },
+      { labelZh: '结构方向', labelEn: 'Structure', valueZh: '2L / 2.5L / 3L 复合（2L 两层，面布+膜、里层裸露；2.5L 两层半，膜上印点或网格作保护层；3L 三层，面布+膜+针织里布）', valueEn: '2L / 2.5L / 3L composite structures (2L two-layer: face fabric + membrane, inner side exposed; 2.5L two-and-a-half layer: dotted or grid protective layer on the membrane; 3L three-layer: face fabric + membrane + knit lining)' },
       { labelZh: '功能方向', labelEn: 'Function', valueZh: '防水透湿 / 防风 / 保暖 / 舒适', valueEn: 'Waterproof breathable / Windproof / Thermal / Comfort' },
       { labelZh: '开发重点', labelEn: 'Focus', valueZh: '膜材、胶点、基布和用途匹配', valueEn: 'Match film, adhesive, fabric and end use' }
     ],
@@ -252,7 +252,7 @@ export const processes = [
     summaryZh: '通过转移方式实现表面效果与功能整理，适合对外观、触感和性能有复合要求的面料。',
     summaryEn: 'Transfer coating creates surface effects and functional finishes for fabrics requiring both appearance and performance.',
     oneLineZh: '转移涂层是先在离型辊上成膜、再转移到基布上的涂层方式，做的是膜层转移，不是直接刮涂。',
-    heroImage: 'https://images.unsplash.com/photo-1604719312566-8912e9227c6a?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1604719312566-8912e9227c6a.jpg',
     applicationsZh: ['功能时装', '仿皮效果', '户外休闲'],
     applicationsEn: ['Functional fashion', 'Leather-like effects', 'Outdoor casualwear'],
     introZh: [
@@ -318,7 +318,7 @@ export const processes = [
     summaryZh: '适合连续化表面整理与印花效果，可用于功能图案、视觉效果与表面处理。',
     summaryEn: 'Roller printing supports continuous surface finishing and visual effects for functional patterns and treatments.',
     oneLineZh: '辊筒印花是用雕刻辊把色浆或功能浆料印到面料上的加工方式，做的是图案与局部功能，不是满幅整理。',
-    heroImage: 'https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1542291026-7eec264c27ff.jpg',
     applicationsZh: ['涂层印花', '反光印花', '功能图案'],
     applicationsEn: ['Coating print', 'Reflective print', 'Functional patterns'],
     introZh: [
@@ -384,7 +384,7 @@ export const processes = [
     summaryZh: '适合样品开发、小批量验证和特定工艺测试，帮助缩短开发周期。',
     summaryEn: 'Mini wet coating supports sampling, small-batch validation and process testing to shorten development cycles.',
     oneLineZh: '小湿法是小批量湿法涂层试验，做的是工艺验证与打样，不是量产。',
-    heroImage: 'https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1581092580497-e0d23cbdf1dc.jpg',
     applicationsZh: ['打样开发', '小批量测试', '功能验证'],
     applicationsEn: ['Sampling', 'Small-batch testing', 'Function validation'],
     introZh: [
@@ -450,7 +450,7 @@ export const processes = [
     summaryZh: '通过压光改善面料表面光泽、密实度、手感和部分防绒、防风表现。',
     summaryEn: 'Calendering improves surface sheen, density, handfeel and selected downproof or wind-resistant performance.',
     oneLineZh: '压光（轧光）是用辊筒对织物施加压力与温度以改变表面光泽、手感与平整度，做的是物理整理，不是化学涂层。',
-    heroImage: 'https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1558618666-fcd25c85cd64.jpg',
     applicationsZh: ['防绒面料', '轻薄外套', '功能表面处理'],
     applicationsEn: ['Downproof fabrics', 'Lightweight jackets', 'Functional surface finishing'],
     introZh: [
@@ -519,7 +519,7 @@ export const extraProcessDetails: ProcessDetail[] = [
     en: 'Test Centre',
     summaryZh: 'TTK 检测中心配备完善的物理、化学和功能检测设备，支持面料开发全周期的指标测试、合规验证与质量追溯。',
     summaryEn: 'TTK Test Centre is equipped with comprehensive physical, chemical and functional testing facilities to support full-cycle fabric testing, compliance validation and quality traceability.',
-    heroImage: 'https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1581091226825-a6a2a5aee158.jpg',
     applicationsZh: ['质量检测', '合规验证', '研发支持'],
     applicationsEn: ['Quality testing', 'Compliance validation', 'R&D support'],
     introZh: [
@@ -584,16 +584,16 @@ export const extraProcessDetails: ProcessDetail[] = [
     en: 'Trading Dept.',
     summaryZh: 'TTK 贸易部负责全球功能性面料贸易业务，连接国内外品牌客户与供应链资源，提供从订单到交付的全链路服务。',
     summaryEn: 'TTK Trading Dept. manages global functional fabric trading, connecting international brand customers with supply resources across the full order-to-delivery chain.',
-    heroImage: 'https://images.unsplash.com/photo-1553413077-190dd305871c?auto=format&fit=crop&w=1800&q=80',
+    heroImage: '/images/stock/unsplash-1553413077-190dd305871c.jpg',
     applicationsZh: ['国际贸易', '品牌对接', '供应链协同'],
     applicationsEn: ['International trade', 'Brand partnerships', 'Supply chain coordination'],
     introZh: [
       '贸易部是 TTK 面向全球品牌客户和采购团队的服务窗口，覆盖从需求沟通、样品开发、订单执行到物流交付的全流程。',
-      '依托 TTK 自有的涂层、复合、压光等后整理产线，贸易部能够为海外客户提供从基布采购到功能整理的一站式交付方案。'
+      '依托 TTK 自有的涂层、复合等后整理产线；压光/轧光由集团体系内（含控股子公司）承接，贸易部能够为海外客户提供从基布采购到功能整理的一站式交付方案。'
     ],
     introEn: [
       'The Trading Dept. is the service interface for global brand customers and sourcing teams, covering communication, sample development, order execution and logistics. ',
-      'Backed by TTK\'s in-house coating, lamination and calendering lines, the Trading Dept. offers one-stop delivery from base fabric sourcing to finished functional textile.'
+      'Backed by TTK\'s in-house coating and lamination lines; calendering is delivered within the group system (including controlled subsidiaries), and the Trading Dept. offers one-stop delivery from base fabric sourcing to finished functional textile.'
     ],
     slides: [
       {

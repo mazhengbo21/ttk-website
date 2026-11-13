@@ -1,4 +1,4 @@
-﻿---
+---
 import TailwindLayout from '@/layouts/TailwindLayout.astro';
 import { getEnProcesses } from '@/lib/en-page-data';
 
@@ -16,9 +16,29 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: process.name, item: processUrl },
   ],
 };
+
+const faqs: Array<[string, string]> = [
+  ["What can the test centre evaluate?", "Water resistance (hydrostatic pressure and spray rating), moisture vapour transmission, wind resistance, peel strength, tear strength, tensile strength, colour fastness, wash fastness, abrasion resistance, and environmental compliance."],
+  ["Do you accept samples submitted from outside the company?", "The test centre primarily serves our own production lines and customer projects. Testing samples from outside the company requires advance confirmation of scheduling and scope of capability."],
+  ["Can the test plan be customised to a brand standard?", "Yes. Test plans are customised to the brand standards and test methods provided by the customer."],
+  ["Which standards systems do you work to?", "ISO, AATCC, ASTM, GB and FZ."],
+  ["What can the test data be used for?", "Judging compliance for target markets and diagnosing production problems, based on test data gathered independently of the production line."],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${processUrl}#faq`,
+  inLanguage: "en",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 ---
 
-<TailwindLayout locale="en" title={`${process.name} - TTK Department`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema]}>
+<TailwindLayout locale="en" title={`${process.name} - TTK Department`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema, faqSchema]}>
   <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
     <img class="absolute inset-0 h-full w-full object-cover opacity-35" src={process.image} alt={process.name} />
     <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
@@ -46,6 +66,23 @@ const breadcrumbSchema = {
           <p className="mb-4 text-sm text-[#5a6874]">For testing scope, submission process or cooperation details, please contact the department lead.</p>
           <a href="/en/contact/" className="inline-flex rounded bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">View contact</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">Frequently asked questions</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {faqs.map(([question, answer]) => (
+          <article class="ttk-card bg-white p-6">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>

@@ -16,8 +16,24 @@ export interface ResourceArticle {
   heroImage: string;
   bodyZh: string[];
   bodyEn: string[];
+  bodyHtmlZh?: string;
+  bodyHtmlEn?: string;
   tagsZh: string[];
   tagsEn: string[];
+  /** 文章 FAQ（对应 CMS article.faq-item 组件）；页面可见展示与 FAQPage 结构化数据同源 */
+  faqItems?: ResourceFaqItem[];
+  /** 关联工艺页 slug（如 lamination），用于 Article.about 指向 /xx/processes/<slug>/#service */
+  relatedProcessSlug?: string;
+  /** 内容实质更新日期，用于 Article.dateModified；留空则等于 date */
+  updatedDate?: string;
+}
+
+export interface ResourceFaqItem {
+  faqLocale: "zh" | "en";
+  question: string;
+  answer: string;
+  sortOrder: number;
+  isActive: boolean;
 }
 
 export const articles: ResourceArticle[] = [
@@ -29,7 +45,7 @@ export const articles: ResourceArticle[] = [
     titleEn: "TTK Tutaike at 2026 Spring International Textile Expo",
     summaryZh: "\u643A\u98CE\u66B4\u5C71\u884C\u3001\u91CE\u884C\u9632\u900F\u3001\u6E90\u8D77\u81EA\u7136\u3001\u7279\u7EB9\u5320\u9020\u56DB\u5927\u7CFB\u5217\u529F\u80FD\u9762\u6599\u4E0E\u6700\u65B0\u540E\u6574\u7406\u65B9\u6848\u53C2\u5C55\u3002",
     summaryEn: "Showcased four functional fabric series and latest finishing solutions at the expo.",
-    heroImage: "https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=1800&q=80",
+    heroImage: "/images/stock/unsplash-1516826957135-700dedea698c.jpg",
     bodyZh: [
       "TTK \u6D82\u6CF0\u514B\u4E8E 2026 \u5E744 \u6708\u53C2\u52A0\u4E86\u5728\u4E0A\u6D77\u4E3E\u529E\u7684\u56FD\u9645\u7EBD\u7EC7\u9762\u6599\u53CA\u8F85\u6599\u535A\u89C8\u4F1A\uFF0C\u96C6\u4E2D\u5C55\u793A\u4E86\u516C\u53F8\u5728\u529F\u80FD\u6027\u7EBD\u7EC7\u540E\u6574\u7406\u9886\u57DF\u7684\u6700\u65B0\u6210\u679C\u3002",
       "\u672C\u6B21\u5C55\u4F4D\u4EE5\u201C\u4E3A\u529F\u80FD\u800C\u751F\u201D\u4E3A\u4E3B\u9898\uFF0C\u901A\u8FC7\u98CE\u66B4\u5C71\u884C\u3001\u91CE\u884C\u9632\u900F\u3001\u6E90\u8D77\u81EA\u7136\u548C\u7279\u7EB9\u5320\u9020\u56DB\u5927\u7CFB\u5217\uFF0C\u5411\u56FD\u5185\u5916\u5BA2\u6237\u5448\u73B0\u4E86\u9632\u6C34\u3001\u900F\u6E7F\u3001\u9632\u98CE\u3001\u4FDD\u6696\u3001\u5F39\u529B\u3001\u73AF\u4FDD\u518D\u751F\u7B49\u591A\u79CD\u529F\u80FD\u65B9\u5411\u7684\u9762\u6599\u65B9\u6848\u3002",
@@ -51,7 +67,7 @@ export const articles: ResourceArticle[] = [
     titleEn: "TTK R&D and Testing Center Completes Expansion",
     summaryZh: "\u65B0\u589E\u819C\u6750\u6D4B\u8BD5\u3001\u73AF\u5883\u6A21\u62DF\u548C\u6279\u91CF\u6253\u6837\u80FD\u529B\uFF0C\u8FDB\u4E00\u6B65\u63D0\u5347\u4EA7\u54C1\u5F00\u53D1\u54CD\u5E94\u901F\u5EA6\u3002",
     summaryEn: "New capabilities in film testing, environmental simulation and batch sampling accelerate product development.",
-    heroImage: "https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?auto=format&fit=crop&w=1800&q=80",
+    heroImage: "/images/stock/unsplash-1581092580497-e0d23cbdf1dc.jpg",
     bodyZh: [
       "TTK \u6D82\u6CF0\u514B\u7814\u53D1\u68C0\u6D4B\u4E2D\u5FC3\u4E8E 2025 \u5E74\u5E95\u5B8C\u6210\u4E86\u8BBE\u5907\u4E0E\u5B9E\u9A8C\u5BA4\u7684\u5347\u7EA7\u6269\u5BB9\uFF0C\u65B0\u589E\u4E86\u591A\u79CD\u6D4B\u8BD5\u4EEA\u5668\u548C\u6253\u6837\u8BBE\u5907\u3002",
       "\u5728\u6D4B\u8BD5\u80FD\u529B\u65B9\u9762\uFF0C\u4E2D\u5FC3\u65B0\u589E\u4E86\u52A8\u6001\u900F\u6E7F\u3001\u4F4E\u6E29\u8010\u6298\u3001\u8010\u6C34\u538B\u548C\u6A21\u62DF\u7A7F\u7740\u73AF\u5883\u6D4B\u8BD5\uFF0C\u53EF\u4EE5\u66F4\u7CBE\u51C6\u5730\u8BC4\u4F30\u529F\u80FD\u9762\u6599\u7684\u5B9E\u9645\u4F7F\u7528\u8868\u73B0\u3002",

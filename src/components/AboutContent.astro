@@ -1,4 +1,4 @@
-﻿---
+---
 import type { Locale } from "@/data/site";
 
 interface Props {
@@ -10,37 +10,35 @@ const isZh = locale === "zh";
 const defaultCertSubZh = "质量管理体系";
 
 const zhContent = {
-  hero: { kicker: "ABOUT TTK", title: "为功能而生", sub: "二十余年纺织后整理经验，从坯布到成品一站式服务。" },
+  hero: { kicker: "ABOUT TTK", title: "为功能而生", sub: "二十余年纺织后整理经验，提供涂层、复合与功能整理的一站式服务。" },
   overview: {
     heading: "公司简介",
     body1: "吴江市涂泰克纺织后整理有限公司地处素有\u201C日出万匹，衣被天下\u201D之称的纺织名镇\u2014\u2014苏州盛泽，东临上海，北距苏州，南接杭州，交通便利快捷。",
     body2: "公司是一家拥有自营进出口权，并通过SGS认证的ISO 9001:2015质量管理体系企业，主要从事纺织品成品销售及各种后整理代工的纺织生产型企业。",
-    body3: "公司下属有坯布织造工厂、后整理涂层工厂、贴膜复合工厂、转移涂层工厂、铁牛滚涂印花工厂、精品烫金与小湿法工厂，同时拥有自己的贸易部门、采样中心、研发小组和检测中心，形成纺织产品一站式服务。"
+    body3: "公司设有后整理涂层工厂、贴膜复合工厂、转移涂层工厂、滚涂印花工厂、精品烫金与小湿法工厂，同时拥有贸易部门、采样中心、研发小组和检测中心，形成纺织后整理加工的一站式服务。"
   },
   history: { heading: "发展沿革" },
   capabilities: {
     heading: "核心能力",
-    sub: "一站式服务：从坯布织造到成品出货，全流程覆盖。",
+    sub: "一站式服务：从涂层、复合到功能整理，全流程覆盖。",
     items: [
       { label: "生产设备", value: "干法涂层机8台、湿法涂层机6台、复合机13台、转移涂层机3台、小湿法涂层机7台、精品烫膜机3台" },
-      { label: "织造能力", value: "占地8801平方米，倍捻机43台、喷水织机200台、分条整经机5套" },
       { label: "检测能力", value: "强力测试仪、静水压测试仪、透湿测试仪、泼水测试仪、织物分析仪器等全套检测设备" },
-      { label: "研发创新", value: "20余项专利，高新技术企业，苏州市健康环保户外运动功能性面料工程技术研究中心" },
-      { label: "合作伙伴", value: "杜邦(DUPONT)、科莱恩(CLARIANT)、3M、拓纳(TANREX)、亨斯迈(HUNTSMAN)、NANO-TEX等国际领先助剂企业" },
-      { label: "质量体系", value: "ISO 9001、ISO 14001、ISO 45001、OEKO-TEX、bluesign、GRS、GJB国军标" }
+      { label: "研发创新", value: "拥有多项专利，持续投入工艺研发与检测能力建设" },
+      { label: "合作伙伴", value: "与多家国际领先助剂与膜材企业建立合作关系" },
+      { label: "质量体系", value: "ISO 9001、ISO 14001、ISO 45001、GRS、RCS、bluesign® SYSTEM PARTNER、OEKO-TEX® STANDARD 100" }
     ]
   },
   depts: {
     heading: "部门架构",
-    sub: "九大部门协同运作，覆盖纺织后整理全产业链。",
+    sub: "八大专业部门协同运作，覆盖纺织后整理各环节。",
     deptList: [
-      { nameZh: "干法涂层部", nameEn: "Dry Coating Dept.", descZh: "透明、白色、彩色皮膜等外观，抗静水压1000-30000MM，透湿1000-8000g/m\u00B2\u00B724h，专业加工特氟龙三防、各类易去污、吸湿排汗、抗菌防霉、抗紫外线等功能。", descEn: "Transparent, white and colored film finishes with hydrostatic pressure 1000-30000mm and moisture permeability 1000-8000g/m\u00B2\u00B724h. Specializes in Teflon three-proofing, soil release, moisture absorption, anti-bacteria, anti-UV treatments." },
+      { nameZh: "干法涂层部", nameEn: "Dry Coating Dept.", descZh: "透明、白色、彩色皮膜等外观，专业加工特氟龙三防、各类易去污、吸湿排汗、抗紫外线等功能。", descEn: "Transparent, white and colored film finishes. Specializes in Teflon three-proofing, soil release, moisture absorption and anti-UV treatments." },
       { nameZh: "湿法涂层部", nameEn: "Wet Coating Dept.", descZh: "专业加工微多孔防水透湿面料（会呼吸的面料），轻便牢固、透湿透气、无异味、易保管，适用于各类功能性服装。", descEn: "Specializes in microporous waterproof breathable fabrics (breathing fabrics) \u2014 lightweight, firm, breathable, odor-free and easy to maintain for all kinds of functional clothing." },
       { nameZh: "贴膜复合部", nameEn: "Lamination Dept.", descZh: "从台湾引进五条专业复合生产线，复合TPU、PVC高亮膜、PVA、PTFE膜等，用于户外冲锋衣、滑雪服、登山服。", descEn: "Five professional lamination lines from Taiwan for TPU, PVC high-gloss film, PVA, PTFE film bonding for outdoor jackets, ski wear and mountaineering clothing." },
       { nameZh: "转移涂层与滚涂印花部", nameEn: "Transfer Coating & Roller Printing", descZh: "最新上线项目，国内领先水平，设备均由台湾进口，主要生产转移涂层面料、铁牛滚涂印花面料、感温涂层面料等。", descEn: "Our newest production project at domestic leading level, all machinery from Taiwan. Specializes in transfer coating fabrics, roller printing fabrics and temperature-sensing coating fabrics." },
       { nameZh: "小湿法层部", nameEn: "Small Microporous Coating", descZh: "适合样品开发、小批量验证和特定工艺测试，帮助客户缩短开发周期。", descEn: "Supports sampling, small-batch validation and process-specific testing to shorten development cycles." },
       { nameZh: "精品烫金部", nameEn: "Premium Foil Stamping", descZh: "三台精品烫膜机，提供高品质烫金加工服务。", descEn: "Three premium film hot-pressing machines delivering high-quality foil stamping finishing." },
-      { nameZh: "坯布织造部", nameEn: "Weaving Dept.", descZh: "占地8801平方米，配套倍捻车间、前道车间、喷水车间，43台倍捻机、200台喷水织机。", descEn: "8,801 sqm facility with double-twisting workshop, preceding workshop and water jet workshop, 43 double-twisting machines and 200 water jet looms." },
       { nameZh: "贸易部", nameEn: "Trading Dept.", descZh: "成品销售与贸易服务，专业外贸团队支持全球客户。", descEn: "Finished product sales and trade services with professional international trade team supporting global customers." },
       { nameZh: "检测中心", nameEn: "Test Centre", descZh: "引进专业织物检测人才，配齐强力、静水压、透湿、泼水、pH、水洗等全套检测设备。", descEn: "Professional fabric testing lab with full equipment for strength, hydrostatic pressure, moisture permeability, water repellent, pH and washing tests." }
     ]
@@ -56,10 +54,10 @@ const zhContent = {
       { year: "2012", event: "研发产品荣获专利7项" },
       { year: "2013", event: "荣获盛泽科技创新先进企业" },
       { year: "2015", event: "TTK贸易大楼建立，面料现货门市部建立，研发产品荣获专利9项" },
-      { year: "2016", event: "荣获高新技术企业、江苏省民营科技企业；研发产品荣获专利6项" },
+      { year: "2016", event: "研发产品累计获得专利6项" },
       { year: "2017", event: "TTK盛纺科技成立，户外科技功能成衣品牌 TicTak\u2122 创立" },
-      { year: "2018", event: "被评为\u201C军队物资二级\u201D采购供应商" },
-      { year: "2020", event: "成立医疗器械分公司" },
+      { year: "2018", event: "成衣部成立，面料产品订单同比增长约10%" },
+      { year: "2020", event: "扩建涂层与复合产线，提升批量交付能力" },
       { year: "2024", event: "复合二车间智能车间建成" }
     ]
   },
@@ -73,29 +71,28 @@ const zhContent = {
 };
 
 const enContent = {
-  hero: { kicker: "ABOUT TTK", title: "Born for Functions", sub: "Over 20 years of textile finishing expertise, one-stop service from greige fabric to finished product." },
+  hero: { kicker: "ABOUT TTK", title: "Born for Functions", sub: "Over 20 years of textile finishing expertise, delivering coating, lamination and functional finishing services." },
   overview: {
     heading: "Company Overview",
     body1: "Wujiang Tutaike Textiles & Finishing Co., Ltd. is located in Shengze, Suzhou \u2014 a famous textile town reputed as \u201Cproducing tens of thousands of bolt of cloth daily, clothing the world.\u201D",
     body2: "We are a textile manufacturing enterprise engaged in finished product sales and finishing manufacturing, with self-run import and export rights and ISO 9001:2015 quality management system certified by SGS.",
-    body3: "The company operates greige fabric weaving, coating, lamination, transfer coating, roller printing, foil stamping and small wet coating factories, along with its own trading department, sampling center, R&D team and test center \u2014 forming one-stop service for textile products."
+    body3: "The company operates coating, lamination, transfer coating, roller printing, foil stamping and small wet coating factories, along with its trading department, sampling center, R&D team and test center \u2014 forming one-stop textile finishing services."
   },
   history: { heading: "Development History" },
   capabilities: {
     heading: "Core Capabilities",
-    sub: "One-stop service: from greige weaving to finished product delivery, full process coverage.",
+    sub: "One-stop service: from coating and lamination to functional finishing, full process coverage.",
     items: [
       { label: "Production Equipment", value: "8 dry coating machines, 6 wet coating machines, 13 laminating machines, 3 transfer coating machines, 7 small wet coating machines, 3 premium film hot-pressing machines" },
-      { label: "Weaving Capacity", value: "8,801 sqm facility, 43 double-twisting machines, 200 water jet looms, 5 sectional warpers" },
       { label: "Testing Capability", value: "Full testing equipment including fabric strength tester, hydrostatic pressure tester, moisture permeability tester, water repellent tester" },
-      { label: "R&D Innovation", value: "Over 20 patents, High-tech Enterprise, Suzhou Outdoor Functional Fabric Engineering R&D Center" },
-      { label: "Partners", value: "DUPONT, CLARIANT, 3M, TANREX, HUNTSMAN, NANO-TEX, TEXCOTE and other world-leading finishing additive manufacturers" },
-      { label: "Quality System", value: "ISO 9001, ISO 14001, ISO 45001, OEKO-TEX, bluesign, GRS, GJB Military Standard" }
+      { label: "R&D Innovation", value: "Multiple patents, continuous investment in process R&D and testing capability" },
+      { label: "Partners", value: "Long-term cooperation with leading international finishing additive and membrane suppliers" },
+      { label: "Quality System", value: "ISO 9001, ISO 14001, ISO 45001, GRS, RCS, bluesign® SYSTEM PARTNER, OEKO-TEX® STANDARD 100" }
     ]
   },
   depts: {
     heading: "Departments",
-    sub: "Nine departments working together across the entire textile finishing chain.",
+    sub: "Eight specialized departments working together across textile finishing.",
     deptList: null
   },
   certs: {
@@ -109,10 +106,8 @@ const enContent = {
       { year: "2012", event: "7 patents awarded" },
       { year: "2013", event: "Won Shengze Technology Innovation Advanced Enterprise" },
       { year: "2015", event: "TTK trade building and fabric showroom established; 9 patents" },
-      { year: "2016", event: "Recognized as High-tech Enterprise and Jiangsu Private Sci-Tech Enterprise; 6 patents" },
+      { year: "2016", event: "6 patents awarded" },
       { year: "2017", event: "TTK Shengfang Sci-Tech established; outdoor apparel brand TicTak\u2122 founded" },
-      { year: "2018", event: "Rated Military Material Level 2 procurement supplier" },
-      { year: "2020", event: "Medical device branch established" },
       { year: "2024", event: "Smart workshop completed at Composite Factory 2" }
     ]
   },
@@ -131,10 +126,10 @@ const certIcons = [
   { zh: "ISO 14001", en: "ISO 14001", sub: "环境管理体系" },
   { zh: "ISO 45001", en: "ISO 45001", sub: "职业健康安全" },
   { zh: "OEKO-TEX", en: "OEKO-TEX", sub: "STANDARD 100" },
-  { zh: "bluesign\u00AE", en: "bluesign\u00AE", sub: "涂层与贴合认证" },
+  { zh: "bluesign\u00AE", en: "bluesign\u00AE", sub: "SYSTEM PARTNER" },
   { zh: "GRS", en: "GRS", sub: "全球回收标准" },
-  { zh: "ZDHC", en: "ZDHC", sub: "CleanChain" },
-  { zh: "GJB", en: "GJB", sub: "国军标认证" }
+  { zh: "RCS", en: "RCS", sub: "回收声明标准" },
+  { zh: "HIGG FEM", en: "HIGG FEM", sub: "环境模块" }
 ];
 
 ---
@@ -267,7 +262,7 @@ const certIcons = [
   place-items: center;
   min-height: 540px;
   overflow: hidden;
-  background: linear-gradient(90deg, rgba(0,31,97,0.92), rgba(0,31,97,0.54), rgba(0,31,97,0.22)), url("https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=2200&q=80") center/cover;
+  background: linear-gradient(90deg, rgba(0,31,97,0.92), rgba(0,31,97,0.54), rgba(0,31,97,0.22)), url("/images/stock/unsplash-1516826957135-700dedea698c.jpg") center/cover;
 }
 .about-hero-body {
   position: relative;

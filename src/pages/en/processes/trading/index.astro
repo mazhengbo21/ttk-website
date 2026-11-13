@@ -1,4 +1,4 @@
-﻿---
+---
 import TailwindLayout from '@/layouts/TailwindLayout.astro';
 import { getEnProcesses } from '@/lib/en-page-data';
 
@@ -16,9 +16,29 @@ const breadcrumbSchema = {
     { "@type": "ListItem", position: 3, name: process.name, item: processUrl },
   ],
 };
+
+const faqs: Array<[string, string]> = [
+  ["What does the Trading Department handle?", "A single service window for global brand customers and sourcing teams, covering requirement discussion, sample development, order execution and logistics delivery."],
+  ["Do you support small-volume orders?", "Yes. Sampling, trial orders and small-volume production can be arranged flexibly according to the project stage."],
+  ["How do we start working together?", "Through the contact page on our website, by phone on 400-600-1771, or by email at ttk@szttk.com.cn."],
+  ["What delivery support is provided?", "Base fabric sourcing and supply chain coordination, sampling and bulk production scheduling, export documentation, commodity inspection, and logistics and customs clearance support."],
+  ["How is quality controlled?", "In-process inspection, pre-shipment inspection, and coordinated handling of customer complaints."],
+];
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${processUrl}#faq`,
+  inLanguage: "en",
+  mainEntity: faqs.map(([question, answer]) => ({
+    "@type": "Question",
+    name: question,
+    acceptedAnswer: { "@type": "Answer", text: answer },
+  })),
+};
 ---
 
-<TailwindLayout locale="en" title={`${process.name} - TTK Department`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema]}>
+<TailwindLayout locale="en" title={`${process.name} - TTK Department`} description={process.summary} currentPage="processes" structuredData={[breadcrumbSchema, faqSchema]}>
   <section class="ttk-industrial-hero relative overflow-hidden bg-[#001f61] py-20 text-white md:py-28">
     <img class="absolute inset-0 h-full w-full object-cover opacity-35" src={process.image} alt={process.name} />
     <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
@@ -46,6 +66,23 @@ const breadcrumbSchema = {
           <p className="mb-4 text-sm text-[#5a6874]">For trade terms, sampling, order execution or delivery coordination, please contact the trading team.</p>
           <a href="/en/contact/" className="inline-flex rounded bg-[#a2d40a] px-5 py-3 text-sm font-bold text-[#001f61] hover:bg-[#8cb808]">View contact</a>
         </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-[#f5f7fb] py-16 md:py-20">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <div class="mb-10">
+        <p class="ttk-eyebrow mb-2">FAQ</p>
+        <h2 class="text-3xl font-black md:text-4xl">Frequently asked questions</h2>
+      </div>
+      <div class="grid gap-6 md:grid-cols-3">
+        {faqs.map(([question, answer]) => (
+          <article class="ttk-card bg-white p-6">
+            <h3 class="mb-2 font-bold">{question}</h3>
+            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
+          </article>
+        ))}
       </div>
     </div>
   </section>
