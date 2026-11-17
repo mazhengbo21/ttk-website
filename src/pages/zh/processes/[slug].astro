@@ -1,7 +1,8 @@
-﻿---
+---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import { getProcessFaqs } from "@/lib/cms";
 import { getZhProcesses } from "@/lib/zh-page-data";
+import { answerBlocksZh } from "@/data/process-answer-blocks";
 
 const processes = await getZhProcesses();
 const process = processes.find((item) => item.slug === Astro.params.slug);
@@ -19,6 +20,7 @@ const fallbackFaqs = [
   [`${process.name}如何与产品系列匹配？`, `TTK 会先判断产品应用场景，再结合基布材质和目标功能匹配工艺。户外防护、软壳、环保再生和特殊纱线产品可能采用不同的参数组合。`],
 ];
 const faqs = await getProcessFaqs(process.slug, "zh", fallbackFaqs);
+const answerBlocks = answerBlocksZh[process.slug] ?? [];
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
@@ -86,7 +88,10 @@ const breadcrumbSchema = {
       <div>
         <p class="ttk-eyebrow mb-2 text-[#a2d40a]">PROCESS DETAIL</p>
         <h1 class="mb-4 text-4xl font-black md:text-6xl">{process.name}</h1>
-        <p class="max-w-2xl text-lg leading-relaxed text-gray-300">{process.summary}</p>
+        {process.oneLineZh ? (
+          <p class="max-w-2xl text-lg font-bold leading-relaxed text-white" data-geo-summary>{process.oneLineZh}</p>
+        ) : null}
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-gray-400">{process.summary}</p>
       </div>
       <div class="ttk-hero-panel p-6">
         <p class="ttk-eyebrow mb-4 text-[#a2d40a]">PROCESS CARD</p>
@@ -158,6 +163,22 @@ const breadcrumbSchema = {
       </div>
     </div>
   </section>
+
+  {answerBlocks.length > 0 && (
+    <section class="bg-white py-16 md:py-20 border-b border-[#e2e8f0]">
+      <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <div class="mb-10">
+          <p class="ttk-eyebrow mb-2">SELECTION GUIDE</p>
+          <h2 class="text-3xl font-black md:text-4xl">选型与验收补充</h2>
+        </div>
+        <div class="max-w-4xl space-y-5">
+          {answerBlocks.map((paragraph) => (
+            <p class="leading-relaxed text-gray-600">{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 
   <section class="bg-white py-16 md:py-20">
     <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">

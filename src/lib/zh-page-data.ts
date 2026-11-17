@@ -26,11 +26,15 @@ export type ZhProductCard = {
   name: string;
   image: string;
   summary: string;
-  specs: string[];
+  specs: Array<{ label: string; value: string }>;
   features: string[];
   functionIcons: Array<{ label: string; en: string; icon: string }>;
   usageIcons: Array<{ label: string; en: string; icon: string }>;
-  processes: string[]; style3dUrl?: string;
+  processes: string[];
+  processString?: string;
+  style3dUrl?: string;
+  style3dFabricId?: string;
+  faqItems?: Array<[string, string]>;
 };
 
 export type ZhProcessCard = {
@@ -38,6 +42,7 @@ export type ZhProcessCard = {
   name: string;
   image: string;
   summary: string;
+  oneLineZh?: string;
   flow: string[];
   features: string[];
 };
@@ -55,11 +60,23 @@ export type ZhArticleCard = {
   summary: string;
   image: string;
   body: string[];
+  bodyHtml?: string;
   tags: string[];
+  faqItems?: Array<[string, string]>;
+  relatedProcessSlug?: string;
 };
 
 function compact(values: Array<string | undefined>) {
   return values.filter((value): value is string => Boolean(value?.trim()));
+}
+
+function buildSpecs(product: { composition?: string; weight?: string; yarn?: string; width?: string }) {
+  return [
+    { label: "材质", value: product.composition },
+    { label: "克重", value: product.weight },
+    { label: "纱支", value: product.yarn },
+    { label: "门幅", value: product.width },
+  ].filter((row): row is { label: string; value: string } => Boolean(row.value?.trim()));
 }
 
 function productSeriesName(series: string) {
@@ -68,6 +85,7 @@ function productSeriesName(series: string) {
 }
 
 function mapProduct(product: CmsProduct): ZhProductCard {
+  const processString = (product as Record<string, unknown>).processString;
   return {
     slug: product.slug,
     series: productSeriesName(product.series),
@@ -75,7 +93,7 @@ function mapProduct(product: CmsProduct): ZhProductCard {
     name: product.nameZh,
     image: product.image || fallbackProducts[0].image,
     summary: product.summaryZh,
-    specs: compact([product.composition, product.weight, product.yarn, product.width || product.density]),
+    specs: buildSpecs(product),
     features: product.functions.map((item) => item.zh).filter(Boolean),
     functionIcons: product.functions
       .map((item) => ({ label: item.zh, en: item.en, icon: item.icon }))
@@ -84,7 +102,13 @@ function mapProduct(product: CmsProduct): ZhProductCard {
       .map((item) => ({ label: item.zh, en: item.en, icon: item.icon }))
       .filter((item) => Boolean(item.label)),
     processes: product.processes.map((slug) => fallbackProcesses.find((item) => item.slug === slug)?.name || slug),
+    processString: typeof processString === "string" ? processString : "",
     style3dUrl: product.style3dUrl,
+    style3dFabricId: product.style3dFabricId,
+    faqItems: product.faqItems
+      ?.filter((item) => item.isActive && item.faqLocale === "zh")
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((item) => [item.question, item.answer] as [string, string]),
   };
 }
 
@@ -94,6 +118,7 @@ function mapProcess(process: CmsProcess): ZhProcessCard {
     name: process.zh,
     image: process.heroImage || fallbackProcesses[0].image,
     summary: process.summaryZh,
+    oneLineZh: process.oneLineZh,
     flow: process.flowZh?.length ? [...process.flowZh] : fallbackProcesses.find((item) => item.slug === process.slug)?.flow || [],
     features: process.capabilities?.length
       ? process.capabilities.map((item) => `${item.labelZh}: ${item.valueZh}`)
@@ -117,7 +142,13 @@ function mapArticle(article: CmsArticle): ZhArticleCard {
     summary: article.summaryZh,
     image: article.heroImage || fallbackArticles[0].image,
     body: article.bodyZh?.length ? [...article.bodyZh] : fallbackArticles.find((item) => item.slug === article.slug)?.body || [],
+    bodyHtml: article.bodyHtmlZh,
     tags: article.tagsZh?.length ? [...article.tagsZh] : [],
+    faqItems: (article.faqItems ?? [])
+      .filter((item) => item.isActive && item.faqLocale === "zh")
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((item) => [item.question, item.answer] as [string, string]),
+    relatedProcessSlug: article.relatedProcessSlug,
   };
 }
 
@@ -147,5 +178,3 @@ export async function getZhArticlesByCategory(category: string) {
 }
 
 export { fallbackProductSeries as productSeries };
-
-

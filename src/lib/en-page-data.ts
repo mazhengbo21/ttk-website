@@ -47,11 +47,14 @@ export type EnProductCard = {
   name: string;
   image: string;
   summary: string;
-  specs: string[];
+  specs: Array<{ label: string; value: string }>;
   features: string[];
   functionIcons: Array<{ label: string; en: string; icon: string }>;
   usageIcons: Array<{ label: string; en: string; icon: string }>;
-  processes: string[]; style3dUrl?: string;
+  processes: string[];
+  style3dUrl?: string;
+  style3dFabricId?: string;
+  faqItems?: Array<[string, string]>;
 };
 
 export type EnProcessCard = {
@@ -76,11 +79,23 @@ export type EnArticleCard = {
   summary: string;
   image: string;
   body: string[];
+  bodyHtml?: string;
   tags: string[];
+  faqItems?: Array<[string, string]>;
+  relatedProcessSlug?: string;
 };
 
 function compact(values: Array<string | undefined>) {
   return values.filter((value): value is string => Boolean(value?.trim()));
+}
+
+function buildSpecs(product: { composition?: string; weight?: string; yarn?: string; width?: string }) {
+  return [
+    { label: "Material", value: product.composition },
+    { label: "Weight", value: product.weight },
+    { label: "Structure", value: product.yarn },
+    { label: "Width", value: product.width },
+].filter((row): row is { label: string; value: string } => Boolean(row.value?.trim()));
 }
 
 function productSeriesName(series: string) {
@@ -109,7 +124,7 @@ function mapProduct(product: CmsProduct): EnProductCard {
     name: product.nameEn,
     image: product.image || fallbackProducts[0].image,
     summary: product.summaryEn,
-    specs: compact([product.composition, product.weight, product.yarn, product.width || product.density]),
+    specs: buildSpecs(product),
     features: product.functions.map((item) => item.en).filter(Boolean),
     functionIcons: product.functions
       .map((item) => ({ label: item.en || item.zh, en: item.en || item.zh, icon: item.icon }))
@@ -119,6 +134,11 @@ function mapProduct(product: CmsProduct): EnProductCard {
       .filter((item) => Boolean(item.label)),
     processes: product.processes.map(fallbackProcessName),
     style3dUrl: product.style3dUrl,
+    style3dFabricId: product.style3dFabricId,
+    faqItems: product.faqItems
+      ?.filter((item) => item.isActive && item.faqLocale === "en")
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((item) => [item.question, item.answer] as [string, string]),
   };
 }
 
@@ -153,7 +173,13 @@ function mapArticle(article: CmsArticle): EnArticleCard {
     summary: article.summaryEn,
     image: article.heroImage || fallback?.image || fallbackArticles[0].image,
     body: article.bodyEn?.length ? [...article.bodyEn] : fallback?.body || [],
+    bodyHtml: article.bodyHtmlEn,
     tags: article.tagsEn?.length ? [...article.tagsEn] : [],
+    faqItems: (article.faqItems ?? [])
+      .filter((item) => item.isActive && item.faqLocale === "en")
+      .sort((a, b) => a.sortOrder - b.sortOrder)
+      .map((item) => [item.question, item.answer] as [string, string]),
+    relatedProcessSlug: article.relatedProcessSlug,
   };
 }
 

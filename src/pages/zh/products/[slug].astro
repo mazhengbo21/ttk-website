@@ -1,15 +1,23 @@
-﻿---
+---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import FabricPreview from "@/components/FabricPreview.astro";
 import Style3DPreview from "@/components/Style3DPreview.astro";
 import { getProductFaqs, getProductQAs } from "@/lib/cms";
+import { resolveStyle3dPreviewUrl } from "@/lib/style3d";
+import { productDetailPath, resolveProductFromPathSegment } from "@/lib/product-links";
+import { seriesLabels } from "@/data/products";
 import { getZhProducts } from "@/lib/zh-page-data";
 
 const products = await getZhProducts();
-const product = products.find((item) => item.slug === Astro.params.slug);
+const product = resolveProductFromPathSegment(Astro.params.slug, products);
 
 if (!product) {
   return Astro.redirect("/zh/products/", 302);
+}
+
+const canonicalPath = productDetailPath("zh", product);
+if (Astro.url.pathname !== canonicalPath) {
+  return Astro.redirect(canonicalPath, 301);
 }
 
 const iconSvgMap: Record<string, string> = {
@@ -73,6 +81,46 @@ const processIconMap: Record<string, string> = {
   "贸易部": "local_shipping",
 };
 const getProcessIcon = (name: string) => processIconMap[name] || "precision_manufacturing";
+
+const seriesBannerGradients: Record<string, [string, string, string]> = {
+  windstorm: ['#0a1628','#1a3a6b','#2d5090'],
+  'function-membrane': ['#0d2818','#1a4a38','#2d6b55'],
+  'eco-fabric': ['#1a1208','#3d2d18','#5a4530'],
+  'tech-yarn': ['#1a1408','#4a3820','#7a5a30'],
+  softshell: ['#111827','#1e3a5f','#2d5a8a'],
+  'super-stretch': ['#1a0828','#3a1a5a','#5a2d8a'],
+  turight: ['#001133','#0d2d5a','#1a4a8a'],
+  t66: ['#1a1a1a','#3a3a3a','#5a5a5a'],
+  'heat-storage': ['#1a0d04','#3d2810','#6b4520'],
+  'vibrant-color': ['#1a0820','#3d1a3d','#6b2d5a'],
+  'eco-friendly': ['#081a0d','#1a3d25','#2d6b42'],
+  'ultra-light-shell': ['#0a1620','#1a3550','#2d557a'],
+  wool: ['#1a1408','#3a2d1a','#5a452d'],
+  'industrial-workwear': ['#0f1215','#2a3038','#404a55'],
+  'bluesign-certified': ['#001f28','#0d3d50','#1a5a78'],
+  bao: ['#0d0804','#2a1a0d','#4a3018'],
+  silk: ['#14120d','#2d2818','#4a3d2d'],
+  'ultra-light-down': ['#1a1812','#353028','#504838'],
+  nt: ['#14140d','#2d2a1a','#4a402d'],
+  rt: ['#1a1008','#3a2818','#5a4028'],
+  zr: ['#0a0a0a','#202020','#3a3a3a'],
+  z: ['#000000','#0d0d0d','#1a1a1a'],
+  turishi: ['#00123a','#0a2d5a','#15487a'],
+  's-series': ['#14161a','#2a3038','#404a55'],
+  'taitan-si': ['#0f1215','#2a3038','#45505a'],
+  'h-series': ['#140d08','#2d1d12','#4a3020'],
+  'boom-series': ['#1a0804','#3d1a0d','#6b2d14'],
+  'z-q-zai': ['#041a1a','#0d3a3a','#1a5a5a'],
+  'kaodula-series': ['#0f1408','#222d14','#384a22'],
+  tongdaobu: ['#0f1215','#252a30','#3a4248'],
+};
+const defaultBannerGradient: [string, string, string] = ['#001f61','#0d3b7a','#1a57a3'];
+const seriesKeyMap = Object.fromEntries(
+  Object.entries(seriesLabels).map(([k, v]) => [v.zh, k])
+);
+const seriesKey = seriesKeyMap[product.series];
+const [gFrom, gVia, gTo] = seriesBannerGradients[seriesKey] || defaultBannerGradient;
+
 const productFunctionIcons = product.functionIcons.length
   ? product.functionIcons
   : product.features.map((feature) => ({ label: feature, en: feature, icon: "waterproof" }));
@@ -85,7 +133,11 @@ const fabricPreview = product.slug === "recycled-functional-fabric"
     }
   : null;
 
-const productUrl = new URL(`/zh/products/${product.slug}/`, Astro.site).href;
+const productUrl = new URL(canonicalPath, Astro.site).href;
+const style3dPreviewUrl = await resolveStyle3dPreviewUrl({
+  fabricId: product.style3dFabricId,
+  fallbackUrl: product.style3dUrl,
+});
 const fallbackProductFaqs = [
   [
     `${product.name} 适合哪些应用场景？`,
@@ -100,7 +152,9 @@ const fallbackProductFaqs = [
     `请提供应用方向、数量、颜色、交期、目标功能和检测要求，TTK 销售团队将评估报价、打样交期和量产交付。`,
   ],
 ];
-const productFaqs = await getProductFaqs(product.slug, "zh", fallbackProductFaqs);
+const productFaqs = product.faqItems?.length
+  ? product.faqItems
+  : await getProductFaqs(product.slug, "zh", fallbackProductFaqs);
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -115,17 +169,18 @@ const productSchema = {
   },
   sku: product.code,
   mpn: product.code,
-  material: product.specs[0],
+  material: product.specs[0]?.value,
   category: `功能面料 > ${product.series}`,
   inLanguage: "zh-CN",
   provider: { "@id": new URL("#organization", Astro.site).href },
   manufacturer: { "@id": new URL("#organization", Astro.site).href },
   additionalProperty: [
-    ...product.specs.map((spec, index) => ({
+    ...product.specs.map((spec) => ({
       "@type": "PropertyValue",
-      name: ["材质", "克重", "纱支/结构", "门幅"][index] ?? "规格参数",
-      value: spec,
+      name: spec.label,
+      value: spec.value,
     })),
+    ...(product.processString ? [{ "@type": "PropertyValue", name: "工艺", value: product.processString }] : []),
     ...product.features.map((feature) => ({
       "@type": "PropertyValue",
       name: "功能特性",
@@ -169,18 +224,23 @@ const breadcrumbSchema = {
 <TailwindLayout locale="zh" title={`${product.name} - TTK 产品详情`} description={product.summary} currentPage="products" structuredData={[productSchema, faqSchema, breadcrumbSchema]}>
   <div class="bg-[#f5f5f7] min-h-screen">
 
-    <!-- Top: Series + Back -->
-    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pt-8 md:pt-12 pb-4 md:pb-6">
-      <div class="max-w-[1200px] mx-auto flex items-end gap-2">
-        <p class="text-[28px] md:text-[40px] font-bold text-[#a2d40a] leading-none">{product.series}</p>
-        <a href="/zh/products/" class="back-btn inline-flex items-center justify-center" aria-label="返回产品中心">
-          <svg width="20" height="20" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="back-mask"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#back-mask)"/></svg>
+    <!-- Top: Series Banner -->
+    <section class="relative overflow-hidden py-20 text-white md:py-28" style={`background-color: ${gFrom}; background-image: url(${product.image}); background-size: cover; background-position: center;`}>
+      <div class="absolute inset-0 opacity-30" style="background: radial-gradient(circle at 18% 18%, #a2d40a 0, transparent 28%), radial-gradient(circle at 82% 35%, #001a4d 0, transparent 34%);"></div>
+      <div class="absolute inset-0" style="background: rgba(0,0,0,0.45)"></div>
+      <div class="relative mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <a href="/zh/products/" class="inline-flex items-center gap-1.5 text-sm text-white/60 hover:text-white transition-colors mb-4">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+          返回产品中心
         </a>
+        <p class="mb-3 text-sm font-black tracking-[0.28em] text-[#a2d40a]">{seriesLabels[seriesKey]?.en || product.series}</p>
+        <h1 class="mb-5 max-w-4xl text-4xl font-black leading-tight md:text-6xl">{product.name}</h1>
+        <p class="max-w-3xl text-lg leading-relaxed text-white/76">{product.summary || `${product.series} 功能性面料解决方案`}</p>
       </div>
-    </div>
+    </section>
 
     <!-- Desktop: image + config panel -->
-    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pt-[90px] pb-8 md:pb-12 hidden md:block">
+    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pt-8 pb-8 md:pb-12 hidden md:block">
       <div class="flex items-start justify-center gap-10">
 
         <!-- Left: Background card + image (sticky) -->
@@ -202,7 +262,7 @@ const breadcrumbSchema = {
 
           <!-- Title -->
           <div class="mb-4">
-            <h1 class="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1d1d1f]">{product.name}</h1>
+            <h2 class="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1d1d1f]">{product.name}</h2>
             <p class="text-[15px] text-[#6e6e73] mt-1">{product.summary}</p>
           </div>
 
@@ -214,12 +274,18 @@ const breadcrumbSchema = {
                 <span class="text-[14px] text-[#6e6e73]">产品编号</span>
                 <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.code}</span>
               </div>
-              {product.specs.map((spec, index) => (
+              {product.specs.map((spec) => (
                 <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
-                  <span class="text-[14px] text-[#6e6e73]">{["材质", "克重", "纱支", "门幅"][index] || "规格"}</span>
-                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{spec}</span>
+                  <span class="text-[14px] text-[#6e6e73]">{spec.label}</span>
+                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{spec.value}</span>
                 </div>
               ))}
+              {product.processString && (
+                <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
+                  <span class="text-[14px] text-[#6e6e73]">工艺</span>
+                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.processString}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -280,7 +346,7 @@ const breadcrumbSchema = {
     </div>
 
     <!-- Mobile: stacked layout -->
-    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pt-[50px] pb-8 md:pb-12 block md:hidden">
+    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pt-6 pb-8 md:pb-12 block md:hidden">
       <div class="space-y-6">
 
         <!-- Card + image -->
@@ -296,7 +362,7 @@ const breadcrumbSchema = {
 
           <!-- Title -->
           <div class="mb-4">
-            <h1 class="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1d1d1f]">{product.name}</h1>
+            <h2 class="text-[28px] font-bold leading-[1.1] tracking-[-0.02em] text-[#1d1d1f]">{product.name}</h2>
             <p class="text-[15px] text-[#6e6e73] mt-1">{product.summary}</p>
           </div>
 
@@ -308,12 +374,18 @@ const breadcrumbSchema = {
                 <span class="text-[14px] text-[#6e6e73]">产品编号</span>
                 <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.code}</span>
               </div>
-              {product.specs.map((spec, index) => (
+              {product.specs.map((spec) => (
                 <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
-                  <span class="text-[14px] text-[#6e6e73]">{["材质", "克重", "纱支", "门幅"][index] || "规格"}</span>
-                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{spec}</span>
+                  <span class="text-[14px] text-[#6e6e73]">{spec.label}</span>
+                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{spec.value}</span>
                 </div>
               ))}
+              {product.processString && (
+                <div class="flex justify-between items-center border-b border-[#f0f0f0] pb-2.5 last:border-0 last:pb-0">
+                  <span class="text-[14px] text-[#6e6e73]">工艺</span>
+                  <span class="text-[15px] font-semibold text-[#1d1d1f] font-mono">{product.processString}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -411,24 +483,60 @@ const breadcrumbSchema = {
       </div>
     </div>
 
+    {style3dPreviewUrl ? (
+      <Style3DPreview
+        title={`${product.name} 3D 预览`}
+        url={style3dPreviewUrl}
+        description="通过 Style3D 在线查看面料纹理、悬垂与动态上身效果。"
+      />
+    ) : null}
+
     <!-- FAQ -->
-    <div style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);" class="pb-12 md:pb-16">
-      <div class="max-w-[1200px]">
-        <div class="mb-6">
-          <p class="text-[#a2d40a] text-[13px] font-semibold tracking-[0.15em] uppercase mb-1">FAQ</p>
-          <h2 class="text-lg font-semibold text-[#001f61] leading-tight">常见问题</h2>
+    <div class="pb-12 md:pb-16">
+      <div class="mb-6" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);">
+        <p class="mb-2 text-[12px] font-black uppercase tracking-[0.24em] text-[#a2d40a]">Product FAQ</p>
+        <h2 class="text-2xl font-black leading-tight text-[#001f61] md:text-3xl">产品选型常见问题</h2>
+      </div>
+      <div class="relative px-0">
+        <div class="faq-scroller overflow-x-auto scroll-smooth" style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overflow-y: visible;">
+          <div class="inline-flex gap-4 py-4" role="list" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);">
+            {productFaqs.map(([question, answer], index) => {
+              const faqIcons = [
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+              ];
+              const faqDecoIcons = [
+                '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+                '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+                '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+              ];
+              return (
+                <article class="snap-start shrink-0 w-[400px] h-[379.5px] relative flex flex-col rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1" role="listitem" style="box-shadow: 2px 4px 12px rgba(0,0,0,0.08);">
+                  <div class="px-10 pt-8 pb-8 flex flex-col h-full">
+                    <div class="flex items-center gap-3 mb-5">
+                      <span set:html={faqIcons[index % faqIcons.length]} />
+                      <span class="text-sm font-bold text-[#a2d40a] tracking-wider">{String(index + 1).padStart(2, "0")}</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-[#001f61] leading-snug">{question}</h3>
+                    <p class="text-base text-[#5a6874] mt-6 leading-[1.8] flex-1">{answer}</p>
+                  </div>
+                  <div class="absolute right-8 bottom-6 opacity-40" set:html={faqDecoIcons[index % faqDecoIcons.length]} />
+                </article>
+              );
+            })}
+          </div>
         </div>
-        <div class="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {productFaqs.map(([question, answer], index) => (
-            <article class="flex flex-col rounded-[18px] bg-white p-6 transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
-              <span class="material-symbols-outlined mb-3 text-2xl text-[#001f61]">{"help"}</span>
-              <h3 class="text-sm font-semibold leading-snug text-[#001f61] mb-3">{question}</h3>
-              <div class="flex-1 flex flex-col justify-end">
-                <span class="mb-1 block text-[10px] font-semibold text-[#a2d40a] uppercase tracking-wider">解答</span>
-                <p class="text-xs leading-relaxed text-[#6e6e73]">{answer}</p>
-              </div>
-            </article>
-          ))}
+        {productFaqs.length > 4 && (
+          <button class="faq-btn-prev scroll-btn left-0 opacity-0 pointer-events-none" aria-label="上一个">
+            <svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="faq-lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#faq-lm)"/></svg>
+          </button>
+          <button class="faq-btn-next scroll-btn right-0" aria-label="下一个">
+            <svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="faq-rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#faq-rm)"/></svg>
+          </button>
+          )}
         </div>
       </div>
     </div>
@@ -733,6 +841,33 @@ const breadcrumbSchema = {
       background: #e8e8ed;
       color: #1d1d1f;
     }
+    .faq-scroller::-webkit-scrollbar { display: none; }
+    .scroll-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 10;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 56px;
+      height: 56px;
+      padding: 0;
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      transition: all 0.16s cubic-bezier(.4,0,.6,1);
+    }
+    .scroll-btn.left-0 { left: 12px; }
+    .scroll-btn.right-0 { right: 12px; }
+    .scroll-btn:hover { transform: translateY(-50%) scale(1.06); }
+    .scroll-btn:hover svg path { fill: rgba(162, 212, 10, 0.68) !important; }
+    .scroll-btn svg {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      transition: all 0.16s cubic-bezier(.4,0,.6,1);
+    }
   </style>
 
 <script>
@@ -941,4 +1076,30 @@ const breadcrumbSchema = {
       });
     }
   });
+
+  (function() {
+    var container = document.querySelector('.faq-scroller');
+    var prev = document.querySelector('.faq-btn-prev');
+    var next = document.querySelector('.faq-btn-next');
+    if (!container || !prev || !next) return;
+
+  function scrollBy(dir) {
+    container.scrollBy({ left: dir * 416 * 4, behavior: 'smooth' });
+  }
+
+    function updateButtons() {
+      var atStart = container.scrollLeft <= 2;
+      var atEnd = container.scrollLeft >= container.scrollWidth - container.clientWidth - 2;
+      prev.style.opacity = atStart ? '0' : '1';
+      prev.style.pointerEvents = atStart ? 'none' : 'auto';
+      next.style.opacity = atEnd ? '0' : '1';
+      next.style.pointerEvents = atEnd ? 'none' : 'auto';
+    }
+
+    prev.addEventListener('click', function() { scrollBy(-1); });
+    next.addEventListener('click', function() { scrollBy(1); });
+    container.addEventListener('scroll', updateButtons);
+    window.addEventListener('resize', updateButtons);
+    updateButtons();
+  })();
 </script>

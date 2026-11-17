@@ -1,0 +1,242 @@
+---
+/**
+ * 功能整理 / 复合 页面模板（P0 11 页体系）· 7 段骨架
+ *
+ * 一个组件渲染全部 piece 页（route=function|process）。
+ * 数据来源：@/data/piece-pages.ts
+ * 同源约定：可见 FAQ 与 FAQPage JSON-LD 由同一个 faq 数组生成。
+ */
+import TailwindLayout from "@/layouts/TailwindLayout.astro";
+import type { PiecePage } from "@/data/piece-pages";
+import { answerBlocksZh } from "@/data/process-answer-blocks";
+
+interface Props {
+  piece: PiecePage;
+  locale: "zh" | "en";
+  /** 对侧语言页未上线时传 false，避免 hreflang 指向 404 */
+  hasAlternate?: boolean;
+}
+
+const { piece, locale, hasAlternate = false } = Astro.props as Props;
+const isZh = locale === "zh";
+const site = Astro.site ?? new URL("https://www.szttk.com.cn");
+const answerBlocks = answerBlocksZh[piece.slug] ?? [];
+
+const routePrefix = piece.route === "function" ? "function" : "processes";
+const pageUrl = new URL(`/${locale}/${routePrefix}/${piece.slug}/`, site).href;
+const hubUrl = new URL(`/${locale}/${routePrefix}/`, site).href;
+const hubName = piece.route === "function" ? (isZh ? "功能整理" : "Functional Finishing") : isZh ? "工艺中心" : "Processes";
+
+const name = piece.nameZh;
+const title = `${name} - TTK`;
+const description = piece.summaryZh;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "@id": `${pageUrl}#breadcrumb`,
+  inLanguage: isZh ? "zh-CN" : "en",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: isZh ? "首页" : "Home", item: new URL(`/${locale}/`, site).href },
+    { "@type": "ListItem", position: 2, name: hubName, item: hubUrl },
+    { "@type": "ListItem", position: 3, name, item: pageUrl },
+  ],
+};
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": `${pageUrl}#service`,
+  name: `${name}服务`,
+  serviceType: name,
+  description,
+  inLanguage: isZh ? "zh-CN" : "en",
+  provider: { "@id": new URL("#organization", site).href },
+  areaServed: ["中国", "全球"],
+  audience: { "@type": "BusinessAudience", name: "功能性纺织面料品牌、采购与开发团队" },
+  mainEntityOfPage: pageUrl,
+};
+
+const faqSchema =
+  piece.faq.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "@id": `${pageUrl}#faq`,
+        inLanguage: isZh ? "zh-CN" : "en",
+        mainEntity: piece.faq.map((item) => ({
+          "@type": "Question",
+          name: item.qZh,
+          acceptedAnswer: { "@type": "Answer", text: item.aZh },
+        })),
+      }
+    : null;
+
+const howToSchema =
+  piece.howToStepsZh && piece.howToStepsZh.length > 0
+    ? {
+        "@context": "https://schema.org",
+        "@type": "HowTo",
+        "@id": `${pageUrl}#howto`,
+        name: `${name}流程`,
+        description,
+        inLanguage: isZh ? "zh-CN" : "en",
+        step: piece.howToStepsZh.map((s, i) => ({ "@type": "HowToStep", position: i + 1, name: s, text: s })),
+      }
+    : null;
+
+const articleSchema = {
+  "@context": "https://schema.org",
+  "@type": "Article",
+  "@id": `${pageUrl}#article`,
+  headline: name,
+  description,
+  ...(piece.heroImage ? { image: new URL(piece.heroImage, site).href } : {}),
+  datePublished: piece.publishedAt,
+  dateModified: piece.updatedAt,
+  author: { "@id": new URL("#organization", site).href },
+  publisher: { "@id": new URL("#organization", site).href },
+  mainEntityOfPage: pageUrl,
+  inLanguage: isZh ? "zh-CN" : "en",
+};
+
+const structuredData = [serviceSchema, breadcrumbSchema, ...(faqSchema ? [faqSchema] : []), ...(howToSchema ? [howToSchema] : []), articleSchema];
+---
+
+<TailwindLayout locale={locale} title={title} description={description} currentPage={piece.route === "function" ? "processes" : "processes"} structuredData={structuredData} hasAlternate={hasAlternate}>
+  <!-- 1 · Hero + 一句话结论 -->
+  <section class="bg-[#001f61] py-20 text-white md:py-28">
+    <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+      <p class="mb-2 text-sm font-bold tracking-widest text-[#a2d40a]">{piece.route === "function" ? "FUNCTIONAL FINISHING" : "PROCESS DETAIL"}</p>
+      <h1 class="mb-4 text-4xl font-black md:text-6xl">{name}</h1>
+      <p class="mb-4 max-w-3xl text-lg font-bold leading-relaxed text-white" data-geo-summary>{piece.oneLineZh}</p>
+      <p class="max-w-3xl leading-relaxed text-gray-300">{piece.summaryZh}</p>
+      {piece.heroImageNoteZh && (
+        <div class="mt-8 flex min-h-[110px] max-w-3xl items-center justify-center rounded-2xl border border-dashed border-white/30 bg-white/5 p-6 text-center text-sm text-gray-300">
+          {piece.heroImageNoteZh}
+        </div>
+      )}
+      {piece.heroImage && (
+        <img src={piece.heroImage} alt={piece.heroImageAltZh ?? ""} width="800" height="800" loading="eager" decoding="async" class="mt-8 w-full max-w-xl rounded-2xl border border-white/10 shadow-lg" />
+      )}
+    </div>
+  </section>
+
+  <!-- 2..n · 正文各段 -->
+  {piece.sections.map((section, si) => (
+    <section class:list={["py-14 md:py-16", si % 2 === 0 ? "bg-white" : "bg-[#f5f7fb]"]} data-geo-section={section.key}>
+      <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">{section.eyebrowZh}</p>
+        <h2 class="mb-8 text-3xl font-black md:text-4xl">{section.titleZh}</h2>
+        <div class="space-y-5">
+          {section.blocks.map((block) => (
+            <>
+              {block.textZh && <p class="max-w-4xl leading-relaxed text-gray-600">{block.textZh}</p>}
+              {block.listZh && block.listZh.length > 0 && (
+                <ul class="max-w-4xl space-y-3">
+                  {block.listZh.map((item) => (
+                    <li class="flex gap-3 rounded-xl border border-[#e2e8f0] bg-white p-4 text-sm leading-relaxed text-[#4a5568]">
+                      <span class="font-mono text-[#a2d40a]">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+              {block.table && (
+                <div class="overflow-x-auto rounded-2xl border border-gray-100 bg-white shadow-sm">
+                  <table class="w-full min-w-[640px] border-collapse text-left text-sm">
+                    <caption class="sr-only">{section.titleZh}</caption>
+                    <thead class="bg-[#001f61] text-white">
+                      <tr>
+                        {block.table.headZh.map((h) => (
+                          <th scope="col" class="p-4 font-black">{h}</th>
+                        ))}
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {block.table.rowsZh.map((row) => (
+                        <tr class="border-t border-gray-100">
+                          {row.map((cell, ci) => (
+                            ci === 0
+                              ? <th scope="row" class="p-4 text-left font-black text-[#001f61]">{cell}</th>
+                              : <td class="p-4 text-gray-600">{cell}</td>
+                          ))}
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
+              {block.noteZh && <p class="max-w-4xl text-sm leading-relaxed text-gray-500">{block.noteZh}</p>}
+              {block.imageNoteZh && (
+                <div class="flex min-h-[120px] max-w-4xl items-center justify-center rounded-2xl border border-dashed border-[#cbd5e1] bg-[#f8fafc] p-6 text-center text-sm text-gray-400">
+                  {block.imageNoteZh}
+                </div>
+              )}
+              {block.imageSrc && (
+                <figure class="max-w-4xl overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-sm">
+                  <img src={block.imageSrc} alt={block.imageAltZh ?? ""} width="800" height="800" loading="lazy" decoding="async" class="h-auto w-full" />
+                  {block.imageCaptionZh && <figcaption class="p-4 text-sm text-gray-500">{block.imageCaptionZh}</figcaption>}
+                </figure>
+              )}
+            </>
+          ))}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {answerBlocks.length > 0 && (
+    <section class="py-14 md:py-16 bg-white" data-geo-section="answer-blocks">
+      <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">SELECTION GUIDE</p>
+        <h2 class="mb-8 text-3xl font-black md:text-4xl">选型与验收补充</h2>
+        <div class="space-y-5">
+          {answerBlocks.map((paragraph) => (
+            <p class="max-w-4xl leading-relaxed text-gray-600">{paragraph}</p>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- FAQ -->
+  {piece.faq.length > 0 && (
+    <section class="bg-white py-14 md:py-16" data-geo-section="faq">
+      <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <p class="mb-2 text-xs font-bold tracking-widest text-[#001f61]">FAQ</p>
+        <h2 class="mb-8 text-3xl font-black md:text-4xl">常见问题</h2>
+        <div class="grid gap-6 md:grid-cols-2">
+          {piece.faq.map((item) => (
+            <article class="rounded-2xl border border-[#e2e8f0] bg-[#f5f7fb] p-6">
+              <h3 class="mb-2 font-bold">{item.qZh}</h3>
+              <p class="text-sm leading-relaxed text-[#4a5568]">{item.aZh}</p>
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <!-- 相关内链 -->
+  {piece.related.length > 0 && (
+    <section class="bg-[#f5f7fb] py-14 md:py-16" data-geo-section="related">
+      <div class="mx-auto max-w-[1440px] px-4 md:px-6 lg:px-16">
+        <h2 class="mb-6 text-2xl font-black text-[#001f61]">相关阅读</h2>
+        <div class="flex flex-wrap gap-3">
+          {piece.related.map((item) =>
+            item.pending ? (
+              <span class="rounded-full border border-dashed border-[#cbd5e1] px-5 py-3 text-sm font-semibold text-gray-400">
+                {item.labelZh}（待建）
+              </span>
+            ) : (
+              <a class="rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#001f61] transition-all duration-150 hover:bg-[#001f61] hover:text-white" href={item.href}>
+                {item.labelZh}
+              </a>
+            )
+          )}
+        </div>
+      </div>
+    </section>
+  )}
+</TailwindLayout>

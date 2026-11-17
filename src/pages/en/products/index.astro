@@ -1,15 +1,54 @@
-﻿---
+---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import ProductMiniIcons from "@/components/ProductMiniIcons.astro";
 import { getEnProducts, productSeries } from "@/lib/en-page-data";
+import { productDetailPath } from "@/lib/product-links";
 
 const allProducts = await getEnProducts();
+const searchQuery = (Astro.url.searchParams.get("q") || "").trim();
+const normalizedSearchQuery = searchQuery.toLowerCase();
+const searchableProducts = normalizedSearchQuery
+  ? allProducts.filter((product) =>
+      [
+        product.name,
+        product.code,
+        product.series,
+        product.summary,
+        ...product.specs.map((item) => item.value),
+        ...product.features,
+        ...product.processes,
+        ...product.functionIcons.map((item) => item.label),
+        ...product.usageIcons.map((item) => item.label),
+      ]
+        .join(" ")
+        .toLowerCase()
+        .includes(normalizedSearchQuery)
+    )
+  : allProducts;
 
 // Pagination
 const pageSize = 21;
 const currentPage = parseInt(Astro.url.searchParams.get("page") || "1") || 1;
-const totalPages = Math.ceil(allProducts.length / pageSize);
-const products = allProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+const totalPages = Math.ceil(searchableProducts.length / pageSize);
+const products = searchableProducts.slice((currentPage - 1) * pageSize, currentPage * pageSize);
+const pageHref = (page: number) => {
+  const params = new URLSearchParams();
+  if (searchQuery) params.set("q", searchQuery);
+  if (page > 1) params.set("page", String(page));
+  const qs = params.toString();
+  return `/en/products/${qs ? `?${qs}` : ""}`;
+};
+const paginationPages = () => {
+  const range = 2;
+  const pages: (number | "…")[] = [];
+  if (totalPages <= range * 2 + 5) return Array.from({ length: totalPages }, (_, i) => i + 1);
+  pages.push(1);
+  if (currentPage > range + 2) { pages.push("…") } else { for (let i = 2; i < currentPage - range; i++) pages.push(i) }
+  for (let i = Math.max(2, currentPage - range); i <= Math.min(totalPages - 1, currentPage + range); i++) pages.push(i);
+  if (currentPage < totalPages - range - 1) { pages.push("…") } else { for (let i = currentPage + range + 1; i < totalPages; i++) pages.push(i) }
+  pages.push(totalPages);
+  return pages;
+};
 
 const productMiniIconItems = (product: (typeof products)[number]) =>
   [
@@ -54,6 +93,28 @@ const productMiniIconItems = (product: (typeof products)[number]) =>
       </aside>
 
       <div id="products">
+        <form class="mb-4" action="/en/products/" method="get">
+          <label class="sr-only" for="product-search">Search products</label>
+          <div class="relative flex items-center rounded-full border border-[#e2e8f0] bg-white px-4 py-2.5 transition-all duration-200 focus-within:border-[#a2d40a] focus-within:shadow-[0_0_0_3px_rgba(162,212,10,0.2)]">
+            <span class="material-symbols-outlined mr-2 text-[20px] text-[#8a96a3]">search</span>
+            <input
+              id="product-search"
+              class="min-w-0 flex-1 bg-transparent text-sm text-[#1d1d1f] outline-none placeholder:text-[#8a96a3]"
+              name="q"
+              type="text"
+              value={searchQuery}
+              placeholder="Search product name, code, function..."
+            />
+            {searchQuery ? (
+              <a href="/en/products/" class="material-symbols-outlined ml-1 cursor-pointer text-[18px] text-[#8a96a3] hover:text-[#001f61]" title="Clear">close</a>
+            ) : null}
+          </div>
+        </form>
+        {searchQuery ? (
+          <p class="mb-6 text-sm text-[#5a6874]">
+            Search “<strong class="text-[#001f61]">{searchQuery}</strong>” found <strong class="text-[#001f61]">{searchableProducts.length}</strong> products
+          </p>
+        ) : null}
         <div class="mb-8 grid gap-4 md:grid-cols-4">
           {productSeries.map((series) => (
             <article class="ttk-tech-card bg-[#f5f7fb] p-5">
@@ -65,7 +126,11 @@ const productMiniIconItems = (product: (typeof products)[number]) =>
         </div>
         <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
           {products.map((product) => (
-            <a href={`/en/products/${product.slug}/`} class="ttk-tech-card group flex h-[500px] flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1">
+            <a
+              href={productDetailPath("en", product)}
+              class="ttk-tech-card group flex h-[500px] flex-col overflow-hidden rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1"
+              data-search={[product.name, product.code, product.series, product.summary, ...product.specs.map((item) => item.value), ...product.features, ...product.processes].join(' ').toLowerCase()}
+            >
               <div class="shrink-0 px-7 pt-7">
                 <div class="mb-2 flex items-center justify-between">
                   <p class="text-xs font-semibold text-[#a2d40a] uppercase tracking-wider">{product.series}</p>
@@ -87,13 +152,15 @@ const productMiniIconItems = (product: (typeof products)[number]) =>
         {totalPages > 1 && (
           <div class="mt-12 flex items-center justify-center gap-2">
             {currentPage > 1 && (
-              <a href={`/en/products/?page=${currentPage - 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+              <a href={pageHref(currentPage - 1)} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
                 ← Previous
               </a>
             )}
-            {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            {paginationPages().map((page) => page === "…" ? (
+              <span class="px-2 text-sm text-[#8a96a3]">…</span>
+            ) : (
               <a
-                href={`/en/products/?page=${page}`}
+                href={pageHref(page)}
                 class={`rounded-lg border px-3 py-2 text-sm font-semibold transition-all ${
                   page === currentPage
                     ? "border-[#001f61] bg-[#001f61] text-white"
@@ -104,13 +171,21 @@ const productMiniIconItems = (product: (typeof products)[number]) =>
               </a>
             ))}
             {currentPage < totalPages && (
-              <a href={`/en/products/?page=${currentPage + 1}`} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
+              <a href={pageHref(currentPage + 1)} class="rounded-lg border border-[#e2e8f0] bg-white px-4 py-2 text-sm font-semibold text-[#001f61] transition-all hover:bg-[#f5f7fb]">
                 Next →
               </a>
             )}
-            <span class="ml-4 text-xs text-[#8a96a3]">{allProducts.length} products, {totalPages} pages</span>
+            <span class="ml-4 text-xs text-[#8a96a3]">{searchableProducts.length} products, {totalPages} pages</span>
           </div>
         )}
+
+        {searchableProducts.length === 0 ? (
+          <div class="rounded-[18px] bg-[#f5f7fb] py-16 text-center">
+            <span class="material-symbols-outlined mb-4 text-5xl text-[#d0d5dd]">search_off</span>
+            <p class="text-lg font-semibold text-[#5a6874]">No matching products</p>
+            <p class="mt-1 text-sm text-[#8a96a3]">Try another product code, function or series.</p>
+          </div>
+        ) : null}
       </div>
     </div>
   </section>

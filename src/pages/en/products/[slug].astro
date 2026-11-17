@@ -1,15 +1,22 @@
-﻿---
+---
 import TailwindLayout from "@/layouts/TailwindLayout.astro";
 import FabricPreview from "@/components/FabricPreview.astro";
 import Style3DPreview from "@/components/Style3DPreview.astro";
 import { getProductFaqs, getProductQAs } from "@/lib/cms";
+import { resolveStyle3dPreviewUrl } from "@/lib/style3d";
+import { productDetailPath, resolveProductFromPathSegment } from "@/lib/product-links";
 import { getEnProducts } from "@/lib/en-page-data";
 
 const products = await getEnProducts();
-const product = products.find((item) => item.slug === Astro.params.slug);
+const product = resolveProductFromPathSegment(Astro.params.slug, products);
 
 if (!product) {
   return Astro.redirect("/en/products/", 302);
+}
+
+const canonicalPath = productDetailPath("en", product);
+if (Astro.url.pathname !== canonicalPath) {
+  return Astro.redirect(canonicalPath, 301);
 }
 
 const iconSvgMap: Record<string, string> = {
@@ -72,7 +79,11 @@ const fabricPreview = product.slug === "recycled-functional-fabric"
     }
   : null;
 
-const productUrl = new URL(`/en/products/${product.slug}/`, Astro.site).href;
+const productUrl = new URL(canonicalPath, Astro.site).href;
+const style3dPreviewUrl = await resolveStyle3dPreviewUrl({
+  fabricId: product.style3dFabricId,
+  fallbackUrl: product.style3dUrl,
+});
 const fallbackProductFaqs = [
   [
     `What applications is ${product.name} suitable for?`,
@@ -87,7 +98,9 @@ const fallbackProductFaqs = [
     `Please provide application, quantity, color, lead time, target functions and testing requirements. The TTK sales team will evaluate quotation, sampling lead time and bulk delivery.`,
   ],
 ];
-const productFaqs = await getProductFaqs(product.slug, "en", fallbackProductFaqs);
+const productFaqs = product.faqItems?.length
+  ? product.faqItems
+  : await getProductFaqs(product.slug, "en", fallbackProductFaqs);
 const productSchema = {
   "@context": "https://schema.org",
   "@type": "Product",
@@ -102,17 +115,18 @@ const productSchema = {
   },
   sku: product.code,
   mpn: product.code,
-  material: product.specs[0],
+  material: product.specs[0]?.value,
   category: `Functional Fabric > ${product.series}`,
   inLanguage: "en",
   provider: { "@id": new URL("#organization", Astro.site).href },
   manufacturer: { "@id": new URL("#organization", Astro.site).href },
   additionalProperty: [
-    ...product.specs.map((spec, index) => ({
+    ...product.specs.map((spec) => ({
       "@type": "PropertyValue",
-      name: ["Material", "Weight", "Structure", "Width"][index] ?? "Specification",
-      value: spec,
+      name: spec.label,
+      value: spec.value,
     })),
+    ...(product.processString ? [{ "@type": "PropertyValue", name: "Process", value: product.processString }] : []),
     ...product.features.map((feature) => ({
       "@type": "PropertyValue",
       name: "Function",
@@ -177,12 +191,18 @@ const breadcrumbSchema = {
         <h1 class="mb-4 text-4xl font-black md:text-5xl">{product.name}</h1>
         <p class="mb-6 text-lg leading-relaxed text-gray-600">{product.summary}</p>
         <div class="ttk-spec-grid mb-6">
-          {product.specs.map((spec, index) => (
+          {product.specs.map((spec) => (
             <div class="ttk-spec-cell">
-              <span class="ttk-spec-label">{["Material", "Weight", "Structure", "Width"][index] || "Spec"}</span>
-              <strong class="ttk-spec-value">{spec}</strong>
+              <span class="ttk-spec-label">{spec.label}</span>
+              <strong class="ttk-spec-value">{spec.value}</strong>
             </div>
           ))}
+          {product.processString && (
+            <div class="ttk-spec-cell">
+              <span class="ttk-spec-label">Process</span>
+              <strong class="ttk-spec-value ttk-mono">{product.processString}</strong>
+            </div>
+          )}
         </div>
         <div class="feature-icon-board hero-icons mb-8">
           <div class="feature-icon-section">
@@ -225,10 +245,10 @@ const breadcrumbSchema = {
 
   
 
-  {product.style3dUrl ? (
+  {style3dPreviewUrl ? (
     <Style3DPreview
       title={`${product.name} 3D Preview`}
-      url={product.style3dUrl}
+      url={style3dPreviewUrl}
       description="View fabric texture, drape and dynamic behavior from multiple angles."
     />
   ) : null}
@@ -325,17 +345,52 @@ const breadcrumbSchema = {
         })()
       }
 
-      <div class="mb-10">
-        <p class="ttk-eyebrow mb-2">PRODUCT FAQ</p>
-        <h2 class="text-3xl font-black md:text-4xl">Product Selection FAQ</h2>
-      </div>
-      <div class="grid gap-6 md:grid-cols-3">
-        {productFaqs.map(([question, answer]) => (
-          <article class="ttk-card p-6">
-            <h3 class="mb-2 font-bold">{question}</h3>
-            <p class="text-sm leading-relaxed text-[#4a5568]">{answer}</p>
-          </article>
-        ))}
+      <div class="mb-8">
+        <div class="mb-6">
+          <p class="mb-2 text-[12px] font-black uppercase tracking-[0.24em] text-[#a2d40a]">Product FAQ</p>
+          <h2 class="text-2xl font-black leading-tight text-[#001f61] md:text-3xl">Product Selection Questions</h2>
+        </div>
+        <div class="relative px-0">
+          <div class="faq-scroller overflow-x-auto scroll-smooth" style="scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; overflow-y: visible;">
+            <div class="inline-flex gap-4 py-4" role="list" style="padding-left: calc(100vw / 16); padding-right: calc(100vw / 16);">
+              {productFaqs.map(([question, answer], index) => {
+                const faqIcons = [
+                  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+                  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+                  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                  '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#a2d40a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+                ];
+                const faqDecoIcons = [
+                  '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>',
+                  '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>',
+                  '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+                  '<svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#e6ebf2" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>',
+                ];
+                return (
+                  <article class="snap-start shrink-0 w-[400px] h-[379.5px] relative flex flex-col rounded-[18px] bg-white transition-all duration-300 hover:shadow-[0_8px_30px_rgba(0,0,0,0.12)] hover:-translate-y-1" role="listitem" style="box-shadow: 2px 4px 12px rgba(0,0,0,0.08);">
+                    <div class="px-10 pt-8 pb-8 flex flex-col h-full">
+                      <div class="flex items-center gap-3 mb-5">
+                        <span set:html={faqIcons[index % faqIcons.length]} />
+                        <span class="text-sm font-bold text-[#a2d40a] tracking-wider">{String(index + 1).padStart(2, "0")}</span>
+                      </div>
+                      <h3 class="text-xl font-bold text-[#001f61] leading-snug">{question}</h3>
+                      <p class="text-base text-[#5a6874] mt-6 leading-[1.8] flex-1">{answer}</p>
+                    </div>
+                    <div class="absolute right-8 bottom-6 opacity-40" set:html={faqDecoIcons[index % faqDecoIcons.length]} />
+                  </article>
+                );
+              })}
+            </div>
+          </div>
+          {productFaqs.length > 4 && (
+            <button class="faq-btn-prev scroll-btn left-0 opacity-0 pointer-events-none" aria-label="Previous">
+              <svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="faq-lm"><rect width="1024" height="1024" fill="white"/><path d="M544 353.6 L364 512 L544 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#faq-lm)"/></svg>
+            </button>
+            <button class="faq-btn-next scroll-btn right-0" aria-label="Next">
+              <svg width="56" height="56" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg"><defs><mask id="faq-rm"><rect width="1024" height="1024" fill="white"/><path d="M440 353.6 L620 512 L440 670.4" fill="none" stroke="black" stroke-width="64" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M0 512c0 282.624 229.376 512 512 512s512-229.376 512-512S794.624 0 512 0 0 229.376 0 512z" fill="rgba(0,31,97,0.8)" mask="url(#faq-rm)"/></svg>
+            </button>
+          )}
+        </div>
       </div>
     </div>
   </section>
@@ -449,7 +504,63 @@ const breadcrumbSchema = {
       gap: 24px;
     }
   }
+
+  .faq-scroller::-webkit-scrollbar { display: none; }
+  .scroll-btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    padding: 0;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    transition: all 0.16s cubic-bezier(.4,0,.6,1);
+  }
+  .scroll-btn.left-0 { left: 12px; }
+  .scroll-btn.right-0 { right: 12px; }
+  .scroll-btn:hover { transform: translateY(-50%) scale(1.06); }
+  .scroll-btn:hover svg path { fill: rgba(162, 212, 10, 0.68) !important; }
+  .scroll-btn svg {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    transition: all 0.16s cubic-bezier(.4,0,.6,1);
+  }
 </style>
+
+<script>
+(function() {
+  var container = document.querySelector('.faq-scroller');
+  var prev = document.querySelector('.faq-btn-prev');
+  var next = document.querySelector('.faq-btn-next');
+  if (!container || !prev || !next) return;
+
+  function scrollBy(dir) {
+    container.scrollBy({ left: dir * 416 * 4, behavior: 'smooth' });
+  }
+
+  function updateButtons() {
+    var atStart = container.scrollLeft <= 2;
+    var atEnd = container.scrollLeft >= container.scrollWidth - container.clientWidth - 2;
+    prev.style.opacity = atStart ? '0' : '1';
+    prev.style.pointerEvents = atStart ? 'none' : 'auto';
+    next.style.opacity = atEnd ? '0' : '1';
+    next.style.pointerEvents = atEnd ? 'none' : 'auto';
+  }
+
+  prev.addEventListener('click', function() { scrollBy(-1); });
+  next.addEventListener('click', function() { scrollBy(1); });
+  container.addEventListener('scroll', updateButtons);
+  window.addEventListener('resize', updateButtons);
+  updateButtons();
+})();
+</script>
 
 
 
